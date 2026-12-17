@@ -58,7 +58,7 @@ def test_purchase_request_and_order_are_company_scoped_and_transactional():
         })
         assert created.status_code == 201, created.text
         assert created.json()["status"] == "rascunho"
-        assert created.json()["items"][0]["quantity"] == "5.000"
+        assert Decimal(str(created.json()["items"][0]["quantity"])) == Decimal("5.000")
 
         duplicate = client.post("/api/v1/purchases/requests", headers=headers, json={
             "number": "REQ-2026-001", "description": "Duplicada",
