@@ -30,7 +30,7 @@ export default function InventoryCadastros(){
     api<Deposito[]>("/warehouses"),api<Saldo[]>("/inventory/stock"),api<Movimento[]>("/inventory/movements")
    ]);
    setClientes(c);setFornecedores(f);setProducts(p);setDepositos(d);setSaldos(s);setMovimentos(m);
-  }catch(e){setError(e instanceof Error?e.message:"No foi possível carregar os cadastros e o estoque.")}
+  }catch(e){setError(e instanceof Error?e.message:"Unable to load master data and inventory.")}
   finally{setLoading(false)}
  },[]);
  useEffect(()=>{void carregar()},[carregar]);
@@ -54,7 +54,7 @@ export default function InventoryCadastros(){
    await api(path,{method:"POST",body:JSON.stringify(payload)});
    setForm(false);setNotice(aba==="movimentos"?"Inventory movement recorded.":"Record created successfully.");
    await carregar();
-  }catch(e){setError(e instanceof Error?e.message:"Unable to save os dados.")}
+  }catch(e){setError(e instanceof Error?e.message:"Unable to save the data.")}
   finally{setSaving(false)}
  }
 
