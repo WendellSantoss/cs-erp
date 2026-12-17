@@ -1,25 +1,26 @@
-# Histórico de alterações
+# Changelog
 
-Este arquivo registra mudanças relevantes entre versões do CS-ERP. Como o projeto ainda está em desenvolvimento e não possui um histórico formal de versões publicado, as seções abaixo começam a partir da adoção deste changelog.
+This file records notable changes to CS-ERP. The project is still under development and does not yet have a formal published release history.
 
-## [Não lançado]
+## [Unreleased]
 
-### Adicionado
-- Registro centralizado de alterações do projeto.
-- Documentos de suporte, governança, arquitetura e planejamento.
+### Added
+- Centralized project change log.
+- Support, governance, architecture, and planning documentation.
+- Automated Docker image publishing and versioned release workflows are being prepared.
 
-### Observações
-- O projeto permanece em desenvolvimento ativo.
-- Consulte o histórico de commits e pull requests para identificar alterações efetivamente integradas.
-- Funcionalidades planejadas não devem ser interpretadas como implementadas.
+### Notes
+- The project remains under active development.
+- Consult commit and pull request history to identify changes that have actually been merged.
+- Planned capabilities must not be interpreted as implemented features.
 
-## Convenção para próximas entradas
+## Release entry guidelines
 
-Cada versão deverá registrar:
-- **Adicionado:** novas funcionalidades.
-- **Alterado:** mudanças em comportamentos existentes.
-- **Corrigido:** correções de defeitos.
-- **Removido:** recursos descontinuados.
-- **Segurança:** correções e orientações relevantes de segurança.
+Each release should document:
+- **Added:** new features.
+- **Changed:** changes to existing behavior.
+- **Fixed:** bug fixes.
+- **Removed:** discontinued functionality.
+- **Security:** relevant security fixes and guidance.
 
-As datas e números de versão devem corresponder a releases realmente publicadas.
+Dates and version numbers must match releases that have actually been published.
