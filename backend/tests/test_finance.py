@@ -66,6 +66,11 @@ def test_financial_workflow_is_scoped_to_company():
         summary = client.get("/api/v1/finance/summary", headers=headers).json()
         assert summary["recebido"] == "850.00"
         assert summary["em_aberto"] == 0
+        invalid_period = client.get(
+            "/api/v1/finance/entries?due_from=2026-12-20&due_to=2026-12-01",
+            headers=headers,
+        )
+        assert invalid_period.status_code == 422
         repeated = client.post(f"/api/v1/finance/entries/{entry.json()['id']}/settle", headers=headers,
                                json={"settled_at": "2026-12-10"})
         assert repeated.status_code == 409
