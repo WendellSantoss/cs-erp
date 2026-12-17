@@ -15,8 +15,8 @@ export async function api<T>(path:string, options:RequestInit = {}):Promise<T> {
   if (token) headers.set("Authorization",`Bearer ${token}`);
   const response = await fetch(`${API_URL}${path}`,{...options,headers});
   if (response.status === 204) return undefined as T;
-  const data = await response.json().catch(()=>({detail:"Resposta inválida do servidor"}));
-  if (!response.ok) throw new Error(data.detail ?? "Não foi possível concluir a operação");
+  const data = await response.json().catch(()=>({detail:"Invalid server response"}));
+  if (!response.ok) throw new Error(data.detail ?? "Unable to complete the operation");
   return data as T;
 }
 
@@ -26,7 +26,7 @@ export async function downloadCsv(path:string,filename:string):Promise<void>{
   if(token)headers.set("Authorization",`Bearer ${token}`);
   const response=await fetch(`${API_URL}${path}`,{headers});
   if(!response.ok){
-    const data=await response.json().catch(()=>({detail:"Não foi possível exportar o relatório"}));
+    const data=await response.json().catch(()=>({detail:"Unable to export the report"}));
     throw new Error(data.detail??"Não foi possível exportar o relatório");
   }
   const blob=await response.blob();
