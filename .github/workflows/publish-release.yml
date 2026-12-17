@@ -1,4 +1,4 @@
-name: Publicar versão
+name: Publish release
 
 on:
   push:
@@ -9,15 +9,15 @@ permissions:
 
 jobs:
   release:
-    name: Criar release no GitHub
+    name: Create GitHub release
     runs-on: ubuntu-latest
     steps:
-      - name: Baixar código e histórico
+      - name: Check out code and history
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Criar notas da versão
+      - name: Generate release notes
         id: notas
         shell: bash
         run: |
@@ -29,22 +29,22 @@ jobs:
             git log -n 30 "$VERSION" --pretty=format:'- %s' > RELEASE_NOTES.md
           fi
           if [ ! -s RELEASE_NOTES.md ]; then
-            echo "- Consulte o histórico de alterações no repositório." > RELEASE_NOTES.md
+            echo "- See the repository change history." > RELEASE_NOTES.md
           fi
           {
             echo "## CS-ERP $VERSION"
             echo
-            echo "### Alterações"
+            echo "### Changes"
             cat RELEASE_NOTES.md
             echo
-            echo "### Imagens Docker"
+            echo "### Docker images"
             echo "- ghcr.io/${GITHUB_REPOSITORY,,}-backend:$VERSION"
             echo "- ghcr.io/${GITHUB_REPOSITORY,,}-frontend:$VERSION"
             echo
-            echo "As imagens são publicadas pelo fluxo Publicar imagens Docker."
+            echo "Images are published by the Publish Docker Images workflow."
           } > RELEASE_BODY.md
 
-      - name: Publicar release
+      - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           name: CS-ERP ${{ github.ref_name }}
