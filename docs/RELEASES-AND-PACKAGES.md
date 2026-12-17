@@ -1,47 +1,47 @@
-# Releases e Packages
+# Releases and Packages
 
 ## Releases
 
-As versões oficiais são publicadas a partir de tags Git no padrão SemVer:
+Official versions are published from Git tags following SemVer:
 
-- `v0.3.0`: versão de desenvolvimento atualmente identificada no projeto.
-- `v0.4.0`: próxima versão planejada, condicionada à implementação e validação dos módulos.
-- `v1.0.0`: primeira versão estável, somente após validação funcional e operacional.
+- `v0.3.0`: development version currently identified in the project.
+- `v0.4.0`: next planned version, subject to module implementation and validation.
+- `v1.0.0`: first stable version, only after functional and operational validation.
 
-Para publicar uma versão:
+To publish a version:
 
-1. Atualize `VERSION` e `CHANGELOG.md`.
-2. Crie e envie uma tag anotada, por exemplo: `git tag -a v0.3.0 -m "CS-ERP v0.3.0"`.
-3. Envie a tag: `git push origin v0.3.0`.
-4. O fluxo `Publicar versão` cria a GitHub Release automaticamente.
-5. O fluxo `Publicar imagens Docker` constrói e envia as imagens para o GHCR.
+1. Update `VERSION` and `CHANGELOG.md`.
+2. Create and push an annotated tag, for example: `git tag -a v0.3.0 -m "CS-ERP v0.3.0"`.
+3. Push the tag: `git push origin v0.3.0`.
+4. The `Publish release` workflow automatically creates the GitHub Release.
+5. The `Publish Docker images` workflow builds and pushes images to GHCR.
 
-Não crie uma tag de versão estável enquanto os recursos descritos nela não estiverem implementados e testados.
+Do not create a stable release tag while the features described in it have not been implemented and tested.
 
 ## Packages
 
-O repositório publica duas imagens:
+The repository publishes two images:
 
 - `ghcr.io/wendellsantoss/cs-erp-backend`
 - `ghcr.io/wendellsantoss/cs-erp-frontend`
 
-Tags geradas:
+Generated tags:
 
-- `latest`: última execução na branch padrão.
-- `vX.Y.Z`: versão correspondente à tag Git.
-- `sha-<commit>`: imagem identificada pelo commit de origem.
+- `latest`: latest run on the default branch.
+- `vX.Y.Z`: version matching the Git tag.
+- `sha-<commit>`: image identified by its source commit.
 
-Exemplo de download:
+Example download:
 
 ```bash
 docker pull ghcr.io/wendellsantoss/cs-erp-backend:latest
 docker pull ghcr.io/wendellsantoss/cs-erp-frontend:latest
 ```
 
-As imagens são publicadas como pacotes do GitHub Container Registry. Na primeira publicação, confira a visibilidade do pacote nas configurações do GitHub Packages. Não coloque segredos, senhas ou arquivos de ambiente dentro das imagens.
+Images are published as GitHub Container Registry packages. On the first publication, check package visibility in GitHub Packages settings. Do not place secrets, passwords, or environment files inside images.
 
-## Execução
+## Execution
 
-A imagem do backend precisa das variáveis de ambiente documentadas em `docs/SETUP.md`, incluindo a URL do PostgreSQL e a configuração de segurança. A imagem do frontend serve os arquivos estáticos por Nginx; configure o roteamento da API no ambiente de implantação para que as chamadas em `/api` alcancem o backend.
+The backend image requires the environment variables documented in `docs/INSTALLATION-AND-EXECUTION.md`, including the PostgreSQL URL and security configuration. The frontend image serves static files through Nginx; configure API routing in the deployment environment so requests to `/api` reach the backend.
 
-O Docker Compose existente continua sendo voltado ao banco de dados local. A publicação das imagens não significa que o sistema esteja pronto para produção.
+The existing Docker Compose setup remains intended for the local database and API. Publishing images does not mean the system is production-ready.
