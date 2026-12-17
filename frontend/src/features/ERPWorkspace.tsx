@@ -4,7 +4,7 @@ import {Plus,RefreshCw,Search} from "lucide-react";
 import Financeiro from "./Financeiro";
 import EstoqueCadastros from "./EstoqueCadastros";
 import CentralNotificacoes from "./CentralNotificacoes";
-type M="cadastros"|"compras"|"vendas"|"financeiro"|"agricultura"|"industria"|"pessoas"|"ativos"|"operacoes"|"administracao";
+type M="cadastros"|"compras"|"vendas"|"financeiro"|"agricultura"|"industria"|"pessoas"|"ativos"|"operacoes"|"logistica"|"administracao";
 type R={id:number;entity:string;code:string;name:string;description:string|null;status:string;created_at:string};
 type D={id:number;kind:string;number:string;title:string;partner_name:string|null;status:string;issue_date:string|null;due_date:string|null;total:string};
 type Dashboard={cadastros_por_modulo:Record<string,number>;documentos:{modulo:string;status:string;quantidade:number;valor_total:string}[];notificacoes_nao_lidas:number};
@@ -14,6 +14,7 @@ const modules:{id:M;label:string;desc:string;entities:string[];kinds:string[]}[]
 {id:"vendas",label:"Vendas e faturamento",desc:"Orçamentos, pedidos, faturamento e devoluções.",entities:["clientes","tabelas_preco","vendedores","canais_venda"],kinds:["orcamento","pedido_venda","faturamento","devolucao_venda"]},
 {id:"financeiro",label:"Financeiro",desc:"Contas a pagar e receber, bancos e fluxo de caixa.",entities:["contas_bancarias","centros_custo","categorias_financeiras","formas_pagamento"],kinds:["conta_pagar","conta_receber","transferencia_bancaria","conciliacao"]},
 {id:"agricultura",label:"Agricultura",desc:"Propriedades, safras, talhões, culturas e insumos.",entities:["propriedades","safras","talhoes","culturas","insumos","maquinas"],kinds:["planejamento_safra","aplicacao_insumo","atividade_campo","colheita"]},
+{id:"logistica",label:"Logística",desc:"Rotas, entregas, frota e acompanhamento operacional.",entities:["rotas","entregas","veiculos","acompanhamentos"],kinds:["ordem_entrega","ocorrencia_entrega","comprovante_entrega"]},
 {id:"industria",label:"Indústria",desc:"Matérias-primas, estruturas e ordens de fabricação.",entities:["produtos_acabados","materias_primas","estruturas_produto","centros_trabalho","roteiros"],kinds:["ordem_fabricacao","apontamento_producao","consumo_material","controle_qualidade"]},
 {id:"pessoas",label:"Pessoas e equipes",desc:"Funcionários, cargos, equipes e departamentos.",entities:["funcionarios","cargos","equipes","departamentos","habilidades"],kinds:["admissao","movimentacao_funcional","avaliacao","treinamento"]},
 {id:"ativos",label:"Ativos e manutenção",desc:"Patrimônio, equipamentos, veículos e manutenção.",entities:["ativos","equipamentos","veiculos","planos_manutencao","locais"],kinds:["ordem_manutencao","inspecao","movimentacao_ativo","baixa_patrimonial"]},
@@ -27,8 +28,25 @@ export default function ERPWorkspace(){
  async function load(){setLoading(true);setError("");try{const [r,d]=await Promise.all([api<R[]>(`/workspace/records?module=${module}&limit=500`),api<D[]>(`/workspace/documents?module=${module}&limit=500`)]);setRecords(r);setDocs(d)}catch(e){setError(e instanceof Error?e.message:"Não foi possível consultar esta área")}finally{setLoading(false)}}
  useEffect(()=>{void load()},[module]);
  useEffect(()=>{let active=true;api<Dashboard>("/workspace/dashboard").then(result=>{if(active)setDashboard(result)}).catch(e=>{if(active)setError(e instanceof Error?e.message:"Não foi possível carregar os indicadores")});return()=>{active=false}},[]);
- async function save(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);let data:Record<string,unknown>;try{data=JSON.parse(String(f.get("data")||"{}"))}catch{setError("As informações complementares devem estar em formato JSON válido.");return}
- try{if(view==="records")await api("/workspace/records",{method:"POST",body:JSON.stringify({module,entity,code:f.get("code"),name:f.get("name"),description:f.get("description")||null,status:"ativo",data})});else await api("/workspace/documents",{method:"POST",body:JSON.stringify({module,kind,number:f.get("number"),title:f.get("title"),partner_name:f.get("partner_name")||null,issue_date:f.get("issue_date")||null,due_date:f.get("due_date")||null,total:f.get("total")||"0",data})});setForm(false);await load()}catch(e){setError(e instanceof Error?e.message:"Não foi possível salvar as informações")}}
+ async function save(e:FormEvent<HTMLFormElement>){
+  e.preventDefault();
+  const f=new FormData(e.currentTarget);
+  let data:Record<string,unknown>;
+  try{data=JSON.parse(String(f.get("data")||"{}"))}catch{setError("As informações complementares devem estar em formato JSON válido.");return}
+  const documentOperations:Record<string,string>={cotacao:"cotacoes",pedido_compra:"pedidos",recebimento:"recebimentos",devolucao_compra:"devolucoes",orcamento:"orcamentos",pedido_venda:"pedidos",faturamento:"faturamentos",devolucao_venda:"devolucoes",ordem_fabricacao:"ordens_producao",ordem_manutencao:"ordens_manutencao",inspecao:"inspecao",movimentacao_ativo:"movimentacao_ativo",baixa_patrimonial:"baixa_patrimonial"};
+  const operation=view==="records"?entity:(documentOperations[kind]||kind);
+  const payload=view==="records"?{
+   codigo:f.get("code"),titulo:f.get("name"),descricao:f.get("description")||null,dados:data
+  }:{
+   codigo:f.get("number"),titulo:f.get("title"),parceiro:f.get("partner_name")||null,
+   data_emissao:f.get("issue_date")||null,data_vencimento:f.get("due_date")||null,
+   valor:f.get("total")||"0",dados:data
+  };
+  try{
+   await api(`/workflows/${module}/${operation}`,{method:"POST",body:JSON.stringify(payload)});
+   setForm(false);await load();
+  }catch(e){setError(e instanceof Error?e.message:"Não foi possível salvar as informações")}
+ }
  const rs=useMemo(()=>records.filter(x=>(x.name+x.code+x.entity).toLowerCase().includes(query.toLowerCase())),[records,query]);
  const ds=useMemo(()=>docs.filter(x=>(x.title+x.number+(x.partner_name||"")).toLowerCase().includes(query.toLowerCase())),[docs,query]);
  const pageSize=20;
