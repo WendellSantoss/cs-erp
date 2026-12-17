@@ -363,3 +363,13 @@ button:disabled { cursor: not-allowed; opacity: .65; }
  .notification-title { align-items:flex-start; flex-direction:column; gap:3px; }
  .notification-read { margin-left:20px; }
 }
+
+
+/* Paginação das consultas do workspace */
+
+.workspace-pagination{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 2px;color:var(--muted,#64748b);font-size:.84rem}
+.workspace-pagination>div{display:flex;align-items:center;gap:10px}
+.workspace-pagination strong{font-size:.82rem;color:var(--text,#1e293b);font-weight:600;white-space:nowrap}
+.workspace-pagination .secondary-button{padding:7px 11px;font-size:.8rem}
+.workspace-pagination button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:640px){.workspace-pagination{align-items:flex-start;flex-direction:column}.workspace-pagination>div{width:100%;justify-content:space-between}}
