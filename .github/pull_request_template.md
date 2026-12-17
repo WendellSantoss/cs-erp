@@ -1,22 +1,22 @@
-## Summary
+## Resumo
 
-Objectively describe what changed and why.
+Descreva objetivamente o que foi alterado e por quê.
 
-## Type of change
+## Tipo de alteração
 
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Technical improvement or refactoring
-- [ ] Documentation
-- [ ] Security
+- [ ] Correção de defeito
+- [ ] Nova funcionalidade
+- [ ] Melhoria técnica ou refatoração
+- [ ] Documentação
+- [ ] Segurança
 
-## Validation
+## Validação
 
-- [ ] Backend tests executed or not applicable
-- [ ] Frontend tests and build executed or not applicable
-- [ ] Migrations reviewed or not applicable
-- [ ] Documentation updated or not applicable
+- [ ] Testes do backend executados ou não aplicáveis
+- [ ] Testes e compilação do frontend executados ou não aplicáveis
+- [ ] Migrações revisadas ou não aplicáveis
+- [ ] Documentação atualizada ou não aplicável
 
-## Impact and notes
+## Impactos e observações
 
-Describe configuration or database changes, compatibility considerations, and known limitations.
+Descreva mudanças de configuração, banco de dados, compatibilidade ou limitações conhecidas.

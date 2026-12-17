@@ -1,251 +1,39 @@
 import { useEffect, useState, type FormEvent } from "react";
-import {
-  Activity, Boxes, Building2, BriefcaseBusiness, ChartNoAxesCombined,
-  Factory, Leaf, LogOut, Menu, Plus, Search, ShoppingCart, Users, Wallet, X
-} from "lucide-react";
+import { Activity, Boxes, Building2, ChartNoAxesCombined, Factory, Leaf, LogOut, Menu, Plus, Search, ShoppingCart, Users, Wallet, X, BriefcaseBusiness } from "lucide-react";
 import ERPWorkspace from "../features/ERPWorkspace";
-import { api, setToken, type Branch, type Company, type User } from "../services/api";
-
-type Screen = "dashboard" | "users" | "branches" | "modules" | "workspace";
-
-const roleLabels: Record<string, string> = { administrador: "Administrator", operador: "Operator", estoque: "Inventory", compras: "Purchasing", vendas: "Sales", financeiro: "Finance", auditor: "Auditor", gestor: "Manager" };
-
-const modules = [
-  { name: "Finance", description: "Accounts payable and receivable, cash, banking, and cash flow.", icon: Wallet },
-  { name: "Inventory", description: "Products, warehouses, movements, and stocktakes.", icon: Boxes },
-  { name: "Purchasing and sales", description: "Suppliers, customers, quotations, orders, and billing.", icon: ShoppingCart },
-  { name: "Agriculture", description: "Farms, plots, crop cycles, crops, and field activities.", icon: Leaf },
-  { name: "Manufacturing", description: "Production orders, materials, consumption, and production records.", icon: Factory },
-  { name: "Operations", description: "Teams, tasks, assets, maintenance, and indicators.", icon: Activity }
+import { api, setToken, type Empresa, type Filial, type Usuario } from "../services/api";
+type Tela = "inicio" | "usuarios" | "filiais" | "modulos" | "gestao";
+const modulos = [
+ {nome:"Financeiro",descricao:"Contas a pagar e receber, caixa, bancos e fluxo de caixa.",icon:Wallet},
+ {nome:"Estoque",descricao:"Produtos, depósitos, movimentações e inventários.",icon:Boxes},
+ {nome:"Compras e vendas",descricao:"Fornecedores, clientes, cotações, pedidos e faturamento.",icon:ShoppingCart},
+ {nome:"Agricultura",descricao:"Propriedades, talhões, safras, culturas e atividades de campo.",icon:Leaf},
+ {nome:"Indústria",descricao:"Ordens de produção, materiais, consumo e apontamentos.",icon:Factory},
+ {nome:"Operações",descricao:"Equipes, tarefas, ativos, manutenção e indicadores.",icon:Activity}
 ];
-
-function Login({ onLogin }: { onLogin: (email: string, password: string) => Promise<void> }) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    setError("");
-    setLoading(true);
-    try {
-      await onLogin(email, password);
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Sign-in failed.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  return (
-    <main className="login-shell">
-      <section className="login-brand">
-        <div className="brand">
-          <span className="brand-mark">CS</span>
-          <div><strong>CS-ERP</strong><small>Integrated enterprise management</small></div>
-        </div>
-        <div className="login-copy">
-          <span className="eyebrow">MANAGEMENT PLATFORM</span>
-          <h1>A complete view of your operations.</h1>
-          <p>Organize teams, business units, and processes on a platform built to grow with your company.</p>
-        </div>
-        <span className="login-foot">CS-ERP · Enterprise platform</span>
-      </section>
-      <section className="login-panel">
-        <form className="login-form" onSubmit={submit}>
-          <span className="eyebrow">SYSTEM ACCESS</span>
-          <h2>Sign in to your account</h2>
-          <p>Enter your credentials to continue.</p>
-          <label>Email<input type="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="you@company.com" autoComplete="username" required /></label>
-          <label>Password<input type="password" value={password} onChange={event => setPassword(event.target.value)} placeholder="Your password" autoComplete="current-password" required /></label>
-          {error && <div className="form-error">{error}</div>}
-          <button className="primary-button" disabled={loading}>{loading ? "Signing in..." : "Sign in"}</button>
-          <small>Initial access is created by the installation administrator.</small>
-        </form>
-      </section>
-    </main>
-  );
+function Login({onLogin}:{onLogin:(email:string,password:string)=>Promise<void>}) {
+ const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [error,setError]=useState("");const [loading,setLoading]=useState(false);
+ async function submit(e:FormEvent){e.preventDefault();setError("");setLoading(true);try{await onLogin(email,password)}catch(err){setError(err instanceof Error?err.message:"Falha no acesso")}finally{setLoading(false)}}
+ return <main className="login-shell"><section className="login-brand"><div className="brand"><span className="brand-mark">CS</span><div><strong>CS-ERP</strong><small>Gestão empresarial integrada</small></div></div><div className="login-copy"><span className="eyebrow">PLATAFORMA DE GESTÃO</span><h1>Uma visão completa da sua operação.</h1><p>Organize equipes, unidades e processos em uma plataforma preparada para crescer junto com a empresa.</p></div><span className="login-foot">CS-ERP · Plataforma empresarial</span></section><section className="login-panel"><form className="login-form" onSubmit={submit}><span className="eyebrow">ACESSO AO SISTEMA</span><h2>Entre na sua conta</h2><p>Informe suas credenciais para continuar.</p><label>E-mail<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="voce@empresa.com" autoComplete="username" required/></label><label>Senha<input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Sua senha" autoComplete="current-password" required/></label>{error&&<div className="form-error">{error}</div>}<button className="primary-button" disabled={loading}>{loading?"Entrando...":"Entrar no sistema"}</button><small>O acesso inicial é criado pelo administrador da instalação.</small></form></section></main>;
 }
-
-export default function App() {
-  const [authenticated, setAuthenticated] = useState(Boolean(sessionStorage.getItem("cs_erp_token")));
-  const [user, setUser] = useState<User | null>(null);
-  const [company, setCompany] = useState<Company | null>(null);
-  const [screen, setScreen] = useState<Screen>("dashboard");
-  const [users, setUsers] = useState<User[]>([]);
-  const [branches, setBranches] = useState<Branch[]>([]);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [search, setSearch] = useState("");
-  const [formOpen, setFormOpen] = useState(false);
-
-  async function login(email: string, password: string) {
-    const result = await api<{ access_token: string }>("/auth/login", {
-      method: "POST",
-      body: JSON.stringify({ email, password })
-    });
-    setToken(result.access_token);
-    setAuthenticated(true);
-  }
-
-  function signOut() {
-    setToken(null);
-    setAuthenticated(false);
-    setUser(null);
-    setCompany(null);
-  }
-
-  useEffect(() => {
-    if (!authenticated) return;
-    Promise.all([api<User>("/auth/me"), api<Company>("/companies/current")])
-      .then(([currentUser, currentCompany]) => {
-        setUser(currentUser);
-        setCompany(currentCompany);
-      })
-      .catch(signOut);
-  }, [authenticated]);
-
-  async function load() {
-    setLoading(true);
-    setError("");
-    try {
-      if (screen === "users") setUsers(await api<User[]>("/users"));
-      if (screen === "branches" || screen === "dashboard") setBranches(await api<Branch[]>("/branches"));
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Failed to load data.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    if (authenticated && user) void load();
-  }, [screen, authenticated, user?.id]);
-
-  async function save(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const isUser = screen === "users";
-    const payload = isUser
-      ? { name: formData.get("name"), email: formData.get("email"), password: formData.get("password"), role: "operador" }
-      : { name: formData.get("name"), code: formData.get("code"), city: formData.get("city") || null, state: formData.get("state") || null };
-
-    try {
-      await api(isUser ? "/users" : "/branches", { method: "POST", body: JSON.stringify(payload) });
-      setFormOpen(false);
-      await load();
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Unable to save the record.");
-    }
-  }
-
-  if (!authenticated) return <Login onLogin={login} />;
-
-  const firstName = user?.name.split(" ")[0] ?? "User";
-  const navigation = [
-    { id: "dashboard" as Screen, label: "Overview", icon: ChartNoAxesCombined },
-    { id: "users" as Screen, label: "Users", icon: Users },
-    { id: "branches" as Screen, label: "Branches", icon: Building2 },
-    { id: "modules" as Screen, label: "System modules", icon: Boxes },
-    { id: "workspace" as Screen, label: "Operations center", icon: BriefcaseBusiness }
-  ];
-  const pageTitle = navigation.find(item => item.id === screen)?.label ?? "Overview";
-
-  return (
-    <main className="app-shell">
-      <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
-        <div className="brand">
-          <span className="brand-mark">CS</span>
-          <div><strong>CS-ERP</strong><small>Integrated management</small></div>
-          <button className="close-menu" onClick={() => setMenuOpen(false)} aria-label="Close menu"><X size={18} /></button>
-        </div>
-        <div className="company-switch">
-          <span className="company-avatar">{company?.name.slice(0, 1) ?? "C"}</span>
-          <div><strong>{company?.name ?? "Company"}</strong><small>Business workspace</small></div>
-        </div>
-        <span className="nav-caption">WORKSPACES</span>
-        <nav>
-          {navigation.map(item => <button key={item.id} className={screen === item.id ? "active" : ""} onClick={() => { setScreen(item.id); setMenuOpen(false); setFormOpen(false); }}>
-            <item.icon size={18} />{item.label}
-          </button>)}
-        </nav>
-        <div className="sidebar-bottom">
-          <button onClick={signOut}><LogOut size={17} /> Sign out</button>
-          <small>CS-ERP · Version 0.2.0</small>
-        </div>
-      </aside>
-      {menuOpen && <button className="menu-backdrop" onClick={() => setMenuOpen(false)} aria-label="Close menu" />}
-      <section className="main-area">
-        <header className="topbar">
-          <div className="topbar-left">
-            <button className="mobile-menu" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Menu /></button>
-            <div><span className="eyebrow">ENTERPRISE PLATFORM</span><h1>{pageTitle}</h1></div>
-          </div>
-          <div className="user-menu">
-            <span className="user-avatar">{firstName.slice(0, 1).toUpperCase()}</span>
-            <div><strong>{user?.name ?? "Loading"}</strong><small>{user?.roles.map(role => roleLabels[role] || role).join(", ")}</small></div>
-          </div>
-        </header>
-        <div className="page-content">
-          {error && <div className="alert-error">{error}</div>}
-          {screen === "workspace" && <ERPWorkspace />}
-
-          {screen === "dashboard" && <>
-            <section className="welcome">
-              <div><span className="eyebrow">DASHBOARD</span><h2>Hello, {firstName}. Welcome back.</h2><p>Monitor your company's structure and manage platform access.</p></div>
-              <div className="welcome-symbol">CS</div>
-            </section>
-            <div className="stats-grid">
-              <article><span>Active company</span><strong>{company?.active ? "Yes" : "No"}</strong><small>{company?.slug}</small></article>
-              <article><span>Your role</span><strong>{user?.roles[0] ? (roleLabels[user.roles[0]] || user.roles[0]) : "User"}</strong><small>Permissions linked to your account</small></article>
-              <article><span>Registered branches</span><strong>{branches.length}</strong><small>Branches in this organization</small></article>
-            </div>
-            <div className="section-title"><div><h2>System areas</h2><p>Modules planned for integrated management.</p></div><button className="text-button" onClick={() => setScreen("modules")}>View all modules</button></div>
-            <div className="module-grid">{modules.slice(0, 3).map(item => <article className="module-card" key={item.name}><div className="module-icon"><item.icon size={21} /></div><span className="module-tag">Planned</span><h3>{item.name}</h3><p>{item.description}</p></article>)}</div>
-          </>}
-
-          {screen === "modules" && <>
-            <div className="section-title"><div><h2>System modules</h2><p>Planned functional structure for CS-ERP.</p></div></div>
-            <div className="module-grid">{modules.map(item => <article className="module-card" key={item.name}><div className="module-icon"><item.icon size={21} /></div><span className="module-tag">Planned</span><h3>{item.name}</h3><p>{item.description}</p></article>)}</div>
-          </>}
-
-          {(screen === "users" || screen === "branches") && <>
-            <div className="section-title">
-              <div><h2>{screen === "users" ? "Team and access" : "Company branches"}</h2><p>{screen === "users" ? "Manage users associated with your organization." : "View and register company branches."}</p></div>
-              <button className="primary-button compact" onClick={() => setFormOpen(!formOpen)}><Plus size={16} /> New {screen === "users" ? "user" : "branch"}</button>
-            </div>
-            {formOpen && <form className="data-form" onSubmit={save}>
-              <h3>New {screen === "users" ? "user" : "branch record"}</h3>
-              <label>Name<input name="name" required minLength={2} /></label>
-              {screen === "users" ? <>
-                <label>Email<input name="email" type="email" required /></label>
-                <label>Initial password<input name="password" type="password" minLength={12} required /><small>At least 12 characters.</small></label>
-              </> : <>
-                <label>Code<input name="code" required pattern="[A-Za-z0-9_-]+" /></label>
-                <label>City<input name="city" /></label>
-                <label>State<input name="state" maxLength={2} /></label>
-              </>}
-              <div className="form-actions"><button type="button" className="secondary-button" onClick={() => setFormOpen(false)}>Cancel</button><button className="primary-button">Save information</button></div>
-            </form>}
-            <div className="table-toolbar">
-              <div className="search-box"><Search size={17} /><input placeholder="Search records..." value={search} onChange={event => setSearch(event.target.value)} /></div>
-              <span>{screen === "users" ? users.length : branches.length} records</span>
-            </div>
-            {loading ? <div className="empty-state">Loading records...</div> : <div className="data-table">
-              <table>
-                <thead>{screen === "users" ? <tr><th>User</th><th>Email</th><th>Role</th><th>Status</th></tr> : <tr><th>Branch</th><th>Code</th><th>Location</th><th>Status</th></tr>}</thead>
-                <tbody>{screen === "users"
-                  ? users.filter(item => (item.name + item.email).toLowerCase().includes(search.toLowerCase())).map(item => <tr key={item.id}><td><strong>{item.name}</strong></td><td>{item.email}</td><td>{item.roles.map(role => roleLabels[role] || role).join(", ")}</td><td><span className={item.active ? "status-active" : "status-inactive"}>{item.active ? "Active" : "Inactive"}</span></td></tr>)
-                  : branches.filter(item => (item.name + item.code + (item.city ?? "")).toLowerCase().includes(search.toLowerCase())).map(item => <tr key={item.id}><td><strong>{item.name}</strong></td><td>{item.code}</td><td>{[item.city, item.state].filter(Boolean).join(" / ") || "—"}</td><td><span className={item.active ? "status-active" : "status-inactive"}>{item.active ? "Active" : "Inactive"}</span></td></tr>)}
-                </tbody>
-              </table>
-              {!loading && (screen === "users" ? users.length === 0 : branches.length === 0) && <div className="empty-state">No records found.</div>}
-            </div>}
-          </>}
-        </div>
-      </section>
-    </main>
-  );
+export default function App(){
+ const [autenticado,setAutenticado]=useState(Boolean(sessionStorage.getItem("cs_erp_token")));
+ const [usuario,setUsuario]=useState<Usuario|null>(null);const [empresa,setEmpresa]=useState<Empresa|null>(null);
+ const [tela,setTela]=useState<Tela>("inicio");const [usuarios,setUsuarios]=useState<Usuario[]>([]);const [filiais,setUnidades]=useState<Filial[]>([]);
+ const [erro,setErro]=useState("");const [carregando,setCarregando]=useState(false);const [menu,setMenu]=useState(false);const [busca,setBusca]=useState("");const [form,setForm]=useState(false);
+ async function login(email:string,password:string){const r=await api<{access_token:string}>("/auth/login",{method:"POST",body:JSON.stringify({email,password})});setToken(r.access_token);setAutenticado(true)}
+ function sair(){setToken(null);setAutenticado(false);setUsuario(null);setEmpresa(null)}
+ useEffect(()=>{if(autenticado){Promise.all([api<Usuario>("/auth/me"),api<Empresa>("/companies/current")]).then(([u,e])=>{setUsuario(u);setEmpresa(e)}).catch(sair)}},[autenticado]);
+ async function carregar(){setCarregando(true);setErro("");try{if(tela==="usuarios")setUsuarios(await api<Usuario[]>("/users"));if(tela==="filiais"||tela==="inicio")setUnidades(await api<Filial[]>("/branches"))}catch(e){setErro(e instanceof Error?e.message:"Erro ao carregar dados")}finally{setCarregando(false)}}
+ useEffect(()=>{if(autenticado&&usuario)void carregar()},[tela,autenticado,usuario?.id]);
+ async function salvar(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const isUser=tela==="usuarios";const body=isUser?{name:f.get("nome"),email:f.get("email"),password:f.get("senha"),role:"operador"}:{name:f.get("nome"),code:f.get("codigo"),city:f.get("cidade")||null,state:f.get("estado")||null};try{await api(isUser?"/users":"/branches",{method:"POST",body:JSON.stringify(body)});setForm(false);await carregar()}catch(err){setErro(err instanceof Error?err.message:"Não foi possível salvar")}}
+ if(!autenticado)return <Login onLogin={login}/>;
+ const primeiroNome=usuario?.name.split(" ")[0]??"Usuário";
+ const nav=[{id:"inicio" as Tela,label:"Visão geral",icon:ChartNoAxesCombined},{id:"usuarios" as Tela,label:"Usuários",icon:Users},{id:"filiais" as Tela,label:"Unidades",icon:Building2},{id:"modulos" as Tela,label:"Módulos do sistema",icon:Boxes},{id:"gestao" as Tela,label:"Central de operações",icon:BriefcaseBusiness}];
+ const titulo=nav.find(n=>n.id===tela)?.label??"Visão geral";
+ return <main className="app-shell"><aside className={`sidebar ${menu?"open":""}`}><div className="brand"><span className="brand-mark">CS</span><div><strong>CS-ERP</strong><small>Gestão integrada</small></div><button className="close-menu" onClick={()=>setMenu(false)}><X size={18}/></button></div><div className="company-switch"><span className="company-avatar">{empresa?.name.slice(0,1)??"E"}</span><div><strong>{empresa?.name??"Empresa"}</strong><small>Ambiente empresarial</small></div></div><span className="nav-caption">ÁREAS DE TRABALHO</span><nav>{nav.map(n=><button key={n.id} className={tela===n.id?"active":""} onClick={()=>{setTela(n.id);setMenu(false);setForm(false)}}><n.icon size={18}/>{n.label}</button>)}</nav><div className="sidebar-bottom"><button onClick={sair}><LogOut size={17}/> Sair do sistema</button><small>CS-ERP · Versão 0.2.0</small></div></aside>{menu&&<button className="menu-backdrop" onClick={()=>setMenu(false)} aria-label="Fechar menu"/>}<section className="main-area"><header className="topbar"><div className="topbar-left"><button className="mobile-menu" onClick={()=>setMenu(true)}><Menu/></button><div><span className="eyebrow">PLATAFORMA EMPRESARIAL</span><h1>{titulo}</h1></div></div><div className="user-menu"><span className="user-avatar">{primeiroNome.slice(0,1).toUpperCase()}</span><div><strong>{usuario?.name??"Carregando"}</strong><small>{usuario?.roles.join(", ")}</small></div></div></header><div className="page-content">{erro&&<div className="alert-error">{erro}</div>}{tela==="gestao"&&<ERPWorkspace/>}
+ {tela==="inicio"&&<><section className="welcome"><div><span className="eyebrow">PAINEL DE CONTROLE</span><h2>Olá, {primeiroNome}. Que bom ter você de volta.</h2><p>Acompanhe a estrutura da sua empresa e gerencie os acessos da plataforma.</p></div><div className="welcome-symbol">CS</div></section><div className="stats-grid"><article><span>Empresa ativa</span><strong>{empresa?.active?"Sim":"Não"}</strong><small>{empresa?.slug}</small></article><article><span>Seu perfil</span><strong>{usuario?.roles[0]??"Usuário"}</strong><small>Acessos vinculados à conta</small></article><article><span>Unidades cadastradas</span><strong>{filiais.length}</strong><small>Unidades desta organização</small></article></div><div className="section-title"><div><h2>Áreas do sistema</h2><p>Módulos previstos para gestão integrada.</p></div><button className="text-button" onClick={()=>setTela("modulos")}>Ver todos os módulos</button></div><div className="module-grid">{modulos.slice(0,3).map(m=><article className="module-card" key={m.nome}><div className="module-icon"><m.icon size={21}/></div><span className="module-tag">Em planejamento</span><h3>{m.nome}</h3><p>{m.descricao}</p></article>)}</div></>}
+ {tela==="modulos"&&<><div className="section-title"><div><h2>Módulos do sistema</h2><p>Estrutura funcional planejada para o CS-ERP.</p></div></div><div className="module-grid">{modulos.map(m=><article className="module-card" key={m.nome}><div className="module-icon"><m.icon size={21}/></div><span className="module-tag">Em planejamento</span><h3>{m.nome}</h3><p>{m.descricao}</p></article>)}</div></>}
+ {(tela==="usuarios"||tela==="filiais")&&<><div className="section-title"><div><h2>{tela==="usuarios"?"Equipe e acessos":"Unidades da empresa"}</h2><p>{tela==="usuarios"?"Gerencie os usuários vinculados à sua organização.":"Consulte e cadastre as filiais da organização."}</p></div><button className="primary-button compact" onClick={()=>setForm(!form)}><Plus size={16}/> Novo {tela==="usuarios"?"usuário":"filial"}</button></div>{form&&<form className="data-form" onSubmit={salvar}><h3>Novo {tela==="usuarios"?"usuário":"cadastro de filial"}</h3><label>Nome<input name="nome" required minLength={2}/></label>{tela==="usuarios"?<><label>E-mail<input name="email" type="email" required/></label><label>Senha inicial<input name="senha" type="password" minLength={12} required/><small>Mínimo de 12 caracteres.</small></label></>:<><label>Código<input name="codigo" required pattern="[A-Za-z0-9_-]+"/></label><label>Cidade<input name="cidade"/></label><label>UF<input name="estado" maxLength={2}/></label></>}<div className="form-actions"><button type="button" className="secondary-button" onClick={()=>setForm(false)}>Cancelar</button><button className="primary-button">Salvar informações</button></div></form>}<div className="table-toolbar"><div className="search-box"><Search size={17}/><input placeholder="Pesquisar registros..." value={busca} onChange={e=>setBusca(e.target.value)}/></div><span>{tela==="usuarios"?usuarios.length:filiais.length} registros</span></div>{carregando?<div className="empty-state">Carregando registros...</div>:<div className="data-table"><table><thead>{tela==="usuarios"?<tr><th>Usuário</th><th>E-mail</th><th>Perfil</th><th>Situação</th></tr>:<tr><th>Unidade</th><th>Código</th><th>Localização</th><th>Situação</th></tr>}</thead><tbody>{tela==="usuarios"?usuarios.filter(u=>(u.name+u.email).toLowerCase().includes(busca.toLowerCase())).map(u=><tr key={u.id}><td><strong>{u.name}</strong></td><td>{u.email}</td><td>{u.roles.join(", ")}</td><td><span className={u.active?"status-active":"status-inactive"}>{u.active?"Ativo":"Inativo"}</span></td></tr>):filiais.filter(f=>(f.name+f.code+(f.city??"")).toLowerCase().includes(busca.toLowerCase())).map(f=><tr key={f.id}><td><strong>{f.name}</strong></td><td>{f.code}</td><td>{[f.city,f.state].filter(Boolean).join(" / ")||"—"}</td><td><span className={f.active?"status-active":"status-inactive"}>{f.active?"Ativa":"Inativa"}</span></td></tr>)}</tbody></table>{!carregando&&(tela==="usuarios"?usuarios.length===0:filiais.length===0)&&<div className="empty-state">Nenhum registro encontrado.</div>}</div>}</>}
+ </div></section></main>;
 }

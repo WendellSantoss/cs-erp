@@ -1,11 +1,11 @@
-# Reports
+# reports
 
-Management queries and reports with appropriate permissions and limits.
+Consultas e relatórios gerenciais, com permissões e limites adequados.
 
-## Guidelines
+## Orientações
 
-- Keep files related to this responsibility here.
-- Document relevant decisions and changes.
-- Never commit secrets or real customer data.
-- Include tests and documentation when implementation is added.
-- The existence of this directory does not, by itself, mean the feature is complete.
+- Mantenha aqui arquivos relacionados a esta responsabilidade.
+- Documente decisões e alterações relevantes.
+- Não versione segredos nem dados reais de clientes.
+- Inclua testes e documentação quando houver implementação.
+- Esta pasta, por si só, não significa que a funcionalidade esteja concluída.

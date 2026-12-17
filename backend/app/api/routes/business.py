@@ -11,23 +11,23 @@ from app.modules.business.models import Customer, Supplier, Product, Warehouse, 
 from app.modules.operations.models import ERPRecord
 from app.modules.business.schemas import ContactCreate, ContactRead, ProductCreate, ProductRead, WarehouseCreate, WarehouseRead, MovementCreate, MovementRead, StockBalance
 
-router = APIRouter(tags=["Master data and inventory"])
+router = APIRouter(tags=["Cadastros e estoque"])
 
 def _create_contact(model, payload, user, db, request):
     item = model(company_id=user.company_id, **payload.model_dump())
     db.add(item)
     try:
         db.flush()
-        record_audit(db, company_id=user.company_id, user_id=user.id, action="create",
+        record_audit(db, company_id=user.company_id, user_id=user.id, action="criar",
                      resource=model.__tablename__, resource_id=str(item.id),
-                     details={"code": item.code, "name": item.name},
+                     details={"codigo": item.code, "nome": item.name},
                      ip_address=request.client.host if request.client else None)
         db.commit()
         db.refresh(item)
         return item
     except IntegrityError:
         db.rollback()
-        raise HTTPException(status_code=409, detail="A record with this code already exists.")
+        raise HTTPException(status_code=409, detail="Já existe um cadastro com esse código")
 
 @router.get("/customers", response_model=list[ContactRead])
 def list_customers(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
@@ -62,14 +62,14 @@ def create_product(payload: ProductCreate, request: Request,
     try:
         db.flush()
         record_audit(db, company_id=user.company_id, user_id=user.id, action="criar",
-                     resource="product", resource_id=str(item.id), details={"sku": item.sku, "name": item.name},
+                     resource="produto", resource_id=str(item.id), details={"sku": item.sku, "nome": item.name},
                      ip_address=request.client.host if request.client else None)
         db.commit()
         db.refresh(item)
         return item
     except IntegrityError:
         db.rollback()
-        raise HTTPException(status_code=409, detail="A product with this SKU already exists.")
+        raise HTTPException(status_code=409, detail="Já existe um produto com esse SKU")
 
 @router.get("/warehouses", response_model=list[WarehouseRead])
 def list_warehouses(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
@@ -84,14 +84,14 @@ def create_warehouse(payload: WarehouseCreate, request: Request,
     try:
         db.flush()
         record_audit(db, company_id=user.company_id, user_id=user.id, action="criar",
-                     resource="warehouse", resource_id=str(item.id), details=payload.model_dump(),
+                     resource="deposito", resource_id=str(item.id), details=payload.model_dump(),
                      ip_address=request.client.host if request.client else None)
         db.commit()
         db.refresh(item)
         return item
     except IntegrityError:
         db.rollback()
-        raise HTTPException(status_code=409, detail="A warehouse with this code already exists.")
+        raise HTTPException(status_code=409, detail="Já existe um depósito com esse código")
 
 @router.get("/inventory/stock", response_model=list[StockBalance])
 def stock_balance(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
@@ -133,7 +133,7 @@ def create_movement(payload: MovementCreate, request: Request,
     warehouse = db.query(Warehouse).filter(Warehouse.id == payload.warehouse_id,
                                            Warehouse.company_id == user.company_id, Warehouse.active.is_(True)).with_for_update().first()
     if product is None or warehouse is None:
-        raise HTTPException(status_code=404, detail="Product or warehouse not found in this company.")
+        raise HTTPException(status_code=404, detail="Produto ou depósito não encontrado nesta empresa")
     current = db.query(StockMovement).filter(
         StockMovement.company_id == user.company_id,
         StockMovement.product_id == product.id,
@@ -147,7 +147,7 @@ def create_movement(payload: MovementCreate, request: Request,
                     if int(row.data.get("produto_id", -1)) == product.id
                     and int(row.data.get("deposito_id", -1)) == warehouse.id), Decimal("0"))
     if payload.kind == "saida" and payload.quantity > balance - reserved:
-        raise HTTPException(status_code=409, detail="Insufficient available balance after reservations.")
+        raise HTTPException(status_code=409, detail="Saldo disponível insuficiente após considerar reservas")
     item = StockMovement(company_id=user.company_id, user_id=user.id, **payload.model_dump())
     db.add(item)
     record_audit(db, company_id=user.company_id, user_id=user.id, action=payload.kind,

@@ -33,7 +33,7 @@ class FinancialEntryCreate(BaseModel):
     @model_validator(mode="after")
     def validate_dates(self):
         if self.due_date < self.issue_date:
-            raise ValueError("The due date cannot be earlier than the issue date.")
+            raise ValueError("O vencimento não pode ser anterior à emissão")
         return self
 
 

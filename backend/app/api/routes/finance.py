@@ -11,7 +11,7 @@ from app.modules.platform.service import record_audit
 from app.modules.finance.models import FinancialAccount, FinancialEntry
 from app.modules.finance.schemas import FinancialAccountCreate, FinancialAccountRead, FinancialEntryCreate, FinancialEntryRead, FinancialSettlement
 
-router = APIRouter(prefix="/finance", tags=["Finance"])
+router = APIRouter(prefix="/finance", tags=["Financeiro"])
 FINANCE_ROLES = ("administrador", "financeiro")
 
 
@@ -33,13 +33,13 @@ def create_account(payload: FinancialAccountCreate, request: Request,
     db.add(account)
     try:
         db.flush()
-        _audit(db, user, request, "create", "financial_account", account.id, {"code": account.code})
+        _audit(db, user, request, "criar", "conta_financeira", account.id, {"codigo": account.code})
         db.commit()
         db.refresh(account)
         return account
     except IntegrityError:
         db.rollback()
-        raise HTTPException(status_code=409, detail="Unable to create the account.")
+        raise HTTPException(status_code=409, detail="Não foi possível cadastrar a conta")
 
 
 @router.get("/entries", response_model=list[FinancialEntryRead])
@@ -49,7 +49,7 @@ def list_entries(entry_type: str | None = Query(default=None, pattern=r"^(pagar|
                  limit: int = Query(default=100, ge=1, le=500), offset: int = Query(default=0, ge=0),
                  user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     if due_from and due_to and due_from > due_to:
-        raise HTTPException(status_code=422, detail="Invalid due-date range.")
+        raise HTTPException(status_code=422, detail="Período de vencimento inválido")
     query = db.query(FinancialEntry).filter_by(company_id=user.company_id)
     if entry_type:
         query = query.filter(FinancialEntry.entry_type == entry_type)
@@ -66,7 +66,7 @@ def list_entries(entry_type: str | None = Query(default=None, pattern=r"^(pagar|
 def get_entry(entry_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     entry = db.query(FinancialEntry).filter_by(id=entry_id, company_id=user.company_id).first()
     if entry is None:
-        raise HTTPException(status_code=404, detail="Entry not found.")
+        raise HTTPException(status_code=404, detail="Lançamento não encontrado")
     return entry
 
 
@@ -76,12 +76,12 @@ def create_entry(payload: FinancialEntryCreate, request: Request,
     if payload.account_id is not None:
         account = db.query(FinancialAccount).filter_by(id=payload.account_id, company_id=user.company_id, active=True).first()
         if account is None:
-            raise HTTPException(status_code=404, detail="Financial account not found in this company.")
+            raise HTTPException(status_code=404, detail="Conta financeira não encontrada nesta empresa")
     entry = FinancialEntry(company_id=user.company_id, created_by=user.id, **payload.model_dump())
     db.add(entry)
     db.flush()
-    _audit(db, user, request, "create_financial_entry", "financial_entry", entry.id,
-           {"entry_type": entry.entry_type, "amount": str(entry.amount), "due_date": str(entry.due_date)})
+    _audit(db, user, request, "criar_lancamento", "lancamento_financeiro", entry.id,
+           {"tipo": entry.entry_type, "valor": str(entry.amount), "vencimento": str(entry.due_date)})
     db.commit()
     db.refresh(entry)
     return entry
@@ -92,13 +92,13 @@ def settle_entry(entry_id: int, payload: FinancialSettlement, request: Request,
                  user: User = Depends(require_roles(*FINANCE_ROLES)), db: Session = Depends(get_db)):
     entry = db.query(FinancialEntry).filter_by(id=entry_id, company_id=user.company_id).with_for_update().first()
     if entry is None:
-        raise HTTPException(status_code=404, detail="Entry not found.")
+        raise HTTPException(status_code=404, detail="Lançamento não encontrado")
     if entry.status != "aberto":
-        raise HTTPException(status_code=409, detail="Only open entries can be settled.")
+        raise HTTPException(status_code=409, detail="Somente lançamentos em aberto podem ser baixados")
     entry.status = "pago" if entry.entry_type == "pagar" else "recebido"
     entry.settled_at = payload.settled_at
-    _audit(db, user, request, "settle_financial_entry", "financial_entry", entry.id,
-           {"status": entry.status, "settled_at": str(entry.settled_at)})
+    _audit(db, user, request, "baixar_lancamento", "lancamento_financeiro", entry.id,
+           {"situacao": entry.status, "data": str(entry.settled_at)})
     db.commit()
     db.refresh(entry)
     return entry

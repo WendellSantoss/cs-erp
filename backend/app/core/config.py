@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     api_prefix: str = "/api/v1"
     database_url: str = "sqlite:///./cs_erp_dev.db"
     cors_origins: str = "http://localhost:5173"
-    secret_key: str = "development-only-change-this-secret"
+    secret_key: str = "desenvolvimento-apenas-altere-esta-chave"
     jwt_algorithm: str = "HS256"
     access_token_minutes: int = 20
 
@@ -16,8 +16,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_production_secrets(self):
-        if self.app_env == "production" and (self.secret_key == "development-only-change-this-secret" or len(self.secret_key) < 32):
-            raise ValueError("Set a strong SECRET_KEY (at least 32 characters) in production")
+        if self.app_env == "production" and (self.secret_key == "desenvolvimento-apenas-altere-esta-chave" or len(self.secret_key) < 32):
+            raise ValueError("Defina SECRET_KEY forte (mínimo 32 caracteres) em produção")
         return self
 
     @property

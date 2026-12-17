@@ -1,29 +1,29 @@
-# Project Governance
+# Governança do projeto
 
-## Project status
+## Situação
 
-CS-ERP is maintained in a public repository and is under active development. This document describes an initial governance process that may be revised as the project matures.
+O CS-ERP é mantido em um repositório público e encontra-se em desenvolvimento ativo. Este documento descreve um processo de governança inicial, sujeito a revisão conforme o projeto amadurecer.
 
-## Responsibilities
+## Responsabilidades
 
-- **Maintainer:** organizes priorities, evaluates contributions, manages releases, and decides on repository changes.
-- **Contributors:** propose improvements, fix issues, document changes, and follow project guidelines.
-- **Reporters:** provide reproducible information about defects and needs.
+- **Mantenedor:** organiza prioridades, avalia contribuições, administra versões e decide sobre alterações no repositório.
+- **Contribuidores:** propõem melhorias, corrigem problemas, documentam mudanças e respeitam as diretrizes do projeto.
+- **Relatores:** fornecem informações reproduzíveis sobre falhas e necessidades.
 
-These roles describe workflow responsibilities; they do not imply formal positions or an already established team.
+Essas funções descrevem responsabilidades no fluxo de trabalho e não representam cargos ou uma equipe formal já constituída.
 
-## Decision-making
+## Tomada de decisão
 
-1. Changes must be proposed through an issue or pull request.
-2. Significant technical decisions should record context, alternatives, and consequences.
-3. Changes must respect security, data integrity, compatibility, and testing requirements.
-4. The maintainer reviews and integrates contributions based on quality, scope, and priority.
-5. Decisions may be revisited when new evidence or requirements emerge.
+1. Mudanças devem ser propostas por issue ou pull request.
+2. Decisões técnicas relevantes devem registrar contexto, alternativas e consequências.
+3. Alterações devem respeitar segurança, integridade dos dados, compatibilidade e testes.
+4. O mantenedor avalia e integra contribuições conforme qualidade, escopo e prioridade.
+5. Decisões podem ser revistas quando surgirem evidências ou requisitos novos.
 
-## Contributions and conduct
+## Contribuições e comportamento
 
-All participation must follow the [Code of Conduct](CODE_OF_CONDUCT.md) and the [contribution guidelines](CONTRIBUTING.md).
+Toda participação deve respeitar o [Código de Conduta](CODE_OF_CONDUCT.md) e as orientações de [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Changes to this document
+## Alterações neste documento
 
-Governance improvements may be proposed through a pull request that explains the rationale and expected impact.
+Propostas de melhoria da governança podem ser apresentadas por pull request, com justificativa e impacto esperado.

@@ -13,7 +13,7 @@ def assign_role(db: Session, user: User, role_name: str) -> None:
     role = db.query(Role).filter(Role.company_id == user.company_id, Role.name == role_name).first()
     if role is None:
         role = Role(company_id=user.company_id, name=role_name,
-                    description="Platform access role")
+                    description="Papel de acesso da plataforma")
         db.add(role)
         db.flush()
     if role not in user.roles:

@@ -1,7 +1,7 @@
 const API_URL = (import.meta as ImportMeta & { env?: { VITE_API_URL?: string } }).env?.VITE_API_URL ?? "http://localhost:8000/api/v1";
-export type User = { id:number; company_id:number; branch_id:number|null; name:string; email:string; active:boolean; created_at:string; roles:string[] };
-export type Branch = { id:number; company_id:number; name:string; code:string; city:string|null; state:string|null; active:boolean; created_at:string };
-export type Company = { id:number; name:string; slug:string; active:boolean; created_at:string };
+export type Usuario = { id:number; company_id:number; branch_id:number|null; name:string; email:string; active:boolean; created_at:string; roles:string[] };
+export type Filial = { id:number; company_id:number; name:string; code:string; city:string|null; state:string|null; active:boolean; created_at:string };
+export type Empresa = { id:number; name:string; slug:string; active:boolean; created_at:string };
 
 let token: string | null = sessionStorage.getItem("cs_erp_token");
 export function setToken(value: string | null) {
@@ -15,8 +15,8 @@ export async function api<T>(path:string, options:RequestInit = {}):Promise<T> {
   if (token) headers.set("Authorization",`Bearer ${token}`);
   const response = await fetch(`${API_URL}${path}`,{...options,headers});
   if (response.status === 204) return undefined as T;
-  const data = await response.json().catch(()=>({detail:"Invalid server response"}));
-  if (!response.ok) throw new Error(data.detail ?? "Unable to complete the operation");
+  const data = await response.json().catch(()=>({detail:"Resposta inválida do servidor"}));
+  if (!response.ok) throw new Error(data.detail ?? "Não foi possível concluir a operação");
   return data as T;
 }
 
@@ -26,8 +26,8 @@ export async function downloadCsv(path:string,filename:string):Promise<void>{
   if(token)headers.set("Authorization",`Bearer ${token}`);
   const response=await fetch(`${API_URL}${path}`,{headers});
   if(!response.ok){
-    const data=await response.json().catch(()=>({detail:"Unable to export the report"}));
-    throw new Error(data.detail??"Unable to export the report.");
+    const data=await response.json().catch(()=>({detail:"Não foi possível exportar o relatório"}));
+    throw new Error(data.detail??"Não foi possível exportar o relatório");
   }
   const blob=await response.blob();
   const url=URL.createObjectURL(blob);

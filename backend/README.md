@@ -1,28 +1,28 @@
-# Application Service
+# Serviço de aplicação
 
-API developed with FastAPI and organized as a modular monolith.
+API desenvolvida com FastAPI e organizada como monólito modular.
 
-## Internal organization
+## Organização interna
 
-- `api/`: HTTP routes and contracts.
-- `core/`: shared configuration and security mechanisms.
-- `db/`: database connection and session management.
-- `modules/`: business modules separated by responsibility.
-- `shared/`: components reusable across modules.
+- `api/`: rotas e contratos HTTP.
+- `core/`: configurações e mecanismos de segurança compartilhados.
+- `db/`: conexão e gerenciamento de sessões do banco de dados.
+- `modules/`: módulos de negócio separados por responsabilidade.
+- `shared/`: componentes reutilizáveis entre módulos.
 
-## Installation and execution
+## Instalação e execução
 
-Run the commands from the repository root:
+Execute os comandos a partir da pasta principal do repositório:
 
 ```bash
 pip install -e ".[dev]"
 uvicorn app.main:app --app-dir backend --reload
 ```
 
-## Tests
+## Testes
 
 ```bash
 pytest
 ```
 
-Also see `docs/INSTALLATION-AND-EXECUTION.md` for complete environment setup.
+Consulte também `docs/INSTALACAO-E-EXECUCAO.md` para configurar o ambiente completo.

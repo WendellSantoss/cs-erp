@@ -1,246 +1,246 @@
-# CS-ERP Security Policy
+# Política de Segurança do CS-ERP
 
-## 1. Purpose and commitment
+## 1. Objetivo e compromisso
 
-CS-ERP security must be considered throughout the software lifecycle: planning, implementation, review, testing, deployment, and operations. This policy explains how to report vulnerabilities, which components are in scope, how reports are assessed, and which minimum practices must be followed.
+A segurança do CS-ERP deve ser considerada em todo o ciclo de vida do software: planejamento, implementação, revisão, testes, implantação e operação. Esta política descreve como comunicar vulnerabilidades, quais componentes estão no escopo, como os relatos serão avaliados e quais práticas mínimas devem ser adotadas.
 
-> **Maturity status:** CS-ERP remains under active development. The project does not claim to have undergone an independent audit, hold a security certification, or be ready to process real business data in production. Existing controls are partial and require continuous validation.
+> **Estado de maturidade:** o CS-ERP permanece em desenvolvimento ativo. O projeto não declara possuir auditoria independente, certificação de segurança ou prontidão para processar dados empresariais reais em produção. Os controles existentes são parciais e precisam de validação contínua.
 
-## 2. How to report a vulnerability
+## 2. Como comunicar uma vulnerabilidade
 
-Do not publish exploitable details in public issues, discussions, pull requests, or comments.
+Não publique detalhes exploráveis em issues, discussões, pull requests ou comentários públicos.
 
-Use GitHub's private vulnerability reporting feature, if enabled:
+Utilize o recurso privado de relato de vulnerabilidades do GitHub, se estiver habilitado:
 https://github.com/WendellSantoss/cs-erp/security
 
-If the option is unavailable, use a private contact channel published by the maintainer. Do not work around its unavailability by publishing a proof of concept publicly.
+Se a opção não estiver disponível, procure um canal privado de contato divulgado pelo mantenedor. Não tente contornar a indisponibilidade publicando uma prova de conceito em área pública.
 
-### Recommended information
+### Informações recomendadas
 
-A useful report may include:
-- a summary of the issue;
-- the affected component, route, or file;
-- the observed version, tag, or commit;
-- the environment and preconditions;
-- potential impact on confidentiality, integrity, and availability;
-- minimal steps to reproduce in an environment you own and are authorized to test;
-- sanitized evidence;
-- a suggested mitigation, if known.
+Um relato útil pode conter:
+- resumo do problema;
+- componente, rota ou arquivo afetado;
+- versão, tag ou commit observado;
+- ambiente e pré-condições;
+- impacto potencial em confidencialidade, integridade e disponibilidade;
+- passos mínimos para reproduzir em ambiente próprio e autorizado;
+- evidências sanitizadas;
+- mitigação sugerida, se conhecida.
 
-Use fictional data. Remove tokens, passwords, cookies, keys, private addresses, personal data, and customer information before attaching evidence.
+Utilize dados fictícios. Remova tokens, senhas, cookies, chaves, endereços privados, dados pessoais e informações de clientes antes de anexar evidências.
 
-## 3. Technical scope
+## 3. Escopo técnico
 
-The following vulnerability categories are in scope.
+Podem ser reportadas vulnerabilidades relacionadas a:
 
-### Application and API
-- authentication, authorization, and session management;
-- input validation and serialization;
-- information disclosure in responses;
-- record access controls;
-- business logic flaws;
-- execution of operations without permission.
+### Aplicação e API
+- autenticação, autorização e gerenciamento de sessão;
+- validação de entrada e serialização;
+- exposição de informações em respostas;
+- controles de acesso a registros;
+- falhas de lógica de negócio;
+- execução de operações sem permissão.
 
-### Isolation and persistence
-- cross-company or cross-branch access;
-- queries that ignore organizational scope;
-- referential integrity failures;
-- exposure through filters, reports, and exports;
-- migrations that compromise data;
-- excessive database permissions.
+### Isolamento e persistência
+- acesso entre empresas ou filiais;
+- consultas que ignoram escopo organizacional;
+- falhas de integridade referencial;
+- exposição por filtros, relatórios e exportações;
+- migrações que comprometam dados;
+- permissões excessivas no banco.
 
-### Interface and integrations
-- improper token storage;
-- data exposure in the browser;
-- insecure API communication;
-- inadequate CORS configuration;
-- integrations that trust unverified data;
-- unsafe error handling.
+### Interface e integrações
+- armazenamento indevido de tokens;
+- exposição de dados no navegador;
+- comunicação insegura com a API;
+- configuração inadequada de CORS;
+- integrações que confiam em dados não verificados;
+- tratamento inseguro de erros.
 
-### Infrastructure and supply chain
-- container images;
-- deployment files;
-- workflows and automation permissions;
-- vulnerable dependencies;
-- accidental secret exposure;
-- network and service configuration.
+### Infraestrutura e cadeia de fornecimento
+- imagens de contêiner;
+- arquivos de implantação;
+- workflows e permissões de automação;
+- dependências vulneráveis;
+- exposição acidental de segredos;
+- configurações de rede e serviços.
 
-## 4. Out-of-scope activities
+## 4. Atividades fora do escopo
 
-This policy does not authorize:
-- testing systems, accounts, or data belonging to third parties;
-- aggressive scanning or load testing against shared services;
-- social engineering, phishing, or attempted physical access;
-- intentional service disruption;
-- extraction, modification, or deletion of data;
-- exploitation beyond what is necessary to demonstrate the issue;
-- production testing without express authorization from the environment owner.
+Não são autorizados, por esta política:
+- testes contra sistemas, contas ou dados de terceiros;
+- varreduras agressivas ou testes de carga contra serviços compartilhados;
+- engenharia social, phishing ou tentativa de acesso físico;
+- interrupção intencional de disponibilidade;
+- extração, alteração ou exclusão de dados;
+- exploração além do necessário para demonstrar o problema;
+- testes em produção sem autorização expressa do responsável pelo ambiente.
 
-Non-security bugs may be submitted as regular issues, provided they do not expose sensitive data.
+Relatos de bugs sem impacto de segurança podem ser enviados como issues comuns, desde que não exponham dados sensíveis.
 
-## 5. Handling process
+## 5. Processo de tratamento
 
-The expected process is:
+O fluxo esperado é:
 
-1. **Receipt:** record the report and preserve confidentiality.
-2. **Triage:** confirm that the issue relates to the project and that sufficient information is available.
-3. **Reproduction:** assess the behavior in an isolated environment using synthetic data.
-4. **Analysis:** identify the cause, impact, scope, and preconditions.
-5. **Mitigation:** reduce risk while preparing the definitive fix.
-6. **Correction:** change the affected code, configuration, or procedure.
-7. **Regression:** add tests to prevent recurrence.
-8. **Validation:** review the fix and possible side effects.
-9. **Communication:** report the resolution and coordinate responsible disclosure.
+1. **Recebimento:** registrar o relato e preservar sua confidencialidade.
+2. **Triagem:** confirmar se o problema está relacionado ao projeto e se há informação suficiente.
+3. **Reprodução:** avaliar o comportamento em ambiente isolado e com dados sintéticos.
+4. **Análise:** identificar causa, impacto, alcance e pré-condições.
+5. **Mitigação:** reduzir o risco enquanto a correção definitiva é preparada.
+6. **Correção:** alterar o código, configuração ou procedimento afetado.
+7. **Regressão:** adicionar testes para impedir recorrência.
+8. **Validação:** revisar a correção e os possíveis efeitos colaterais.
+9. **Comunicação:** informar a resolução e coordenar divulgação responsável.
 
-There is no formal SLA or guaranteed response time at this stage. Priority depends on severity, reproducibility, and maintainer capacity.
+Não existe SLA formal ou prazo garantido de resposta neste estágio. A prioridade dependerá da gravidade, da capacidade de reprodução e dos recursos dos mantenedores.
 
-## 6. Severity assessment
+## 6. Avaliação de severidade
 
-Classification should consider impact, scope, exploitability, required privileges, and data exposure.
+A classificação deve considerar impacto, alcance, facilidade de exploração, privilégios exigidos e exposição dos dados.
 
-| Category | Conceptual example | Indicative priority |
+| Categoria | Exemplo conceitual | Prioridade indicativa |
 |---|---|---|
-| Critical | Broad and direct compromise of data or administrative control | Immediate containment |
-| High | Unauthorized access to business data or privileged actions | Priority fix |
-| Medium | Limited exposure or modification with additional conditions | Plan a near-term fix |
-| Low | Restricted impact and low abuse potential | Record and prioritize |
+| Crítica | Comprometimento amplo e direto de dados ou controle administrativo | Contenção imediata |
+| Alta | Acesso não autorizado a dados empresariais ou ações privilegiadas | Correção prioritária |
+| Média | Exposição ou alteração limitada, com condições adicionais | Planejar correção próxima |
+| Baixa | Impacto restrito e baixa possibilidade de abuso | Registrar e priorizar |
 
-This classification is guidance. A specific case may require different handling depending on context.
+A classificação é orientativa. Um caso específico pode exigir tratamento diferente conforme o contexto.
 
-## 7. Coordinated disclosure
+## 7. Divulgação coordenada
 
-Reporters are asked to:
-- allow a reasonable opportunity for analysis and remediation;
-- avoid disclosing identifiers, data, or exploitable steps before mitigation;
-- avoid testing the issue on third-party systems;
-- avoid publishing data obtained during the investigation;
-- coordinate any disclosure in advance.
+Solicita-se que quem reportar:
+- aguarde oportunidade razoável para análise e correção;
+- não divulgue identificadores, dados ou passos exploráveis antes da mitigação;
+- não explore o problema em sistemas de terceiros;
+- não publique dados obtidos durante a investigação;
+- combine previamente qualquer divulgação coordenada.
 
-The project does not announce a vulnerability reward program. No payment, recognition, or remediation deadline is promised.
+O projeto não anuncia programa de recompensa por vulnerabilidades. Não há promessa de pagamento, reconhecimento ou prazo de correção.
 
-## 8. Expected development security controls
+## 8. Controles de segurança esperados no desenvolvimento
 
-### Identity and authentication
-- Store passwords using an appropriate password-hashing algorithm, never in plaintext.
-- Define token expiration and validation.
-- Avoid logging credentials and tokens.
-- Plan session revocation, account recovery, and multi-factor authentication.
-- Apply protection against automated authentication attempts.
+### Identidade e autenticação
+- Armazenar senhas com algoritmo de hash apropriado, nunca em texto puro.
+- Definir expiração e validação dos tokens.
+- Evitar registrar credenciais e tokens em logs.
+- Planejar revogação de sessão, recuperação de conta e autenticação multifator.
+- Aplicar proteção contra tentativas automatizadas de autenticação.
 
-### Authorization
-- Validate permissions on the server for every protected operation.
-- Apply least privilege.
-- Do not trust identifiers or permissions sent by the browser.
-- Test both allowed and denied access paths.
-- Review new and existing routes after role-model changes.
+### Autorização
+- Validar permissões no servidor em cada operação protegida.
+- Aplicar menor privilégio.
+- Não confiar em identificadores ou permissões enviados pelo navegador.
+- Testar caminhos de acesso permitido e negado.
+- Revisar rotas novas e antigas após alterações no modelo de papéis.
 
-### Company isolation
-- Derive scope from the authenticated identity.
-- Apply scope to queries, updates, deletions, and exports.
-- Do not allow a valid identifier to access another company's records.
-- Create tests with more than one company and branch.
-- Assess background tasks and reports, not only query endpoints.
+### Isolamento empresarial
+- Derivar o escopo da identidade autenticada.
+- Aplicar o escopo nas consultas, alterações, exclusões e exportações.
+- Evitar que um identificador válido permita acessar registros de outra empresa.
+- Criar testes com mais de uma empresa e filial.
+- Avaliar tarefas em segundo plano e relatórios, não apenas endpoints de consulta.
 
-### Input, output, and errors
-- Validate data format, size, and domain.
-- Use parameterized queries or an ORM.
-- Encode output according to context.
-- Do not return stack traces or internal details to clients.
-- Limit uploads and validate type and content when file support exists.
+### Entrada, saída e erros
+- Validar formato, tamanho e domínio dos dados.
+- Usar consultas parametrizadas ou ORM.
+- Codificar saídas conforme o contexto.
+- Não devolver stack traces ou detalhes internos ao cliente.
+- Limitar uploads e validar tipo e conteúdo quando houver suporte a arquivos.
 
-### Database and infrastructure
-- Use database accounts with least privilege.
-- Restrict network access.
-- Manage secrets outside the repository.
-- Apply migrations in a controlled manner.
-- Encrypt traffic in deployed environments.
-- Protect backups and test restoration.
-- Update dependencies and images after compatibility review.
+### Banco e infraestrutura
+- Utilizar contas de banco com privilégios mínimos.
+- Restringir acesso de rede.
+- Gerenciar segredos fora do repositório.
+- Aplicar migrações de forma controlada.
+- Criptografar tráfego em ambientes publicados.
+- Manter backups protegidos e testar sua restauração.
+- Atualizar dependências e imagens com revisão de compatibilidade.
 
-## 9. Logs, auditing, and privacy
+## 9. Logs, auditoria e privacidade
 
-Record enough events to investigate relevant operations without turning logs into a repository of personal data or secrets.
+Registre eventos suficientes para investigar operações relevantes, sem transformar logs em repositório de dados pessoais ou segredos.
 
-Avoid logging:
-- passwords and recovery codes;
-- tokens, cookies, and keys;
-- complete payment data;
-- personal documents without a need;
-- full payloads that may contain confidential information.
+Evite registrar:
+- senhas e códigos de recuperação;
+- tokens, cookies e chaves;
+- dados completos de pagamento;
+- documentos pessoais sem necessidade;
+- payloads integrais que possam conter informações confidenciais.
 
-Define access, retention, integrity, and disposal of records. Audit data is itself protected and must not be accessible indiscriminately.
+Defina acesso, retenção, integridade e descarte dos registros. A auditoria também é um recurso protegido e não deve ser acessível indiscriminadamente.
 
-Real-world use requires assessment of applicable legal and contractual obligations, including Brazil's LGPD where relevant.
+O uso real do sistema exige avaliação das obrigações legais e contratuais aplicáveis, incluindo a LGPD quando pertinente.
 
-## 10. Operator guidance
+## 10. Orientações para operadores
 
-Before making an instance available:
-- generate unique, strong secrets;
-- remove demonstration credentials and accounts;
-- use HTTPS;
-- restrict CORS;
-- restrict network and database access;
-- configure backups and test restoration;
-- update dependencies in a controlled manner;
-- define monitoring and alerts;
-- configure log retention;
-- document owners and incident procedures;
-- validate user and service permissions;
-- test isolation using distinct accounts and companies.
+Antes de disponibilizar uma instância:
+- gere segredos exclusivos e fortes;
+- remova credenciais e contas de demonstração;
+- utilize HTTPS;
+- restrinja CORS;
+- restrinja rede e acesso ao banco;
+- configure backups e teste restauração;
+- atualize dependências de forma controlada;
+- defina monitoramento e alertas;
+- configure retenção de logs;
+- documente responsáveis e procedimentos de incidente;
+- valide permissões de usuários e serviços;
+- teste o isolamento com contas e empresas distintas.
 
-Do not expose administrative consoles, databases, or internal services directly to the internet without appropriate controls.
+Não exponha consoles administrativos, bancos ou serviços internos diretamente à internet sem controles adequados.
 
-## 11. Known limitations and transparency
+## 11. Limitações conhecidas e transparência
 
-The current code includes initial controls, including Argon2 password hashing, expiring JWTs, and initial identity, company, and authorization checks. The presence of these mechanisms does not prove complete coverage or remove the need for review.
+O código atual possui controles iniciais, incluindo hash de senhas com Argon2, uso de JWT com expiração e verificações iniciais de identidade, empresa e autorização. A presença desses mecanismos não comprova cobertura completa nem elimina a necessidade de revisão.
 
-Areas requiring validation or further work:
-- effective token revocation and session management;
-- MFA and secure account recovery;
-- attempt throttling and protection against abusive automation;
-- systematic authorization review across all routes;
-- isolation coverage in listings, reports, and tasks;
-- auditing, retention, and protection of records;
-- PostgreSQL integration and concurrency tests;
-- secret management and deployment hardening;
-- dependency and image analysis;
-- independent review and authorized penetration testing.
+Pontos que exigem validação ou evolução:
+- revogação efetiva de tokens e gerenciamento de sessões;
+- MFA e recuperação segura de conta;
+- limitação de tentativas e proteção contra automação abusiva;
+- revisão sistemática de autorização em todas as rotas;
+- cobertura de isolamento em listagens, relatórios e tarefas;
+- auditoria, retenção e proteção dos registros;
+- testes com PostgreSQL e cenários concorrentes;
+- gestão de segredos e endurecimento de implantação;
+- análise de dependências e imagens;
+- revisão independente e testes de penetração autorizados.
 
-Logout and token behavior must be checked in the code and tests for the version in use. Do not assume that discarding a token in the browser revokes a credential already issued by the server.
+O comportamento de logout e de tokens deve ser conferido no código e nos testes da versão utilizada. Não presuma que descartar um token no navegador revogue uma credencial já emitida no servidor.
 
-## 12. Security in contributions
+## 12. Segurança nas contribuições
 
-Pull requests that change sensitive areas should explain:
-- which assets and data are affected;
-- which permissions are required;
-- how company scope is enforced;
-- which negative scenarios were tested;
-- whether configuration or migrations change;
-- how the change will be monitored;
-- which limitations remain.
+Pull requests que alterem áreas sensíveis devem explicar:
+- quais ativos e dados são afetados;
+- quais permissões são necessárias;
+- como o escopo empresarial é aplicado;
+- quais cenários negativos foram testados;
+- se há mudança de configuração ou migração;
+- como a alteração será monitorada;
+- quais limitações permanecem.
 
-Also see [CONTRIBUTING.md](CONTRIBUTING.md), the [security review guide](docs/SECURITY-REVIEW-GUIDE.md), and the [incident response guide](docs/INCIDENT-RESPONSE-GUIDE.md).
+Consulte também [Como contribuir](CONTRIBUTING.md), [Revisão de segurança](documentacao/REVISAO-DE-SEGURANCA.md) e [Resposta a incidentes](documentacao/RESPOSTA-A-INCIDENTES.md).
 
-## 13. Incidents and response
+## 13. Incidentes e resposta
 
-If an incident is suspected in an instance:
-1. preserve evidence without expanding access to data;
-2. identify potentially affected systems and accounts;
-3. contain compromised access in a controlled manner;
-4. preserve relevant logs;
-5. rotate exposed credentials;
-6. assess data and service integrity;
-7. restore operations only after validation;
-8. document the cause, impact, and preventive actions.
+Em caso de suspeita de incidente em uma instância:
+1. preserve evidências sem ampliar o acesso aos dados;
+2. identifique sistemas e contas potencialmente afetados;
+3. contenha o acesso comprometido de forma controlada;
+4. preserve logs relevantes;
+5. rotacione credenciais expostas;
+6. avalie integridade de dados e serviços;
+7. restaure a operação somente após validação;
+8. documente causa, impacto e ações preventivas.
 
-The environment owner must lead the response, considering applicable legal, contractual, and communication obligations.
+A resposta deve ser conduzida pelo responsável pelo ambiente, considerando obrigações legais, contratuais e de comunicação aplicáveis.
 
-## 14. Policy updates
+## 14. Atualizações desta política
 
-Significant changes to this policy must be recorded in the repository change history. Consult Git history to identify the corresponding version and commit.
+Mudanças relevantes nesta política devem ser registradas no histórico do repositório. Consulte o histórico Git para identificar a versão e o commit correspondentes.
 
 ---
 
-**Repository:** https://github.com/WendellSantoss/cs-erp  
-**Reporting channel:** GitHub Security Advisories / private reporting, if enabled  
-**Language:** English
+**Repositório:** https://github.com/WendellSantoss/cs-erp  
+**Canal de relato:** GitHub Security Advisories / relato privado, se habilitado  
+**Idioma:** Português

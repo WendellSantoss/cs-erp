@@ -1,31 +1,31 @@
-# Support
+# Suporte e dúvidas
 
-This document explains how to get help using, configuring, or developing CS-ERP.
+Este documento explica como buscar ajuda para utilizar, configurar ou desenvolver o CS-ERP.
 
-## Before requesting support
+## Antes de solicitar suporte
 
-1. Read the [README](README.md) and the technical documentation.
-2. Check whether the issue occurs on the latest version of the `main` branch.
-3. Search [existing issues](https://github.com/WendellSantoss/cs-erp/issues) to avoid duplicates.
-4. Collect error messages, reproduction steps, and the expected behavior.
+1. Consulte o [README](README.md) e a documentação em `documentacao/`.
+2. Verifique se o problema ocorre na versão mais recente da branch `main`.
+3. Consulte as [issues existentes](https://github.com/WendellSantoss/cs-erp/issues) para evitar duplicidade.
+4. Reúna mensagens de erro, etapas para reproduzir e o comportamento esperado.
 
-## How to request help
+## Como pedir ajuda
 
-Open an issue in the repository and include:
-- context and objective;
-- environment details (operating system, Python, Node.js, and database versions);
-- steps to reproduce;
-- expected and observed results;
-- relevant logs, with personal data, tokens, passwords, and other secrets removed.
+Abra uma issue no repositório e informe:
+- contexto e objetivo;
+- ambiente (sistema operacional, versões de Python, Node.js e banco);
+- passos para reproduzir;
+- resultado esperado e resultado observado;
+- logs relevantes, removendo dados pessoais, tokens, senhas e outros segredos.
 
-## Bug reports
+## Relato de falhas
 
-Use the [bug report template](.github/ISSUE_TEMPLATE/relatar-defeito.md), when available.
+Use o modelo de [relato de defeito](.github/ISSUE_TEMPLATE/relatar-defeito.md), quando disponível.
 
-## Security
+## Segurança
 
-Do not publish exploitable vulnerabilities, credentials, or customer data in public issues. Follow the policy in [SECURITY.md](SECURITY.md).
+Não publique vulnerabilidades exploráveis, credenciais ou dados de clientes em issues públicas. Siga a política descrita em [SECURITY.md](SECURITY.md).
 
-## Support scope
+## Escopo do suporte
 
-CS-ERP is under active development. Availability, commercial support, and production compatibility are not guaranteed. Requests are evaluated according to priority, impact, and maintenance capacity.
+O CS-ERP está em desenvolvimento ativo. Não há garantia de disponibilidade, suporte comercial ou compatibilidade de produção. Solicitações são avaliadas conforme prioridade, impacto e capacidade de manutenção.

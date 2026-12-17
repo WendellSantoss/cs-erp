@@ -4,7 +4,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.base import Base
 
 class Company(Base):
-    """Organization that defines the ERP data and permission boundaries."""
+    """Organização que delimita os dados e as permissões do ERP."""
     __tablename__ = "companies"
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(160), nullable=False)

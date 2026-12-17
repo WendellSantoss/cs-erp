@@ -7,8 +7,8 @@
 
 
 /* ==========================================================
-   Motion and microinteraction system — CS-ERP
-   Functional, subtle, and accessibility-friendly animations.
+   Sistema de movimento e microinterações — CS-ERP
+   Animações funcionais, discretas e compatíveis com acessibilidade.
    ========================================================== */
 :root {
   --motion-fast: 140ms;
@@ -294,7 +294,7 @@ button:disabled { cursor: not-allowed; opacity: .65; }
 }
 
 
-/* Financial area integrated with the specialized API */
+/* Área financeira integrada à API especializada */
 .finance-actions { display:flex; align-items:center; gap:9px; }
 .finance-stats article > span { display:flex; align-items:center; gap:7px; }
 .finance-stats article > span svg { color:#2563eb; }
@@ -315,7 +315,7 @@ button:disabled { cursor: not-allowed; opacity: .65; }
 }
 
 
-/* Master data, products, and inventory */
+/* Cadastros, produtos e inventário */
 .stock-tabs { display:flex; gap:6px; flex-wrap:wrap; margin:16px 0; padding:5px; border:1px solid #e5ebf3; border-radius:12px; background:#fff; }
 .stock-tabs button { padding:9px 13px; border:0; border-radius:8px; background:transparent; color:#64748b; font-size:11px; transition:background var(--motion-standard),color var(--motion-standard); }
 .stock-tabs button:hover { background:#f1f5f9; }
@@ -334,7 +334,7 @@ button:disabled { cursor: not-allowed; opacity: .65; }
 }
 
 
-/* Notification center */
+/* Central de notificações */
 .notification-center { margin:20px 0 24px; padding:18px; border:1px solid #e5ebf3; border-radius:16px; background:#fff; }
 .notification-heading,.notification-actions,.notification-summary,.notification-title { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .notification-heading h3 { display:flex; align-items:center; gap:8px; margin:5px 0; color:#172033; font-size:16px; }
@@ -365,7 +365,7 @@ button:disabled { cursor: not-allowed; opacity: .65; }
 }
 
 
-/* Workspace query pagination */
+/* Paginação das consultas do workspace */
 
 .workspace-pagination{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 2px;color:var(--muted,#64748b);font-size:.84rem}
 .workspace-pagination>div{display:flex;align-items:center;gap:10px}
@@ -376,7 +376,7 @@ button:disabled { cursor: not-allowed; opacity: .65; }
 
 
 
-/* Management reports dashboard */
+/* Painel gerencial de relatórios */
 .reports-panel{display:grid;gap:18px}
 .reports-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .reports-heading h3{margin:5px 0;font-size:1.25rem}
@@ -399,7 +399,7 @@ button:disabled { cursor: not-allowed; opacity: .65; }
 
 
 /* =========================================================
-   CS-ERP — Premium design system / technology interface
+   CS-ERP — Design system premium / interface tecnológica
    ========================================================= */
 :root{
   color-scheme:light;
@@ -611,7 +611,7 @@ body{background:var(--cs-bg);color:var(--cs-ink);font-feature-settings:"ss01" on
 }
 
 
-/* CS-ERP · Module experience */
+/* CS-ERP · Experiência por módulo */
 .workspace-modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:13px;margin:22px 0}
 .workspace-module{display:grid;grid-template-columns:42px minmax(0,1fr) 18px;align-items:center;gap:12px;text-align:left;min-height:104px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 .workspace-module-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#edf4ff,#e2edff);color:#2d62c7;border:1px solid #dce8fb}
@@ -662,7 +662,7 @@ body{background:var(--cs-bg);color:var(--cs-ink);font-feature-settings:"ss01" on
 @media(max-width:560px){.stock-list-tools{width:100%;justify-content:stretch}.stock-list-tools .search-box{flex:1;min-width:0}.finance-filter-tools .search-box{min-width:0}.finance-status-filter{flex:1}.finance-status-filter select{max-width:none;width:100%}}
 
 
-/* Domain analytics dashboards */
+/* Dashboards analíticos por domínio */
 .module-insights-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 22px}
 .module-insight-card{min-width:0;padding:19px 20px;border:1px solid #e5ebf4;border-radius:15px;background:linear-gradient(145deg,#fff,#fbfdff);box-shadow:0 3px 12px rgba(20,39,73,.035)}
 .module-insight-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
@@ -684,7 +684,7 @@ body{background:var(--cs-bg);color:var(--cs-ink);font-feature-settings:"ss01" on
 @media(prefers-reduced-motion:reduce){.activity-bar-track i,.status-chart-track i{transition:none}}
 
 
-/* Reports: exploration filters */
+/* Relatórios: filtros de exploração */
 .reports-table-heading{display:grid;gap:13px;margin-bottom:14px}
 .reports-table-heading h4{margin:0 0 5px}
 .reports-table-heading p{font-size:11px;color:#8794a8}
@@ -696,7 +696,7 @@ body{background:var(--cs-bg);color:var(--cs-ink);font-feature-settings:"ss01" on
 @media(max-width:600px){.reports-table-filters{align-items:stretch}.reports-table-filters label{flex:1}.reports-table-filters select{max-width:none;width:100%}.reports-table-filters .search-box{flex-basis:100%}}
 
 
-/* Specialized business domain dashboards */
+/* Painéis especializados dos domínios de negócio */
 .domain-dashboard{margin:18px 0 22px;padding:22px;border:1px solid #e3eaf4;border-radius:17px;background:linear-gradient(145deg,#fff 0%,#f9fbff 100%);box-shadow:0 5px 20px rgba(23,44,79,.045)}
 .domain-dashboard-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:19px}
 .domain-dashboard-heading h4{margin:5px 0 6px;color:#1b3152;font-size:17px;letter-spacing:-.035em}

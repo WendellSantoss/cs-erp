@@ -1,307 +1,307 @@
 <div align="center">
 
 # CS-ERP
-### Integrated Enterprise Management Platform
+### Plataforma de Gestão Empresarial Integrada
 
-**Modular architecture · Business operations · Multi-company management · Traceability · Software engineering**
+**Arquitetura modular · Operações empresariais · Controle multiempresa · Rastreabilidade · Engenharia de software**
 
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/Frontend-React-61DAFB?logo=react&logoColor=20232A)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![License](https://img.shields.io/badge/Status-In%20development-orange)](#project-status)
+[![License](https://img.shields.io/badge/Status-Em%20desenvolvimento-orange)](#estado-do-projeto)
 
-[Overview](#1-overview) · [Architecture](#3-software-architecture) · [Modules](#4-domains-and-modules) · [Installation](#9-installation-and-execution) · [Interface](#7-user-experience-and-animations) · [Quality](#11-quality-and-testing) · [Documentation](#17-technical-documentation)
+[Visão geral](#visão-geral) · [Arquitetura](#arquitetura-de-software) · [Módulos](#domínios-e-módulos) · [Instalação](#instalação-e-execução) · [Interface](#experiência-de-uso-e-animações) · [Qualidade](#qualidade-e-testes) · [Documentação](#documentação-técnica)
 
 </div>
 
 ---
 
-## 1. Overview
+## 1. Visão geral
 
-**CS-ERP** is an Enterprise Resource Planning (ERP) platform project designed to centralize information, standardize administrative routines, and support operational processes through a modular structure. Its purpose is to provide an integrated foundation for managing companies, organizational units, users, master records, inventory, purchasing, sales, finance, logistics, operations, and management information.
+O **CS-ERP** é um projeto de plataforma de planejamento de recursos empresariais (*Enterprise Resource Planning — ERP*) concebido para centralizar informações, padronizar rotinas administrativas e apoiar processos operacionais em uma estrutura modular. Seu propósito é oferecer uma base integrada para gestão de empresas, unidades organizacionais, usuários, cadastros, estoque, compras, vendas, finanças, logística, operações e informações gerenciais.
 
-The solution is organized as a web application with an interface built using React and TypeScript, an HTTP API developed with FastAPI, and a relational persistence layer based on PostgreSQL, SQLAlchemy, and Alembic. The separation between presentation, transport, application, domain, and infrastructure aims to reduce coupling, simplify maintenance, and enable incremental evolution.
+A solução está organizada como aplicação web, com uma interface construída em React e TypeScript, uma API HTTP desenvolvida com FastAPI e uma camada de persistência relacional baseada em PostgreSQL, SQLAlchemy e Alembic. A separação entre apresentação, transporte, aplicação, domínio e infraestrutura busca reduzir acoplamento, facilitar manutenção e permitir evolução incremental.
 
-The project is under development. Its documentation describes both components already present in the repository and planned capabilities. **The existence of a directory, specification, menu item, or conceptual model does not mean that the corresponding process is fully implemented, integrated, tested, or approved.** Each capability must be assessed based on executable code, API contracts, migrations, and automated evidence.
+O projeto encontra-se em desenvolvimento. A documentação descreve tanto componentes já presentes no repositório quanto capacidades planejadas. **A existência de uma pasta, especificação, item de menu ou modelo conceitual não significa que o respectivo processo esteja integralmente implementado, integrado, testado ou homologado.** A avaliação de cada capacidade deve considerar o código executável, os contratos da API, as migrações e as evidências automatizadas.
 
-### Engineering objectives
+### Objetivos de engenharia
 
-- Centralize operational data on a platform with explicit domain boundaries.
-- Preserve referential integrity and transactional consistency in critical operations.
-- Enforce server-side authentication and authorization, with isolation between company contexts.
-- Maintain predictable, versionable, and documented API contracts.
-- Provide a responsive, accessible, and consistent interface.
-- Build audit trails and diagnostic mechanisms for relevant operations.
-- Automate quality checks and reduce regression risks.
-- Evolve modules through small, verifiable, traceable deliveries.
+- Centralizar dados operacionais em uma plataforma com fronteiras de domínio explícitas.
+- Preservar integridade referencial e consistência transacional nas operações críticas.
+- Aplicar autenticação e autorização no servidor, com isolamento entre contextos empresariais.
+- Manter contratos de API previsíveis, versionáveis e documentados.
+- Disponibilizar uma interface responsiva, acessível e consistente.
+- Construir trilhas de auditoria e mecanismos de diagnóstico para operações relevantes.
+- Automatizar verificações de qualidade e reduzir riscos de regressão.
+- Evoluir os módulos em entregas pequenas, verificáveis e rastreáveis.
 
-## 2. Functional scope and operational lifecycle
+## 2. Escopo funcional e ciclo operacional
 
-The following flow represents the reference business lifecycle used to guide architecture and functional evolution. Actual coverage varies by module and must be verified in the code.
+O fluxo a seguir representa o ciclo empresarial de referência para orientar a arquitetura e a evolução funcional. A cobertura efetiva varia por módulo e deve ser conferida no código.
 
 ```mermaid
 flowchart TD
-    A[Organizational configuration] --> B[Master data]
-    B --> C[Purchasing and sales planning]
-    C --> D[Operational execution]
-    D --> E[Inventory and logistics movements]
-    E --> F[Financial records]
-    F --> G[Queries and indicators]
-    G --> H[Audit and continuous improvement]
-    H -. feedback .-> A
+    A[Configuração organizacional] --> B[Cadastros mestres]
+    B --> C[Planejamento de compras e vendas]
+    C --> D[Execução operacional]
+    D --> E[Movimentação de estoque e logística]
+    E --> F[Registros financeiros]
+    F --> G[Consultas e indicadores]
+    G --> H[Auditoria e melhoria contínua]
+    H -. retroalimentação .-> A
 ```
 
-### Reference stages
+### Etapas de referência
 
-1. **Organizational structure:** companies, branches, users, roles, and settings.
-2. **Master data:** customers, suppliers, products, services, units, and warehouses.
-3. **Planning:** requests, quotations, orders, forecasts, and activity scheduling.
-4. **Execution:** receipts, picking, movements, work orders, and activity records.
-5. **Control:** balances, pending items, due dates, incidents, and transaction states.
-6. **Analysis:** reports, indicators, and queries filtered by the authorized scope.
-7. **Audit:** operation history, authorship, context, integrity, and traceability.
+1. **Estrutura organizacional:** empresas, filiais, usuários, papéis e parâmetros.
+2. **Cadastros mestres:** clientes, fornecedores, produtos, serviços, unidades e depósitos.
+3. **Planejamento:** solicitações, cotações, pedidos, previsão e programação de atividades.
+4. **Execução:** recebimentos, separações, movimentações, ordens e apontamentos.
+5. **Controle:** saldos, pendências, vencimentos, ocorrências e estados transacionais.
+6. **Análise:** relatórios, indicadores e consultas filtradas por escopo autorizado.
+7. **Auditoria:** histórico de operações, autoria, contexto, integridade e rastreabilidade.
 
-## 3. Software architecture
+## 3. Arquitetura de software
 
-### 3.1 Architectural style
+### 3.1 Estilo arquitetural
 
-The adopted architectural direction is a **modular monolith**, with the frontend decoupled from the backend through HTTP contracts. This approach keeps operational complexity under control while domain boundaries are consolidated. Microservices should not be introduced merely because they are a technology trend: they require justification based on independent scaling, fault isolation, deployment autonomy, regulatory requirements, or concrete organizational boundaries.
+A direção arquitetural adotada é um **monólito modular**, com frontend desacoplado do backend por contratos HTTP. Essa abordagem mantém a complexidade operacional sob controle enquanto as fronteiras de domínio são consolidadas. A decomposição em microsserviços não deve ocorrer apenas por tendência tecnológica: exige justificativa por escala independente, isolamento de falhas, autonomia de implantação, requisitos regulatórios ou limites organizacionais concretos.
 
-### 3.2 Logical view
+### 3.2 Visão lógica
 
 ```mermaid
 flowchart TB
-    U[User] --> WEB[Browser]
-    WEB --> FE[React + TypeScript frontend]
-    FE -->|HTTPS / JSON| API[FastAPI API]
-    API --> AUTH[Authentication and authorization]
-    API --> APP[Application services]
-    APP --> DOM[Business domains]
+    U[Usuário] --> WEB[Navegador]
+    WEB --> FE[Frontend React + TypeScript]
+    FE -->|HTTPS / JSON| API[API FastAPI]
+    API --> AUTH[Autenticação e autorização]
+    API --> APP[Serviços de aplicação]
+    APP --> DOM[Domínios de negócio]
     DOM --> ORM[SQLAlchemy]
     ORM --> DB[(PostgreSQL)]
-    API --> OBS[Logs and observability]
-    DB --> MIG[Alembic - versioned migrations]
+    API --> OBS[Logs e observabilidade]
+    DB --> MIG[Alembic - migrações versionadas]
 ```
 
-### 3.3 Layers and responsibilities
+### 3.3 Camadas e responsabilidades
 
-| Layer | Technical responsibility | Constraint |
+| Camada | Responsabilidade técnica | Restrição |
 |---|---|---|
-| Presentation | Pages, components, navigation, and interface states | Not an authorization authority |
-| Transport | HTTP routes, schemas, serialization, and response codes | Avoid complex domain rules |
-| Application | Use-case orchestration and transaction boundaries | Do not couple business rules to HTTP details |
-| Domain | Invariants, policies, and state transitions | Preserve cohesion and independence |
-| Persistence | ORM mapping, queries, and transactions | Respect integrity and scope |
-| Infrastructure | Configuration, database, and integrations | Implement explicit contracts |
-| Cross-cutting | Security, logs, audit, and observability | Avoid unnecessary abstractions |
+| Apresentação | Páginas, componentes, navegação e estados de interface | Não é autoridade de autorização |
+| Transporte | Rotas HTTP, schemas, serialização e códigos de resposta | Evitar regras complexas de domínio |
+| Aplicação | Orquestração de casos de uso e limites transacionais | Não acoplar regra a detalhes HTTP |
+| Domínio | Invariantes, políticas e transições de estado | Preservar coesão e independência |
+| Persistência | Mapeamento ORM, consultas e transações | Respeitar integridade e escopo |
+| Infraestrutura | Configuração, banco e integrações | Implementar contratos explícitos |
+| Transversal | Segurança, logs, auditoria e observabilidade | Evitar abstrações sem necessidade |
 
-### 3.4 Repository structure
+### 3.4 Estrutura do repositório
 
 ```text
 cs-erp/
-├── .github/                 # Automation, templates, and governance
+├── .github/                 # Automação, modelos e governança
 ├── backend/
 │   ├── app/
-│   │   ├── api/             # Routes, schemas, and HTTP dependencies
-│   │   ├── core/            # Configuration and security
-│   │   ├── db/              # Sessions and persistence foundation
-│   │   ├── modules/         # Business domains and modules
-│   │   └── shared/          # Cross-cutting capabilities
-│   ├── alembic/             # Migration history
-│   ├── scripts/             # Administrative routines
-│   └── tests/               # Automated tests
+│   │   ├── api/             # Rotas, schemas e dependências HTTP
+│   │   ├── core/            # Configuração e segurança
+│   │   ├── db/              # Sessões e base de persistência
+│   │   ├── modules/         # Domínios e módulos de negócio
+│   │   └── shared/          # Capacidades transversais
+│   ├── alembic/             # Histórico de migrações
+│   ├── scripts/             # Rotinas administrativas
+│   └── tests/               # Testes automatizados
 ├── frontend/
 │   └── src/
-│       ├── app/             # Application composition
-│       ├── components/      # Shared components
-│       ├── features/        # Interface features
-│       ├── layouts/         # Visual structures
-│       ├── services/        # API communication
-│       └── styles/          # Visual system and animations
-├── database/                # Data modeling and operations materials
-├── docs/                    # Technical specifications
-├── deployment/              # Environment and release guidance
+│       ├── app/             # Composição da aplicação
+│       ├── components/      # Componentes compartilhados
+│       ├── features/        # Funcionalidades de interface
+│       ├── layouts/         # Estruturas visuais
+│       ├── services/        # Comunicação com a API
+│       └── styles/          # Sistema visual e animações
+├── banco-de-dados/          # Materiais de modelagem e operação
+├── documentacao/            # Especificações técnicas
+├── implantacao/             # Orientações de ambiente e publicação
 ├── docker-compose.yml
 ├── ARCHITECTURE.md
 └── README.md
 ```
 
-This tree describes the repository's reference organization. Some directories may contain documentation or structural placeholders while awaiting implementation.
+A árvore apresenta a organização de referência do repositório. Alguns diretórios podem conter apenas documentação ou marcadores de estrutura enquanto aguardam implementação.
 
-## 4. Domains and modules
+## 4. Domínios e módulos
 
-| Domain | Intended functional scope | Main responsibilities |
+| Domínio | Escopo funcional pretendido | Principais responsabilidades |
 |---|---|---|
-| Platform | Companies, branches, users, and access | Identity, organizational context, and administration |
-| Master data | Customers, suppliers, and products | Master records and validation |
-| Inventory | Warehouses, balances, and movements | Receipts, issues, adjustments, and stocktaking |
-| Purchasing | Requests, quotations, and purchase orders | Procurement, approval, and receiving |
-| Sales | Proposals, orders, and customer service | Sales lifecycle and transitions |
-| Finance | Accounts, receivables, and settlements | Liabilities, receipts, and payments |
-| Logistics | Dispatch, transportation, and delivery | Traceability and incidents |
-| People | Employees, teams, and departments | Administrative structure |
-| Operations | Work orders, tasks, and assets | Execution and tracking |
-| Reports | Queries and indicators | Consolidation and management insights |
-| Integrations | External services and connectors | Controlled interoperability |
-| Governance | Policies and audit | Controls, evidence, and compliance |
+| Plataforma | Empresas, filiais, usuários e acessos | Identidade, contexto organizacional e administração |
+| Cadastros | Clientes, fornecedores e produtos | Dados mestres e validações |
+| Estoque | Depósitos, saldos e movimentos | Entradas, saídas, ajustes e inventário |
+| Compras | Solicitações, cotações e pedidos | Aquisição, aprovação e recebimento |
+| Vendas | Propostas, pedidos e atendimento | Ciclo comercial e transições |
+| Financeiro | Contas, títulos e liquidações | Obrigações, recebimentos e pagamentos |
+| Logística | Expedição, transporte e entrega | Rastreabilidade e ocorrências |
+| Pessoas | Colaboradores, equipes e departamentos | Estrutura administrativa |
+| Operações | Ordens, tarefas e ativos | Execução e acompanhamento |
+| Relatórios | Consultas e indicadores | Consolidação e leitura gerencial |
+| Integrações | Serviços externos e conectores | Interoperabilidade controlada |
+| Governança | Políticas e auditoria | Controles, evidências e conformidade |
 
-### Domain integration
+### Integração entre domínios
 
-Communication should take place through application services and explicit contracts. Direct changes to another module's private structures increase coupling and make evolution harder. Composite operations must declare the transaction owner, involved invariants, and failure behavior.
+A comunicação deve ocorrer por serviços de aplicação e contratos explícitos. Alterações diretas em estruturas privadas de outro módulo aumentam o acoplamento e dificultam a evolução. Operações compostas devem declarar o proprietário da transação, as invariantes envolvidas e o comportamento em caso de falha.
 
-Messaging, queues, and asynchronous processing should be introduced only when supported by demonstrable requirements for volume, decoupling, or fault tolerance. Their adoption requires idempotency, retries, observability, event versioning, and an eventual-consistency strategy.
+Mensageria, filas e processamento assíncrono devem ser introduzidos quando houver requisito demonstrável de volume, desacoplamento ou tolerância a falhas. Sua adoção exige idempotência, retentativas, observabilidade, versionamento de eventos e estratégia de consistência eventual.
 
-## 5. Security, identity, and isolation
+## 5. Segurança, identidade e isolamento
 
-The API is the trust boundary. The interface may hide unavailable actions, but final authorization must be enforced on the server for every resource and operation.
+A API constitui a fronteira de confiança. A interface pode ocultar ações indisponíveis, mas a autorização definitiva deve ser executada no servidor para cada recurso e operação.
 
-### Reference controls
+### Controles de referência
 
-- Credential authentication and token validation.
-- Contextual authorization and the principle of least privilege.
-- Record isolation by company and authorized branch.
-- Typed validation of incoming data.
-- Secret protection and environment-specific configuration.
-- Error handling without exposing internal details.
-- Auditing of relevant administrative and transactional operations.
-- Review of dependencies and automation permissions.
+- Autenticação de credenciais e validação de tokens.
+- Autorização contextual e princípio do menor privilégio.
+- Isolamento dos registros por empresa e unidade autorizada.
+- Validação tipada dos dados recebidos.
+- Proteção de segredos e configuração por ambiente.
+- Tratamento de erros sem exposição de detalhes internos.
+- Auditoria de operações administrativas e transacionais relevantes.
+- Revisão de dependências e permissões de automação.
 
-### Multi-company isolation
+### Isolamento multiempresa
 
-Identifiers sent by the browser are input parameters, not proof of authorization. The company context must be derived from the authenticated identity and associations verified by the backend. Queries, relationships, and write operations must respect this scope. Negative tests across organizations are essential to validate this boundary.
+Identificadores enviados pelo navegador são parâmetros de entrada, não evidência de autorização. O contexto empresarial deve ser derivado da identidade autenticada e das associações verificadas no backend. Consultas, relacionamentos e operações de escrita precisam respeitar esse escopo. Testes negativos entre organizações são indispensáveis para validar a fronteira.
 
-### Maturity note
+### Observação sobre maturidade
 
-The repository contains authentication mechanisms and platform models, but this must not be interpreted as proof that all advanced controls — such as MFA, refresh-token rotation, centralized session revocation, comprehensive rate limiting, and complete auditing — are implemented. See [SECURITY.md](SECURITY.md) and the [security and threats guide](docs/SECURITY-AND-THREATS-GUIDE.md).
+O repositório contém mecanismos de autenticação e modelos de plataforma, mas isso não deve ser interpretado como prova de que todos os controles avançados — como MFA, rotação de refresh tokens, revogação centralizada de sessões, rate limiting abrangente e auditoria completa — estejam implementados. Consulte [SECURITY.md](SECURITY.md) e [documentação de ameaças](documentacao/SEGURANCA-E-AMEACAS.md).
 
-## 6. Data persistence and integrity
+## 6. Persistência e integridade dos dados
 
-The relational layer uses PostgreSQL as its reference database, SQLAlchemy for mapping and data access, and Alembic for schema versioning.
+A camada relacional utiliza PostgreSQL como banco de referência, SQLAlchemy para mapeamento e acesso a dados e Alembic para versionamento de esquema.
 
-### Guidelines
+### Diretrizes
 
-1. Define primary keys, foreign keys, and uniqueness constraints explicitly.
-2. Use decimal types for financial values.
-3. Define units and precision for quantities.
-4. Distinguish accounting dates, due dates, and audit timestamps.
-5. Keep transaction boundaries clear and rollback behavior consistent.
-6. Preserve the history of financial and inventory movements.
-7. Assess concurrency in operations that change balances.
-8. Create indexes based on observed queries and execution plans.
-9. Version structural changes through reviewed migrations.
-10. Plan retention, backup, and restoration.
+1. Definir chaves primárias, estrangeiras e restrições de unicidade de forma explícita.
+2. Utilizar tipos decimais para valores financeiros.
+3. Definir unidade e precisão para quantidades.
+4. Distinguir datas de competência, vencimento e instantes de auditoria.
+5. Manter transações com limites claros e rollback consistente.
+6. Preservar histórico de movimentos financeiros e de estoque.
+7. Avaliar concorrência em operações que alteram saldos.
+8. Criar índices a partir de consultas e planos de execução observados.
+9. Versionar alterações estruturais por migrações revisadas.
+10. Planejar retenção, backup e restauração.
 
-### Inventory and financial consistency
+### Consistência de estoque e financeiro
 
-Inventory movements must preserve source traceability and must not rely on unprotected read-and-write sequences in concurrent scenarios. Financial settlements must prevent duplicate posting and preserve auditable reversals. Historical changes must not be silently overwritten when a compensating movement is required.
+Movimentações de estoque devem manter rastreabilidade da origem e não podem depender de leitura e gravação desprotegidas em cenários concorrentes. Liquidações financeiras devem prevenir baixa duplicada e preservar estornos auditáveis. Alterações históricas não devem ser silenciosamente sobrescritas quando um movimento compensatório for necessário.
 
-## 7. User experience and animations
+## 7. Experiência de uso e animações
 
-The interface uses a corporate visual language with typographic hierarchy, side navigation, information cards, forms, tables, and interaction states. CSS animations complement the experience without replacing textual or semantic feedback.
+A interface utiliza uma linguagem visual corporativa, com hierarquia tipográfica, navegação lateral, cartões informativos, formulários, tabelas e estados de interação. As animações CSS complementam a experiência sem substituir feedback textual ou semântico.
 
-### Interface animations
+### Animações aplicadas à interface
 
-- **Content entrance:** subtle opacity and translation transitions for content areas.
-- **Cards and indicators:** gentle hover highlighting without excessive movement.
-- **Buttons:** color, shadow, and position transitions to indicate interaction.
-- **Sidebar:** open and close transitions in the mobile layout.
-- **Forms and alerts:** gradual presentation to make state changes noticeable.
-- **Tables:** row highlighting and consistent visual scanning.
-- **Authentication:** login-screen composition with lightweight animations.
+- **Entrada de conteúdo:** transições discretas de opacidade e deslocamento para áreas de conteúdo.
+- **Cartões e indicadores:** realce suave ao passar o ponteiro, sem deslocamentos excessivos.
+- **Botões:** transições de cor, sombra e posição para indicar interação.
+- **Navegação lateral:** transição de abertura e fechamento no layout móvel.
+- **Formulários e alertas:** apresentação gradual para tornar mudanças de estado perceptíveis.
+- **Tabelas:** realce de linha e leitura visual consistente.
+- **Acesso:** composição visual da tela de autenticação com animações leves.
 
-Animations must be short, predictable, and must not block tasks. The operating system's reduced-motion preference must be respected through `prefers-reduced-motion`. Motion must not be the only way to communicate state, error, or success. Accessibility, visible focus, and keyboard navigation remain functional requirements.
+As animações devem ser curtas, previsíveis e não bloquear a execução de tarefas. A preferência do sistema operacional por movimento reduzido deve ser respeitada por meio de `prefers-reduced-motion`. Não utilizar movimento como único meio de comunicar estado, erro ou sucesso. Acessibilidade, foco visível e navegação por teclado permanecem requisitos funcionais.
 
-## 8. Technologies and tools
+## 8. Tecnologias e ferramentas
 
-| Component | Technology | Purpose |
+| Componente | Tecnologia | Finalidade |
 |---|---|---|
-| Backend | Python / FastAPI | API and application services |
-| Persistence | PostgreSQL | Relational database |
-| ORM | SQLAlchemy | Mapping and queries |
-| Migrations | Alembic | Versioned schema evolution |
-| Frontend | React | Interface composition |
-| Frontend language | TypeScript | Static typing |
-| Build and development | Vite | Local server and bundling |
-| Icons | Lucide React | Iconography |
-| Frontend tests | Vitest | Test execution |
-| Containerization | Docker / Compose | Environment standardization |
+| Backend | Python / FastAPI | API e serviços de aplicação |
+| Persistência | PostgreSQL | Banco de dados relacional |
+| ORM | SQLAlchemy | Mapeamento e consultas |
+| Migrações | Alembic | Evolução versionada do esquema |
+| Frontend | React | Composição de interface |
+| Linguagem do frontend | TypeScript | Tipagem estática |
+| Build e desenvolvimento | Vite | Servidor local e empacotamento |
+| Ícones | Lucide React | Iconografia |
+| Testes frontend | Vitest | Execução de testes |
+| Conteinerização | Docker / Compose | Padronização de ambiente |
 
-Actual versions must be checked in `pyproject.toml`, `package.json`, lockfiles, and deployment files.
+Versões efetivas devem ser verificadas em `pyproject.toml`, `package.json`, lockfiles e arquivos de implantação.
 
-## 9. Installation and execution
+## 9. Instalação e execução
 
-### Prerequisites
+### Pré-requisitos
 
 - Git.
-- Docker Engine and Docker Compose plugin for containerized execution.
-- Node.js compatible with the Vite version declared in the project if running the frontend locally.
-- Python compatible with the declared dependencies if running the backend locally.
-- Access to the PostgreSQL instance used by the environment.
+- Docker Engine e Docker Compose plugin, para execução conteinerizada.
+- Node.js compatível com a versão de Vite declarada no projeto, caso o frontend seja executado localmente.
+- Python compatível com as dependências declaradas, caso o backend seja executado localmente.
+- Acesso ao PostgreSQL utilizado pelo ambiente.
 
-### Clone the repository
+### Clonar o repositório
 
 ```bash
 git clone https://github.com/WendellSantoss/cs-erp.git
 cd cs-erp
 ```
 
-### Configure environment variables
+### Configurar variáveis de ambiente
 
-Use `.env.example` as a reference. Create a local configuration without committing real secrets. Review required values in `backend/app/core/config.py` and the Compose configuration before starting the services.
+Utilize `.env.example` como referência. Crie a configuração local sem copiar segredos reais para o controle de versão. Revise os valores obrigatórios em `backend/app/core/config.py` e na configuração do Compose antes de iniciar os serviços.
 
 ```bash
 # Linux / macOS
 cp .env.example .env
 ```
 
-On Windows, copy the file using File Explorer or run:
+No Windows, copie o arquivo pelo Explorador ou utilize:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-### Run the database and API with Docker Compose
+### Executar o banco de dados e a API com Docker Compose
 
-Compose starts PostgreSQL with a persistent volume and, after the database becomes healthy, builds the API. The API startup command automatically applies Alembic migrations before starting the server.
+O Compose inicia o PostgreSQL com volume persistente e, após o banco ficar saudável, constrói a API. O comando de inicialização da API aplica automaticamente as migrações Alembic antes de iniciar o servidor.
 
-Set a local password in `.env` (do not commit this file):
+Configure a senha local no arquivo `.env` (não envie esse arquivo ao Git):
 
 ```dotenv
-POSTGRES_PASSWORD=set-a-strong-local-password
-SECRET_KEY=generate-a-random-key-with-at-least-32-characters
+POSTGRES_PASSWORD=defina-uma-senha-local-forte
+SECRET_KEY=gere-uma-chave-aleatoria-com-pelo-menos-32-caracteres
 ```
 
-Start the services:
+Inicie os serviços:
 
 ```bash
 docker compose up --build -d
 ```
 
-Follow startup and migration logs:
+Acompanhe a inicialização e a aplicação das migrações:
 
 ```bash
-docker compose logs -f database api
+docker compose logs -f banco api
 ```
 
-The API is available at `http://localhost:8000`; the OpenAPI documentation is at `http://localhost:8000/docs`. PostgreSQL is published on `localhost:5432`, and data persists in the Docker volume `cs_erp_data`.
+A API ficará disponível em `http://localhost:8000`; a documentação OpenAPI em `http://localhost:8000/docs`. O PostgreSQL será publicado em `localhost:5432` e os dados persistirão no volume Docker `cs_erp_data`.
 
-Check service status:
+Para verificar os serviços:
 
 ```bash
 docker compose ps
 ```
 
-Stop the services without deleting the database:
+Para encerrar sem apagar o banco:
 
 ```bash
 docker compose down
 ```
 
-**Warning:** `docker compose down -v` removes the volume and deletes persisted data. Do not use this option if you want to preserve the database.
+**Atenção:** `docker compose down -v` remove o volume e apaga os dados persistidos. Não utilize essa opção se quiser preservar o banco.
 
-### Run the frontend separately
+### Executar o frontend separadamente
 
 ```bash
 cd frontend
@@ -309,57 +309,57 @@ npm install
 npm run dev
 ```
 
-Production build:
+Build de produção:
 
 ```bash
 npm run build
 ```
 
-Tests:
+Testes:
 
 ```bash
 npm test
 ```
 
-### Run the backend separately
+### Executar o backend separadamente
 
-Install dependencies according to the groups declared in `pyproject.toml`, configure environment variables, and run the ASGI application according to the project configuration. Example local startup from the `backend` directory, once dependencies are installed:
+Instale as dependências de acordo com as instruções e grupos declarados em `pyproject.toml), configure as variáveis de ambiente e execute a aplicação ASGI conforme a configuração do projeto. Exemplo de inicialização local, a partir do diretório `backend`, quando as dependências estiverem instaladas:
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-Adjust the command if the ASGI module or local virtual environment differs from the configuration above. Do not run migrations against a shared database without reviewing the target and rollback plan.
+Ajuste o comando se o módulo ASGI ou o ambiente virtual local diferir da configuração acima. Não execute migrações em banco compartilhado sem revisar o destino e o plano de reversão.
 
-## 10. API and HTTP contracts
+## 10. API e contratos HTTP
 
-The API must maintain explicit contracts, input and output schemas, payload validation, consistent HTTP status codes, and stable error messages. FastAPI-generated OpenAPI documentation can support inspection and integration when enabled in the configuration.
+A API deve manter contratos explícitos, schemas de entrada e saída, validação de payload, códigos HTTP coerentes e mensagens de erro estáveis. A documentação OpenAPI gerada pelo FastAPI pode auxiliar inspeção e integração quando habilitada na configuração.
 
-### Recommended conventions
+### Convenções recomendadas
 
-- Use HTTP methods according to operation semantics.
-- Validate authentication and authorization on every private route.
-- Apply pagination, filters, and limits to list endpoints.
-- Avoid exposing ORM models directly as public contracts.
-- Standardize errors and correlation identifiers.
-- Ensure idempotency for operations subject to retries.
-- Version breaking contract changes.
+- Utilizar métodos HTTP de acordo com a semântica da operação.
+- Validar autenticação e autorização em cada rota privada.
+- Aplicar paginação, filtros e limites a listagens.
+- Evitar expor modelos ORM diretamente como contrato público.
+- Padronizar erros e identificadores de correlação.
+- Garantir idempotência em operações sujeitas a reenvio.
+- Versionar mudanças incompatíveis de contrato.
 
-## 11. Quality and testing
+## 11. Qualidade e testes
 
-The quality strategy should cover multiple layers:
+A estratégia de qualidade deve cobrir múltiplas camadas:
 
-| Level | Scope | Examples |
+| Nível | Escopo | Exemplos |
 |---|---|---|
-| Unit | Isolated rules | Calculations, validators, and transitions |
-| Integration | Services and persistence | ORM, transactions, and isolation |
-| API | HTTP contracts | Authentication, payloads, and responses |
-| Interface | Components and forms | States, navigation, and accessibility |
-| End-to-end | Complete journeys | Critical operational workflows |
-| Security | Threats and permissions | IDOR, cross-company access, and validation |
-| Regression | Fixed defects | Cases that must not fail again |
+| Unidade | Regras isoladas | Cálculos, validadores e transições |
+| Integração | Serviços e persistência | ORM, transações e isolamento |
+| API | Contratos HTTP | Autenticação, payload e respostas |
+| Interface | Componentes e formulários | Estados, navegação e acessibilidade |
+| Ponta a ponta | Jornadas completas | Fluxos operacionais críticos |
+| Segurança | Ameaças e permissões | IDOR, acesso cruzado e validação |
+| Regressão | Defeitos corrigidos | Casos que não podem voltar a falhar |
 
-### Local checks
+### Verificações locais
 
 Frontend:
 
@@ -369,95 +369,95 @@ npm test
 npm run build
 ```
 
-Backend: consult the development dependencies and test commands defined in `pyproject.toml` and the CI configuration. Run tests against an isolated database compatible with the features being used.
+Backend: consulte as dependências de desenvolvimento e os comandos de teste definidos em `pyproject.toml` e na configuração de CI. Execute os testes com banco isolado e compatível com os recursos utilizados.
 
-**Do not report a test suite as passing unless it has actually been executed.** A successful build does not prove security, full accessibility, load performance, or production readiness.
+**Não declare uma suíte aprovada sem executá-la.** Um build bem-sucedido não comprova segurança, acessibilidade integral, desempenho sob carga ou prontidão de produção.
 
-## 12. Observability and operations
+## 12. Observabilidade e operação
 
-Operations should provide structured logs, metrics, health checks, dependency diagnostics, backup, restoration, and incident response. Sensitive information — passwords, tokens, keys, and unnecessary personal data — must not be written to logs.
+A operação deve prever logs estruturados, métricas, verificações de saúde, diagnóstico de dependências, backup, restauração e resposta a incidentes. Informações sensíveis — senhas, tokens, chaves e dados pessoais desnecessários — não devem ser incluídas em logs.
 
-The repository documents health routes, including `/api/v1/health` and `/api/v1/ready`; their actual semantics and checked dependencies must be confirmed in the deployed version's code.
+O repositório documenta rotas de saúde, incluindo `/api/v1/health` e `/api/v1/ready`; a semântica e as dependências efetivamente verificadas devem ser confirmadas no código da versão implantada.
 
-### Continuity
+### Continuidade
 
-- Define RPO and RTO according to approved criticality.
-- Monitor backup failures.
-- Perform periodic restoration tests.
-- Maintain a deployment rollback procedure.
-- Record incidents and corrective actions.
-- Validate data integrity after recovery.
+- Definir RPO e RTO conforme criticidade aprovada.
+- Monitorar falhas de backup.
+- Executar testes periódicos de restauração.
+- Manter procedimento de reversão de implantação.
+- Registrar incidentes e ações corretivas.
+- Validar integridade dos dados após recuperação.
 
-## 13. Accessibility, responsiveness, and motion
+## 13. Acessibilidade, responsividade e movimento
 
-The interface must maintain semantic structure, labels associated with fields, visible focus, adequate contrast, keyboard operation, and state communication. The layout must adapt to smaller screens without hiding essential information or requiring imprecise gestures.
+A interface deve manter estrutura semântica, rótulos associados a campos, foco visível, contraste adequado, operação por teclado e comunicação de estados. O layout deve adaptar-se a telas menores sem ocultar informações essenciais ou exigir gestos imprecisos.
 
-Animations are supporting features. Content must remain understandable when motion is disabled. Implementation must respect `prefers-reduced-motion`, avoid flashes and abrupt movement, and never make motion a prerequisite for completing a task.
+Animações são recursos de apoio. O conteúdo deve permanecer compreensível quando o movimento estiver desativado. A implementação deve respeitar `prefers-reduced-motion`, evitar flashes e deslocamentos abruptos e não introduzir dependência de movimento para completar uma tarefa.
 
-See [ACCESSIBILITY.md](ACCESSIBILITY.md) for detailed criteria.
+Consulte [ACCESSIBILITY.md](ACCESSIBILITY.md) para os critérios detalhados.
 
-## 14. Security and vulnerability handling
+## 14. Segurança e tratamento de vulnerabilidades
 
-Do not publish exploitable vulnerability details in public issues. Use the private channel described in [SECURITY.md](SECURITY.md). Exposed secrets must be revoked or rotated, and the source of exposure must be investigated.
+Não publique detalhes exploráveis de vulnerabilidades em issues públicas. Utilize o canal privado definido em [SECURITY.md](SECURITY.md). Segredos expostos devem ser revogados ou rotacionados, e a origem da exposição precisa ser investigada.
 
-Changes to authentication, authorization, multi-company isolation, dependencies, configuration, and persistence require security review proportional to their risk.
+Mudanças em autenticação, autorização, isolamento multiempresa, dependências, configuração e persistência exigem revisão de segurança proporcional ao risco.
 
-## 15. Governance and contributions
+## 15. Governança e contribuição
 
-Contributions should have a clear scope, rationale, acceptance criteria, relevant tests, and updated documentation. Pull requests should identify affected files, migrations, risks, verification results, and a rollback plan when necessary.
+Contribuições devem possuir escopo claro, justificativa, critérios de aceite, testes relevantes e documentação atualizada. Pull requests devem informar arquivos afetados, migrações, riscos, resultados de verificações e plano de reversão quando necessário.
 
-Before starting a broad change:
-1. Review issues and the roadmap.
-2. Identify the responsible module.
-3. Check contracts and dependencies.
-4. Describe the expected behavior.
-5. Split delivery into reviewable stages.
-6. Add tests for positive and negative flows.
-7. Update documentation and evidence.
+Antes de iniciar uma mudança ampla:
+1. Consulte as issues e o roadmap.
+2. Identifique o módulo responsável.
+3. Verifique contratos e dependências.
+4. Descreva o comportamento esperado.
+5. Divida a entrega em etapas revisáveis.
+6. Implemente testes para fluxos positivos e negativos.
+7. Atualize documentação e evidências.
 
-## 16. Project status
+## 16. Estado do projeto
 
-CS-ERP is under active development. The interface and API provide initial functionality, while several areas remain under expansion or planning. Do not consider the project production-ready without functional acceptance, security review, integration testing, performance validation, operational configuration, a backup policy, and approval from the responsible stakeholders.
+O CS-ERP está em desenvolvimento ativo. A interface e a API possuem funcionalidades iniciais, enquanto diversas áreas permanecem em expansão ou planejamento. Não considere o projeto pronto para produção sem homologação funcional, revisão de segurança, testes de integração, validação de desempenho, configuração operacional, política de backup e aprovação dos responsáveis.
 
-Maturity should be tracked by capability:
+A maturidade deve ser acompanhada por funcionalidade:
 
-- **Implemented:** executable code is present and relevant test evidence exists.
-- **Partial:** part of the workflow exists, but known limitations remain.
-- **Planned:** a requirement or structure is documented without sufficient implementation.
-- **Not assessed:** no recent evidence is available for classification.
+- **Implementado:** código executável presente e evidência de teste pertinente.
+- **Parcial:** parte do fluxo existe, mas há limitações conhecidas.
+- **Planejado:** requisito ou estrutura documentada sem implementação suficiente.
+- **Não avaliado:** não há evidência recente para classificar.
 
-## 17. Technical documentation
+## 17. Documentação técnica
 
-| Document | Description |
+| Documento | Descrição |
 |---|---|
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture, layers, and domain boundaries |
-| [docs/README.md](docs/README.md) | Engineering documentation index |
-| [Requirements specification](docs/REQUIREMENTS-SPECIFICATION.md) | Functional and non-functional requirements |
-| [Data model](docs/DATA-MODEL-AND-INTEGRITY-GUIDE.md) | Persistence and integrity |
-| [Security and threats](docs/SECURITY-AND-THREATS-GUIDE.md) | Threat model and mitigation |
-| [Quality](docs/QUALITY-STRATEGY.md) | Verification strategy |
-| [Operations](docs/OPERATIONS-AND-CONTINUITY-GUIDE.md) | Continuity and observability |
-| [Accessibility](ACCESSIBILITY.md) | Inclusive interface requirements |
-| [Contributing](CONTRIBUTING.md) | Collaboration process |
-| [Governance](GOVERNANCE.md) | Decision-making process |
-| [Roadmap](ROADMAP.md) | Planned evolution |
-| [Security](SECURITY.md) | Private vulnerability reporting |
-| [Support](SUPPORT.md) | Help requests |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Arquitetura, camadas e fronteiras de domínio |
+| [documentacao/README.md](documentacao/README.md) | Índice da documentação de engenharia |
+| [Especificação de requisitos](documentacao/ESPECIFICACAO-DE-REQUISITOS.md) | Requisitos funcionais e não funcionais |
+| [Modelo de dados](documentacao/MODELO-DE-DADOS-E-INTEGRIDADE.md) | Persistência e integridade |
+| [Segurança e ameaças](documentacao/SEGURANCA-E-AMEACAS.md) | Modelo de ameaças e mitigação |
+| [Qualidade](documentacao/ESTRATEGIA-DE-QUALIDADE.md) | Estratégia de verificação |
+| [Operação](documentacao/OPERACAO-E-CONTINUIDADE.md) | Continuidade e observabilidade |
+| [Acessibilidade](ACCESSIBILITY.md) | Requisitos de interface inclusiva |
+| [Contribuição](CONTRIBUTING.md) | Processo de colaboração |
+| [Governança](GOVERNANCE.md) | Processo de decisão |
+| [Roadmap](ROADMAP.md) | Evolução planejada |
+| [Segurança](SECURITY.md) | Comunicação privada de vulnerabilidades |
+| [Suporte](SUPPORT.md) | Solicitações de ajuda |
 
-## 18. Project links
+## 18. Links do projeto
 
-- **Repository:** https://github.com/WendellSantoss/cs-erp
+- **Repositório:** https://github.com/WendellSantoss/cs-erp
 - **Issues:** https://github.com/WendellSantoss/cs-erp/issues
 - **Pull requests:** https://github.com/WendellSantoss/cs-erp/pulls
-- **Change history:** [CHANGELOG.md](CHANGELOG.md)
-- **Evolution plan:** [ROADMAP.md](ROADMAP.md)
+- **Histórico de alterações:** [CHANGELOG.md](CHANGELOG.md)
+- **Plano de evolução:** [ROADMAP.md](ROADMAP.md)
 
 ---
 
 <div align="center">
 
-**CS-ERP — Engineering, integration, and enterprise management.**
+**CS-ERP — Engenharia, integração e gestão empresarial.**
 
-Documentation evolves alongside the code, requirements, and technical decisions of the project.
+Documentação sujeita a evolução conforme o código, os requisitos e as decisões técnicas do projeto.
 
 </div>

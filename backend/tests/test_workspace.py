@@ -52,9 +52,9 @@ def test_dashboard_returns_only_company_data():
                     issue_date=date(2026, 12, 1), due_date=date(2026, 12, 10),
                     total=Decimal("250.00"), data={}, created_by=user.id),
         ERPNotification(company_id=company.id, user_id=user.id, title="Aviso",
-                        message="A pending item exists", severity="info", read=False),
+                        message="Existe uma pendência", severity="info", read=False),
         ERPNotification(company_id=other.id, user_id=outsider.id, title="Outro aviso",
-                        message="Must not be displayed", severity="info", read=False),
+                        message="Não deve aparecer", severity="info", read=False),
     ])
     db.commit()
     user_id, company_id = user.id, company.id
@@ -156,27 +156,27 @@ def test_notifications_are_scoped_and_can_be_marked_as_read():
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
     db = TestingSession()
-    company = Company(name="Notifications company", slug="notifications-company")
+    company = Company(name="Empresa notificações", slug="empresa-notificacoes")
     other_company = Company(name="Empresa externa", slug="empresa-externa")
     db.add_all([company, other_company])
     db.flush()
-    user = User(company_id=company.id, name="User A", email="a@notificacoes.test",
+    user = User(company_id=company.id, name="Usuário A", email="a@notificacoes.test",
                 password_hash=hash_password("Senha-segura-123!"))
-    coworker = User(company_id=company.id, name="User B", email="b@notificacoes.test",
+    coworker = User(company_id=company.id, name="Usuário B", email="b@notificacoes.test",
                     password_hash=hash_password("Senha-segura-123!"))
-    outsider = User(company_id=other_company.id, name="External user", email="fora@notificacoes.test",
+    outsider = User(company_id=other_company.id, name="Usuário externo", email="fora@notificacoes.test",
                     password_hash=hash_password("Senha-segura-123!"))
     db.add_all([user, coworker, outsider])
     db.flush()
     db.add_all([
         ERPNotification(company_id=company.id, user_id=user.id, title="Minha tarefa",
-                        message="Action required", severity="warning", read=False),
+                        message="Ação necessária", severity="warning", read=False),
         ERPNotification(company_id=company.id, user_id=coworker.id, title="Tarefa de colega",
-                        message="Must not be displayed", severity="info", read=False),
+                        message="Não deve aparecer", severity="info", read=False),
         ERPNotification(company_id=company.id, user_id=None, title="Aviso geral",
                         message="Aviso para a empresa", severity="info", read=False),
         ERPNotification(company_id=other_company.id, user_id=outsider.id, title="Aviso externo",
-                        message="Must not be displayed", severity="info", read=False),
+                        message="Não deve aparecer", severity="info", read=False),
     ])
     db.commit()
     user_id, company_id = user.id, company.id

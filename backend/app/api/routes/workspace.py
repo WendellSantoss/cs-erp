@@ -9,7 +9,7 @@ from app.db.session import get_db
 from app.modules.platform.models import User
 from app.modules.platform.service import record_audit
 from app.modules.operations.models import ERPRecord,ERPDocument,ERPNotification
-router=APIRouter(prefix="/workspace",tags=["Business operations"])
+router=APIRouter(prefix="/workspace",tags=["Operações empresariais"])
 MODULES={"cadastros","compras","vendas","financeiro","agricultura","industria","pessoas","ativos","operacoes","administracao"}
 TRANSITIONS={"rascunho":{"pendente","aprovado","cancelado"},"pendente":{"aprovado","rejeitado","cancelado","pago","recebido"},"aprovado":{"em_andamento","concluido","cancelado","faturado","pago","recebido"},"em_andamento":{"concluido","cancelado","parcial"},"parcial":{"concluido","cancelado"}}
 class RecordIn(BaseModel):
@@ -39,7 +39,7 @@ class DocumentOut(DocumentIn):
 class StatusIn(BaseModel):
  status:str=Field(min_length=2,max_length=24)
 def check(module):
- if module not in MODULES: raise HTTPException(404,"Module not found.")
+ if module not in MODULES: raise HTTPException(404,"Módulo não encontrado")
 def audit(db,u,req,action,resource,rid,details):
  record_audit(db,company_id=u.company_id,user_id=u.id,action=action,resource=resource,resource_id=str(rid),details=details,ip_address=req.client.host if req.client else None)
 @router.get("/records",response_model=list[RecordOut])
@@ -64,7 +64,7 @@ def documents(module:str=Query(...),status:str|None=None,kind:str|None=None,
               limit:int=Query(default=100,ge=1,le=500),offset:int=Query(default=0,ge=0),
               user:User=Depends(get_current_user),db:Session=Depends(get_db)):
  check(module)
- if due_from and due_to and due_from>due_to:raise HTTPException(422,"Invalid due-date range.")
+ if due_from and due_to and due_from>due_to:raise HTTPException(422,"Período de vencimento inválido")
  q=db.query(ERPDocument).filter_by(company_id=user.company_id,module=module)
  if status:q=q.filter(ERPDocument.status==status)
  if kind:q=q.filter(ERPDocument.kind==kind)
@@ -77,13 +77,13 @@ def documents(module:str=Query(...),status:str|None=None,kind:str|None=None,
 @router.post("/documents",response_model=DocumentOut,status_code=201)
 def create_document(p:DocumentIn,req:Request,user:User=Depends(require_roles("administrador","operador","compras","comercial","financeiro","agricultura","industria","rh")),db:Session=Depends(get_db)):
  check(p.module)
- if p.issue_date and p.due_date and p.due_date<p.issue_date:raise HTTPException(422,"Due date cannot be earlier than the issue date.")
+ if p.issue_date and p.due_date and p.due_date<p.issue_date:raise HTTPException(422,"Vencimento anterior à emissão")
  x=ERPDocument(company_id=user.company_id,created_by=user.id,**p.model_dump());db.add(x);db.flush();audit(db,user,req,"criar_documento",p.module+"."+p.kind,x.id,{"numero":x.number,"valor":str(x.total)});db.commit();db.refresh(x);return x
 @router.patch("/documents/{doc_id}/status",response_model=DocumentOut)
 def set_status(doc_id:int,p:StatusIn,req:Request,user:User=Depends(require_roles("administrador","operador","compras","comercial","financeiro","agricultura","industria","rh")),db:Session=Depends(get_db)):
  x=db.query(ERPDocument).filter_by(id=doc_id,company_id=user.company_id).with_for_update().first()
- if not x:raise HTTPException(404,"Document not found.")
- if p.status not in TRANSITIONS.get(x.status,set()):raise HTTPException(409,"Status transition is not allowed.")
+ if not x:raise HTTPException(404,"Documento não encontrado")
+ if p.status not in TRANSITIONS.get(x.status,set()):raise HTTPException(409,"Transição de situação não permitida")
  old=x.status;x.status=p.status;audit(db,user,req,"alterar_status",x.module+"."+x.kind,x.id,{"de":old,"para":x.status});db.commit();db.refresh(x);return x
 @router.get("/dashboard")
 def dashboard(user:User=Depends(get_current_user),db:Session=Depends(get_db)):
@@ -95,7 +95,7 @@ def dashboard(user:User=Depends(get_current_user),db:Session=Depends(get_db)):
 def report(module:str=Query(...),user:User=Depends(get_current_user),db:Session=Depends(get_db)):
  check(module);rows=db.query(ERPDocument).filter_by(company_id=user.company_id,module=module).order_by(ERPDocument.created_at.desc()).limit(10000).all()
  import csv,io
- f=io.StringIO();w=csv.writer(f,delimiter=";");w.writerow(["Number","Type","Title","Partner","Status","Issue date","Due date","Amount"])
+ f=io.StringIO();w=csv.writer(f,delimiter=";");w.writerow(["Número","Tipo","Título","Parceiro","Status","Emissão","Vencimento","Valor"])
  for x in rows:w.writerow([x.number,x.kind,x.title,x.partner_name or "",x.status,x.issue_date or "",x.due_date or "",x.total])
  return Response("\ufeff"+f.getvalue(),media_type="text/csv; charset=utf-8",headers={"Content-Disposition":f"attachment; filename=cs-erp-{module}.csv"})
 
@@ -120,7 +120,7 @@ def notifications(unread_only:bool=False,limit:int=Query(default=50,ge=1,le=200)
 def mark_notification_read(notification_id:int,user:User=Depends(get_current_user),
                            db:Session=Depends(get_db)):
  item=_notification_query(user,db).filter_by(id=notification_id).with_for_update().first()
- if item is None:raise HTTPException(404,"Notification not found.")
+ if item is None:raise HTTPException(404,"Notificação não encontrada")
  if not item.read:
   item.read=True
   db.commit()
