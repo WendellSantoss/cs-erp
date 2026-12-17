@@ -100,7 +100,7 @@ Quando possível e seguro, registre a ocorrência por um canal privado de contat
 4. links ou evidências relevantes, se disponíveis;
 5. se existe risco imediato ou necessidade de proteção.
 
-Evite publicar dados pessoais ou reproduzir conteúdo ofensivo em uma issue pública. Se o relato envolver vulnerabilidade técnica, utilize exclusivamente o processo de segurança.
+Evite publicar dados pessoais ou reproduzir conteúdo ofensivo em uma chamado público. Se o relato envolver vulnerabilidade técnica, utilize exclusivamente o processo de segurança.
 
 ## 8. Tratamento e medidas
 
@@ -133,7 +133,7 @@ Em caso de conflito, requisitos legais e medidas necessárias à proteção de p
 
 ## 11. Melhorias e revisão
 
-Sugestões para melhorar este código podem ser apresentadas por issue ou pull request. Alterações devem explicar a motivação, o impacto esperado e a forma de aplicação.
+Sugestões para melhorar este código podem ser apresentadas por chamado ou solicitação de integração. Alterações devem explicar a motivação, o impacto esperado e a forma de aplicação.
 
 Este documento será revisto conforme a comunidade e os canais de colaboração evoluírem. A existência desta política não representa certificação externa nem substitui obrigações legais aplicáveis.
 
