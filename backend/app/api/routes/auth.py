@@ -8,13 +8,13 @@ from app.modules.platform.models import User
 from app.modules.platform.schemas import CurrentUser, LoginRequest, TokenResponse
 from app.modules.platform.service import record_audit
 
-router = APIRouter(prefix="/auth", tags=["Autenticação"])
+router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 @router.post("/login", response_model=TokenResponse)
 def login(payload: LoginRequest, request: Request, db: Session = Depends(get_db)):
     user = db.query(User).filter(User.email == str(payload.email).lower()).first()
     if user is None or not user.active or not user.company.active or not verify_password(payload.password, user.password_hash):
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="E-mail ou senha inválidos")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid email or password.")
     token = create_access_token(user_id=user.id, company_id=user.company_id)
     record_audit(db, company_id=user.company_id, user_id=user.id, action="login",
                  resource="sessao", ip_address=request.client.host if request.client else None)
@@ -29,5 +29,5 @@ def me(user: User = Depends(get_current_user)):
 
 @router.post("/logout", status_code=204)
 def logout(user: User = Depends(get_current_user)):
-    # Tokens são stateless; o cliente deve descartar o token. Revogação exige lista de bloqueio.
+    # Tokens are stateless; the client must discard the token. Revocation requires a denylist.
     return None
