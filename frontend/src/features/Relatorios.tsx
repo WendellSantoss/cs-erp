@@ -18,7 +18,10 @@ export default function Relatorios(){
  const [summary,setSummary]=useState<Summary|null>(null);
  const [loading,setLoading]=useState(true);
  const [error,setError]=useState("");
- const [exporting,setExporting]=useState("");\n const [moduleFilter,setModuleFilter]=useState("todos");\n const [statusFilter,setStatusFilter]=useState("todos");\n const [search,setSearch]=useState("");
+ const [exporting,setExporting]=useState("");
+ const [moduleFilter,setModuleFilter]=useState("todos");
+ const [statusFilter,setStatusFilter]=useState("todos");
+ const [search,setSearch]=useState("");
  async function load(){
   setLoading(true);setError("");
   try{setSummary(await api<Summary>("/workflows/indicadores-resumo"))}
@@ -27,7 +30,9 @@ export default function Relatorios(){
  }
  useEffect(()=>{void load()},[]);
  const modules=useMemo(()=>Object.entries(summary?.registros_por_modulo||{}).sort((a,b)=>b[1]-a[1]),[summary]);
- const max=Math.max(1,...modules.map(([,count])=>count));\n const documentRows=(summary?.documentos_por_modulo_situacao||[]).filter(item=>(moduleFilter==="todos"||item.modulo===moduleFilter)&&(statusFilter==="todos"||item.situacao===statusFilter)&&`${item.modulo} ${item.situacao}`.toLocaleLowerCase("pt-BR").includes(search.toLocaleLowerCase("pt-BR")));\n const totalDocumentValue=(summary?.documentos_por_modulo_situacao||[]).reduce((total,item)=>total+Number(item.valor||0),0);\n const maxDocumentCount=Math.max(1,...(summary?.documentos_por_modulo_situacao||[]).map(item=>item.quantidade));
+ const max=Math.max(1,...modules.map(([,count])=>count));
+ const documentRows=(summary?.documentos_por_modulo_situacao||[]).filter(item=>(moduleFilter==="todos"||item.modulo===moduleFilter)&&(statusFilter==="todos"||item.situacao===statusFilter)&&`${item.modulo} ${item.situacao}`.toLocaleLowerCase("pt-BR").includes(search.toLocaleLowerCase("pt-BR")));
+ const totalDocumentValue=(summary?.documentos_por_modulo_situacao||[]).reduce((total,item)=>total+Number(item.valor||0),0);
  async function exportModule(module:string){
   setExporting(module);setError("");
   try{await downloadCsv(`/workflows/relatorio-csv/${module}`,`cs-erp-${module}.csv`)}
@@ -41,7 +46,8 @@ export default function Relatorios(){
    <div className="stats-grid reports-stats">
     <article><span>Registros operacionais</span><strong>{modules.reduce((total,[,count])=>total+count,0)}</strong><small>Em todos os módulos</small></article>
     <article><span>Documentos</span><strong>{summary.documentos_por_modulo_situacao.reduce((total,item)=>total+item.quantidade,0)}</strong><small>Por situação e domínio</small></article>
-    <article><span>Documentos vencidos</span><strong>{summary.documentos_vencidos}</strong><small>Exigem acompanhamento</small></article>\n    <article><span>Valor documentado</span><strong>{totalDocumentValue.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0})}</strong><small>Somatório dos documentos</small></article>
+    <article><span>Documentos vencidos</span><strong>{summary.documentos_vencidos}</strong><small>Exigem acompanhamento</small></article>
+    <article><span>Valor documentado</span><strong>{totalDocumentValue.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0})}</strong><small>Somatório dos documentos</small></article>
    </div>
    <div className="reports-grid">
     <article className="reports-card"><h4>Registros por módulo</h4>{modules.length?modules.map(([module,count])=><div className="report-bar-row" key={module}><div><span>{labels[module]||module}</span><strong>{count}</strong></div><div className="report-bar-track"><span style={{width:`${count/max*100}%`}}/></div></div>):<p className="empty-state">Ainda não há registros.</p>}</article>
