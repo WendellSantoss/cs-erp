@@ -1,48 +1,59 @@
-# Instalação e execução
+# Installation and Execution
 
-## Pré-requisitos
-Python 3.12, Node.js 22, Git e Docker Compose (para PostgreSQL).
+## Prerequisites
 
-## Configuração
-Copie .env.example para .env. Ajuste a senha do banco e gere uma chave aleatória para SECRET_KEY. Não reutilize a chave de exemplo em ambientes compartilhados ou de produção.
+Python 3.12, Node.js 22, Git, and Docker Compose (for PostgreSQL).
 
-## Banco de dados
+## Configuration
+
+Copy `.env.example` to `.env`. Set the database password and generate a random key for `SECRET_KEY`. Do not reuse the example key in shared or production environments.
+
+## Database
+
 ```bash
-docker compose up -d banco
+docker compose up -d database
 ```
 
 ## Backend
-Na raiz do repositório:
+
+From the repository root:
+
 ```bash
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
-# Windows: .venv\\Scripts\\Activate.ps1
+# Windows: .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
 alembic -c backend/alembic.ini upgrade head
 ```
 
-Crie a primeira empresa e seu administrador (a senha será solicitada de forma interativa):
+Create the first company and administrator (the password is requested interactively):
+
 ```bash
-python -m scripts.criar_administrador --nome "Empresa" --slug empresa --administrador "Administrador" --email admin@empresa.com
+python -m scripts.create_administrator --name "Company" --slug company --administrator "Administrator" --email admin@company.com
 ```
 
-Inicie a API:
+Start the API:
+
 ```bash
 uvicorn app.main:app --app-dir backend --reload
 ```
+
 API: http://localhost:8000  
 OpenAPI: http://localhost:8000/docs
 
 ## Frontend
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-Interface: http://localhost:5173  
-Por padrão, o frontend usa http://localhost:8000/api/v1. Para alterar, defina VITE_API_URL antes de iniciar o Vite.
 
-## Testes
+Interface: http://localhost:5173  
+By default, the frontend uses http://localhost:8000/api/v1. To change this, set `VITE_API_URL` before starting Vite.
+
+## Tests
+
 ```bash
 pytest
 cd frontend
@@ -50,5 +61,6 @@ npm test
 npm run build
 ```
 
-## Observações
-O ambiente local usa token de acesso armazenado na sessão do navegador. O logout remove o token do cliente, mas ainda não há revogação server-side. Não trate esta versão como pronta para produção.
+## Notes
+
+The local environment uses an access token stored in the browser session. Logout removes the token from the client, but server-side revocation is not yet available. Do not treat this version as production-ready.
