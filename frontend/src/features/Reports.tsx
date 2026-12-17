@@ -9,9 +9,9 @@ type Summary={
 };
 
 const labels:Record<string,string>={
- compras:"Compras",vendas:"Vendas",estoque:"Inventory",logistica:"Logística",
+ compras:"Compras",vendas:"Vendas",estoque:"Inventory",logistica:"Logistics",
  agricultura:"Agriculture",industria:"Manufacturing",pessoas:"Pessoas",
- administracao:"Administração",financeiro:"Finance",ativos:"Actives",operacoes:"Operations"
+ administracao:"Administration",financeiro:"Finance",ativos:"Actives",operacoes:"Operations"
 };
 
 export default function Relatorios(){
@@ -25,7 +25,7 @@ export default function Relatorios(){
  async function load(){
   setLoading(true);setError("");
   try{setSummary(await api<Summary>("/workflows/indicadores-resumo"))}
-  catch(e){setError(e instanceof Error?e.message:"No foi possível carregar os indicadores")}
+  catch(e){setError(e instanceof Error?e.message:"Unable to load analytics.")}
   finally{setLoading(false)}
  }
  useEffect(()=>{void load()},[]);
