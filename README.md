@@ -80,13 +80,13 @@ O projeto possui automação para construir e publicar as imagens do backend e f
 As imagens são publicadas em `ghcr.io/wendellsantoss/cs-erp-backend` e `ghcr.io/wendellsantoss/cs-erp-frontend`. Consulte o guia antes de criar uma tag. O fluxo de publicação é executado após o merge na branch principal e em tags de versão.
 
 ## Instalação e documentação
-- [Instalação e execução](docs/SETUP.md)
-- [Arquitetura](docs/ARCHITECTURE.md)
+- [Instalação e execução](docs/INSTALACAO-E-EXECUCAO.md)
+- [Arquitetura](docs/ARQUITETURA.md)
 - [Plataforma, cadastros e endpoints](docs/PLATAFORMA.md)
-- [Módulos e escopo funcional](docs/MODULES.md)
-- [Modelo de dados](docs/DATABASE.md)
-- [Segurança](docs/SECURITY.md)
-- [Plano de evolução](docs/ROADMAP.md)
+- [Módulos e escopo funcional](docs/MODULOS.md)
+- [Modelo de dados](docs/BANCO-DE-DADOS.md)
+- [Segurança](docs/SEGURANCA.md)
+- [Plano de evolução](docs/PLANO-DE-EVOLUCAO.md)
 - [Contribuição](CONTRIBUTING.md)
 
 ## Limitações conhecidas
