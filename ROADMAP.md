@@ -1,46 +1,46 @@
-# Plano de evolução
+# Project Roadmap
 
-Este roadmap apresenta áreas de evolução pretendidas para o CS-ERP. Os itens são propostas de trabalho, não uma declaração de funcionalidades já implementadas nem um compromisso de prazo.
+This roadmap describes potential areas of future work for CS-ERP. Items are proposals, not claims that functionality is already implemented or commitments to delivery dates.
 
-## Critérios de prioridade
+## Prioritization criteria
 
-As propostas devem ser avaliadas por:
-1. impacto para os processos empresariais;
-2. risco de segurança e integridade dos dados;
-3. dependências técnicas;
-4. esforço de implementação e manutenção;
-5. cobertura de testes e documentação necessária.
+Evaluate proposals based on:
+1. impact on business processes;
+2. security and data-integrity risk;
+3. technical dependencies;
+4. implementation and maintenance effort;
+5. required test and documentation coverage.
 
-## Frentes de evolução
+## Workstreams
 
-### 1. Fundação da plataforma
-- [ ] Revisar autenticação, autorização e isolamento por empresa.
-- [ ] Consolidar trilhas de auditoria.
-- [ ] Padronizar tratamento de erros e logs.
-- [ ] Documentar contratos e versionamento da API.
+### 1. Platform foundation
+- [ ] Review authentication, authorization, and tenant isolation.
+- [ ] Consolidate audit trails.
+- [ ] Standardize error handling and logging.
+- [ ] Document API contracts and versioning.
 
-### 2. Cadastros e operações
-- [ ] Evoluir cadastros de clientes, fornecedores e produtos.
-- [ ] Ampliar controle de depósitos, inventários e transferências.
-- [ ] Definir regras de validação e rastreabilidade das operações.
+### 2. Master data and operations
+- [ ] Improve customer, supplier, and product records.
+- [ ] Expand warehouse, inventory, and transfer management.
+- [ ] Define validation and traceability rules for operations.
 
-### 3. Gestão empresarial
-- [ ] Expandir compras e vendas.
-- [ ] Evoluir contas a pagar e a receber.
-- [ ] Planejar relatórios e indicadores gerenciais.
-- [ ] Avaliar módulos de logística, produção e gestão de pessoas.
+### 3. Enterprise management
+- [ ] Expand purchasing and sales workflows.
+- [ ] Improve accounts payable and accounts receivable.
+- [ ] Plan management reports and business indicators.
+- [ ] Evaluate logistics, manufacturing, and people-management modules.
 
-### 4. Experiência e acessibilidade
-- [ ] Revisar navegação e consistência visual.
-- [ ] Verificar acessibilidade por teclado e leitores de tela.
-- [ ] Melhorar mensagens, formulários e estados de carregamento.
+### 4. User experience and accessibility
+- [ ] Review navigation and visual consistency.
+- [ ] Verify keyboard and screen-reader accessibility.
+- [ ] Improve messages, forms, and loading states.
 
-### 5. Qualidade e operação
-- [ ] Ampliar testes automatizados e integração contínua.
-- [ ] Documentar backup e restauração.
-- [ ] Definir critérios verificáveis de implantação.
-- [ ] Revisar dependências e procedimentos de atualização.
+### 5. Quality and operations
+- [ ] Expand automated tests and continuous integration.
+- [ ] Document backup and restore procedures.
+- [ ] Define verifiable deployment criteria.
+- [ ] Review dependencies and upgrade procedures.
 
-## Acompanhamento
+## Tracking
 
-Acompanhe o trabalho nas [issues](https://github.com/WendellSantoss/cs-erp/issues) e nos pull requests. Somente itens implementados, revisados e integrados devem ser marcados como concluídos.
+Track work through [GitHub issues](https://github.com/WendellSantoss/cs-erp/issues) and pull requests. Mark an item complete only after implementation, review, and merge.
