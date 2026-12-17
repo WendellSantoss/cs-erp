@@ -8,10 +8,10 @@ Sistema ERP web modular para gestão integrada de finanças, estoque, compras, v
 A interface apresenta a área de acesso e o painel administrativo responsivo.
 
 ### Painel desktop
-![Painel principal do CS-ERP em desktop](docs/imagens/dashboard-desktop.svg)
+![Painel principal do CS-ERP em desktop](documentacao/imagens/painel-computador.svg)
 
 ### Visualização mobile
-![Painel principal do CS-ERP em dispositivos móveis](docs/imagens/dashboard-mobile.svg)
+![Painel principal do CS-ERP em dispositivos móveis](documentacao/imagens/painel-celular.svg)
 
 > As imagens ilustram o painel inicial. Os cartões dos módulos ainda não representam todas as telas operacionais previstas.
 
@@ -53,9 +53,9 @@ cs-erp/
 │   ├── scripts/
 │   └── tests/
 ├── frontend/src/
-├── database/
-├── deploy/
-├── docs/
+├── banco-de-dados/
+├── implantacao/
+├── documentacao/
 └── .github/workflows/
 ```
 
@@ -72,22 +72,22 @@ cs-erp/
 
 O projeto possui automação para construir e publicar as imagens do backend e frontend no GitHub Container Registry (GHCR), além de gerar GitHub Releases quando uma tag `v*` é enviada.
 
-- [Histórico de versões](CHANGELOG.md)
-- [Guia de Releases e Packages](docs/RELEASES-E-PACKAGES.md)
+- [Histórico de versões](HISTORICO-DE-ALTERACOES.md)
+- [Guia de Releases e Packages](documentacao/RELEASES-E-PACKAGES.md)
 - [Releases do projeto](https://github.com/WendellSantoss/cs-erp/releases)
 - [Packages do projeto](https://github.com/users/WendellSantoss/packages?repo_name=cs-erp)
 
 As imagens são publicadas em `ghcr.io/wendellsantoss/cs-erp-backend` e `ghcr.io/wendellsantoss/cs-erp-frontend`. Consulte o guia antes de criar uma tag. O fluxo de publicação é executado após o merge na branch principal e em tags de versão.
 
 ## Instalação e documentação
-- [Instalação e execução](docs/INSTALACAO-E-EXECUCAO.md)
-- [Arquitetura](docs/ARQUITETURA.md)
-- [Plataforma, cadastros e endpoints](docs/PLATAFORMA.md)
-- [Módulos e escopo funcional](docs/MODULOS.md)
-- [Modelo de dados](docs/BANCO-DE-DADOS.md)
-- [Segurança](docs/SEGURANCA.md)
-- [Plano de evolução](docs/PLANO-DE-EVOLUCAO.md)
-- [Contribuição](CONTRIBUTING.md)
+- [Instalação e execução](documentacao/INSTALACAO-E-EXECUCAO.md)
+- [Arquitetura](documentacao/ARQUITETURA.md)
+- [Plataforma, cadastros e endpoints](documentacao/PLATAFORMA.md)
+- [Módulos e escopo funcional](documentacao/MODULOS.md)
+- [Modelo de dados](documentacao/BANCO-DE-DADOS.md)
+- [Segurança](documentacao/SEGURANCA.md)
+- [Plano de evolução](documentacao/PLANO-DE-EVOLUCAO.md)
+- [Contribuição](COMO-CONTRIBUIR.md)
 
 ## Limitações conhecidas
 Esta entrega não é um ERP completo nem está pronta para produção. A autenticação ainda não tem refresh token rotativo, revogação server-side, MFA ou recuperação de senha. O controle de estoque precisa de testes PostgreSQL, concorrência e otimização para alto volume. As telas completas de cadastros e estoque e os módulos de compras, vendas, financeiro, agricultura, indústria e operações ainda precisam ser desenvolvidos.
