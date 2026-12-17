@@ -27,7 +27,7 @@ export default function ERPWorkspace(){
  const current=modules.find(x=>x.id===module)!;
  useEffect(()=>{setEntity(current.entities[0]);setKind(current.kinds[0]);setView("records");setForm(false);setPage(1)},[module]);
  async function load(){setLoading(true);setError("");try{const [r,d]=await Promise.all([api<R[]>(`/workspace/records?module=${module}&limit=500`),api<D[]>(`/workspace/documents?module=${module}&limit=500`)]);setRecords(r);setDocs(d)}catch(e){setError(e instanceof Error?e.message:"Não foi possível consultar esta área")}finally{setLoading(false)}}
- useEffect(()=>{void load()},[module]);
+ useEffect(()=>{if(module==="relatorios")return;void load()},[module]);
  useEffect(()=>{let active=true;api<Dashboard>("/workspace/dashboard").then(result=>{if(active)setDashboard(result)}).catch(e=>{if(active)setError(e instanceof Error?e.message:"Não foi possível carregar os indicadores")});return()=>{active=false}},[]);
  async function save(e:FormEvent<HTMLFormElement>){
   e.preventDefault();
