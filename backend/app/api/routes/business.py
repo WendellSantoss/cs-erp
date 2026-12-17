@@ -1,3 +1,4 @@
+from datetime import date
 from decimal import Decimal
 from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy import func
@@ -157,3 +158,33 @@ def create_movement(payload: MovementCreate, request: Request,
     db.commit()
     db.refresh(item)
     return item
+
+@router.get("/inventory/movements/summary", summary="Consolidar movimentações de estoque")
+def movement_summary(
+    date_from: date | None = None,
+    date_to: date | None = None,
+    product_id: int | None = None,
+    warehouse_id: int | None = None,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    if date_from and date_to and date_from > date_to:
+        raise HTTPException(status_code=422, detail="Período de movimentação inválido")
+    query = db.query(
+        StockMovement.kind, func.count(StockMovement.id),
+        func.coalesce(func.sum(StockMovement.quantity), 0),
+    ).filter(StockMovement.company_id == user.company_id)
+    if date_from:
+        query = query.filter(func.date(StockMovement.created_at) >= date_from)
+    if date_to:
+        query = query.filter(func.date(StockMovement.created_at) <= date_to)
+    if product_id is not None:
+        query = query.filter(StockMovement.product_id == product_id)
+    if warehouse_id is not None:
+        query = query.filter(StockMovement.warehouse_id == warehouse_id)
+    rows = query.group_by(StockMovement.kind).all()
+    totals = {kind: {"quantidade_movimentos": count, "quantidade_produtos": str(quantity)}
+              for kind, count, quantity in rows}
+    return {"por_tipo": totals, "total_movimentos": sum(x["quantidade_movimentos"] for x in totals.values()),
+            "filtros": {"data_inicial": date_from, "data_final": date_to,
+                        "produto_id": product_id, "deposito_id": warehouse_id}}
