@@ -31,7 +31,7 @@ Avaliar alcance, duração, possibilidade de exploração, dados afetados e impa
 ## 5. Erradicação e recuperação
 - Corrigir a causa raiz e revisar configurações relacionadas.
 - Rotacionar segredos potencialmente expostos.
-- Restaurar dados somente de backup validado.
+- Restaurar dados somente de cópia de segurança validada.
 - Aplicar migrações e atualizações de forma controlada.
 - Executar testes de regressão, autorização e integridade.
 - Monitorar o ambiente após a retomada.
