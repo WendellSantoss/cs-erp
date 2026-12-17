@@ -103,6 +103,15 @@ def test_purchase_request_and_order_are_company_scoped_and_transactional():
         isolated = client.get("/api/v1/purchases/orders", headers=other_headers)
         assert isolated.status_code == 200
         assert isolated.json() == []
+
+        summary = client.get("/api/v1/purchases/summary", headers=headers)
+        assert summary.status_code == 200
+        assert summary.json()["requisicoes"]["total"] == 1
+        assert summary.json()["pedidos"]["total"] == 1
+        assert summary.json()["pedidos"]["valor_total"] == "42.50"
+        isolated_summary = client.get("/api/v1/purchases/summary", headers=other_headers)
+        assert isolated_summary.status_code == 200
+        assert isolated_summary.json()["pedidos"]["total"] == 0
     finally:
         app.dependency_overrides.clear()
         Base.metadata.drop_all(engine)
