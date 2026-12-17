@@ -1,0 +1,81 @@
+from datetime import date,datetime
+from decimal import Decimal
+from fastapi import APIRouter,Depends,HTTPException,Query,Request,Response
+from pydantic import BaseModel,ConfigDict,Field
+from sqlalchemy import func
+from sqlalchemy.orm import Session
+from app.core.dependencies import get_current_user,require_roles
+from app.db.session import get_db
+from app.modules.platform.models import User
+from app.modules.platform.service import record_audit
+from app.modules.operations.models import ERPRecord,ERPDocument,ERPNotification
+router=APIRouter(prefix="/workspace",tags=["Operações empresariais"])
+MODULES={"cadastros","compras","vendas","financeiro","agricultura","industria","pessoas","ativos","operacoes","administracao"}
+TRANSITIONS={"rascunho":{"pendente","aprovado","cancelado"},"pendente":{"aprovado","rejeitado","cancelado","pago","recebido"},"aprovado":{"em_andamento","concluido","cancelado","faturado","pago","recebido"},"em_andamento":{"concluido","cancelado","parcial"},"parcial":{"concluido","cancelado"}}
+class RecordIn(BaseModel):
+ module:str=Field(min_length=2,max_length=32,pattern=r"^[a-z_]+$")
+ entity:str=Field(min_length=2,max_length=48,pattern=r"^[a-z_]+$")
+ code:str=Field(min_length=1,max_length=48)
+ name:str=Field(min_length=2,max_length=180)
+ description:str|None=None
+ status:str="ativo"
+ data:dict=Field(default_factory=dict)
+class RecordOut(RecordIn):
+ model_config=ConfigDict(from_attributes=True)
+ id:int;company_id:int;created_by:int|None;created_at:datetime;updated_at:datetime
+class DocumentIn(BaseModel):
+ module:str=Field(min_length=2,max_length=32,pattern=r"^[a-z_]+$")
+ kind:str=Field(min_length=2,max_length=48,pattern=r"^[a-z_]+$")
+ number:str=Field(min_length=1,max_length=48)
+ title:str=Field(min_length=2,max_length=180)
+ partner_name:str|None=None
+ issue_date:date|None=None
+ due_date:date|None=None
+ total:Decimal=Field(default=Decimal("0"),ge=0,max_digits=16,decimal_places=2)
+ data:dict=Field(default_factory=dict)
+class DocumentOut(DocumentIn):
+ model_config=ConfigDict(from_attributes=True)
+ id:int;company_id:int;status:str;created_by:int|None;created_at:datetime;updated_at:datetime
+class StatusIn(BaseModel):
+ status:str=Field(min_length=2,max_length=24)
+def check(module):
+ if module not in MODULES: raise HTTPException(404,"Módulo não encontrado")
+def audit(db,u,req,action,resource,rid,details):
+ record_audit(db,company_id=u.company_id,user_id=u.id,action=action,resource=resource,resource_id=str(rid),details=details,ip_address=req.client.host if req.client else None)
+@router.get("/records",response_model=list[RecordOut])
+def records(module:str=Query(...),entity:str|None=None,user:User=Depends(get_current_user),db:Session=Depends(get_db)):
+ check(module);q=db.query(ERPRecord).filter_by(company_id=user.company_id,module=module)
+ if entity:q=q.filter_by(entity=entity)
+ return q.order_by(ERPRecord.updated_at.desc()).limit(500).all()
+@router.post("/records",response_model=RecordOut,status_code=201)
+def create_record(p:RecordIn,req:Request,user:User=Depends(require_roles("administrador","operador","estoque","compras","comercial","financeiro","agricultura","industria","rh")),db:Session=Depends(get_db)):
+ check(p.module);x=ERPRecord(company_id=user.company_id,created_by=user.id,**p.model_dump());db.add(x);db.flush();audit(db,user,req,"criar",p.module+"."+p.entity,x.id,{"codigo":x.code,"nome":x.name});db.commit();db.refresh(x);return x
+@router.get("/documents",response_model=list[DocumentOut])
+def documents(module:str=Query(...),status:str|None=None,user:User=Depends(get_current_user),db:Session=Depends(get_db)):
+ check(module);q=db.query(ERPDocument).filter_by(company_id=user.company_id,module=module)
+ if status:q=q.filter_by(status=status)
+ return q.order_by(ERPDocument.created_at.desc()).limit(500).all()
+@router.post("/documents",response_model=DocumentOut,status_code=201)
+def create_document(p:DocumentIn,req:Request,user:User=Depends(require_roles("administrador","operador","compras","comercial","financeiro","agricultura","industria","rh")),db:Session=Depends(get_db)):
+ check(p.module)
+ if p.issue_date and p.due_date and p.due_date<p.issue_date:raise HTTPException(422,"Vencimento anterior à emissão")
+ x=ERPDocument(company_id=user.company_id,created_by=user.id,**p.model_dump());db.add(x);db.flush();audit(db,user,req,"criar_documento",p.module+"."+p.kind,x.id,{"numero":x.number,"valor":str(x.total)});db.commit();db.refresh(x);return x
+@router.patch("/documents/{doc_id}/status",response_model=DocumentOut)
+def set_status(doc_id:int,p:StatusIn,req:Request,user:User=Depends(require_roles("administrador","operador","compras","comercial","financeiro","agricultura","industria","rh")),db:Session=Depends(get_db)):
+ x=db.query(ERPDocument).filter_by(id=doc_id,company_id=user.company_id).with_for_update().first()
+ if not x:raise HTTPException(404,"Documento não encontrado")
+ if p.status not in TRANSITIONS.get(x.status,set()):raise HTTPException(409,"Transição de situação não permitida")
+ old=x.status;x.status=p.status;audit(db,user,req,"alterar_status",x.module+"."+x.kind,x.id,{"de":old,"para":x.status});db.commit();db.refresh(x);return x
+@router.get("/dashboard")
+def dashboard(user:User=Depends(get_current_user),db:Session=Depends(get_db)):
+ r=db.query(ERPRecord.module,func.count(ERPRecord.id)).filter_by(company_id=user.company_id).group_by(ERPRecord.module).all()
+ d=db.query(ERPDocument.module,ERPDocument.status,func.count(ERPDocument.id),func.coalesce(func.sum(ERPDocument.total),0)).filter_by(company_id=user.company_id).group_by(ERPDocument.module,ERPDocument.status).all()
+ n=db.query(func.count(ERPNotification.id)).filter_by(company_id=user.company_id,read=False).scalar() or 0
+ return {"cadastros_por_modulo":{m:c for m,c in r},"documentos":[{"modulo":m,"status":s,"quantidade":c,"valor_total":str(v)} for m,s,c,v in d],"notificacoes_nao_lidas":n}
+@router.get("/reports/documents.csv")
+def report(module:str=Query(...),user:User=Depends(get_current_user),db:Session=Depends(get_db)):
+ check(module);rows=db.query(ERPDocument).filter_by(company_id=user.company_id,module=module).order_by(ERPDocument.created_at.desc()).limit(10000).all()
+ import csv,io
+ f=io.StringIO();w=csv.writer(f,delimiter=";");w.writerow(["Número","Tipo","Título","Parceiro","Status","Emissão","Vencimento","Valor"])
+ for x in rows:w.writerow([x.number,x.kind,x.title,x.partner_name or "",x.status,x.issue_date or "",x.due_date or "",x.total])
+ return Response("\ufeff"+f.getvalue(),media_type="text/csv; charset=utf-8",headers={"Content-Disposition":f"attachment; filename=cs-erp-{module}.csv"})
