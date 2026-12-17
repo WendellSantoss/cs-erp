@@ -6,7 +6,7 @@ Este documento descreve as verificações automatizadas do CS-ERP e os comandos 
 
 A rotina `.github/workflows/ci.yml` executa dois trabalhos independentes:
 
-### Backend
+### Servidor
 
 - Prepara Python 3.12.
 - Instala as dependências de desenvolvimento declaradas em `pyproject.toml`.
@@ -15,7 +15,7 @@ A rotina `.github/workflows/ci.yml` executa dois trabalhos independentes:
 - Aplica todas as migrações do Alembic no banco de testes.
 - Executa a suíte Pytest.
 
-### Frontend
+### Interface
 
 - Prepara Node.js 22.
 - Instala as dependências do projeto.
@@ -24,7 +24,7 @@ A rotina `.github/workflows/ci.yml` executa dois trabalhos independentes:
 
 ## Execução local
 
-Na raiz do repositório, instale as dependências do backend:
+Na raiz do repositório, instale as dependências do servidor:
 
 ```bash
 pip install -e ".[dev]"
@@ -33,14 +33,14 @@ pip install -e ".[dev]"
 Configure `DATABASE_URL` para apontar para um PostgreSQL de desenvolvimento e aplique as migrações:
 
 ```bash
-alembic -c backend/alembic.ini upgrade head
+alembic -c servidor/alembic.ini upgrade head
 pytest -q
 ```
 
-Para validar o frontend:
+Para validar o interface:
 
 ```bash
-cd frontend
+cd interface
 npm install
 npm test
 npm run build
@@ -48,7 +48,7 @@ npm run build
 
 ## Boas práticas
 
-1. Crie uma branch para cada correção ou melhoria.
+1. Crie uma ramificação para cada correção ou melhoria.
 2. Inclua testes para novas regras de negócio e correções de defeitos.
 3. Não use dados reais, credenciais ou segredos nos testes.
 4. Execute as migrações em um banco descartável antes de propor alterações de esquema.
