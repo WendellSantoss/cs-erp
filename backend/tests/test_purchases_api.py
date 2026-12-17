@@ -78,12 +78,16 @@ def test_purchase_request_and_order_are_company_scoped_and_transactional():
         })
         assert missing_approval.status_code == 409
 
-        db = TestingSession()
-        from app.modules.enterprise.models import PurchaseRequest
-        request_row = db.query(PurchaseRequest).filter_by(id=created.json()["id"]).one()
-        request_row.status = "aprovada"
-        db.commit()
-        db.close()
+        sent = client.patch(f"/api/v1/purchases/requests/{created.json()['id']}/status",
+                            headers=headers, json={"status": "enviada"})
+        assert sent.status_code == 200
+        approved = client.patch(f"/api/v1/purchases/requests/{created.json()['id']}/status",
+                                headers=headers, json={"status": "aprovada"})
+        assert approved.status_code == 200
+        invalid_transition = client.patch(
+            f"/api/v1/purchases/requests/{created.json()['id']}/status",
+            headers=headers, json={"status": "enviada"})
+        assert invalid_transition.status_code == 409
 
         order = client.post("/api/v1/purchases/orders", headers=headers, json={
             "number": "PED-001", "supplier_id": supplier_id, "request_id": created.json()["id"],
