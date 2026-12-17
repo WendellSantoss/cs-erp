@@ -95,7 +95,7 @@ def dashboard(user:User=Depends(get_current_user),db:Session=Depends(get_db)):
 def report(module:str=Query(...),user:User=Depends(get_current_user),db:Session=Depends(get_db)):
  check(module);rows=db.query(ERPDocument).filter_by(company_id=user.company_id,module=module).order_by(ERPDocument.created_at.desc()).limit(10000).all()
  import csv,io
- f=io.StringIO();w=csv.writer(f,delimiter=";");w.writerow(["Número","Tipo","Título","Parceiro","Status","Emissão","Vencimento","Valor"])
+ f=io.StringIO();w=csv.writer(f,delimiter=";");w.writerow(["Number","Type","Title","Partner","Status","Issue date","Due date","Amount"])
  for x in rows:w.writerow([x.number,x.kind,x.title,x.partner_name or "",x.status,x.issue_date or "",x.due_date or "",x.total])
  return Response("\ufeff"+f.getvalue(),media_type="text/csv; charset=utf-8",headers={"Content-Disposition":f"attachment; filename=cs-erp-{module}.csv"})
 
