@@ -292,3 +292,24 @@ button:disabled { cursor: not-allowed; opacity: .65; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+
+/* Área financeira integrada à API especializada */
+.finance-actions { display:flex; align-items:center; gap:9px; }
+.finance-stats article > span { display:flex; align-items:center; gap:7px; }
+.finance-stats article > span svg { color:#2563eb; }
+.finance-form { margin:18px 0 24px; }
+.finance-list-head { display:flex; justify-content:space-between; align-items:center; gap:14px; margin:26px 0 12px; }
+.finance-list-head h3 { margin:0 0 5px; font-family:Manrope; font-size:16px; }
+.finance-list-head p { margin:0; color:#718096; font-size:11px; }
+.finance-success { padding:11px 13px; margin-bottom:14px; border:1px solid #a7f3d0; border-radius:9px; background:#ecfdf5; color:#047857; font-size:12px; }
+.finance-list-head .workspace-tabs { flex-wrap:wrap; }
+.finance-workspace .data-table td { vertical-align:middle; }
+.finance-workspace .data-table td:last-child { min-width:130px; }
+.finance-workspace .text-button { color:#1d4ed8; font-weight:650; }
+@media(max-width:720px) {
+ .finance-actions { width:100%; }
+ .finance-actions button { flex:1; justify-content:center; }
+ .finance-list-head { align-items:flex-start; flex-direction:column; }
+ .finance-list-head .workspace-tabs { width:100%; }
+}
