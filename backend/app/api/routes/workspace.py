@@ -133,3 +133,21 @@ def mark_all_notifications_read(user:User=Depends(get_current_user),db:Session=D
   {ERPNotification.read:True},synchronize_session=False)
  db.commit()
  return {"atualizadas":count,"nao_lidas":0}
+
+
+@router.get("/people/dashboard", summary="Consolidar indicadores do módulo de pessoas")
+def people_dashboard(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    rows = (
+        db.query(ERPRecord.entity, ERPRecord.status, func.count(ERPRecord.id))
+        .filter(ERPRecord.company_id == user.company_id, ERPRecord.module == "pessoas")
+        .group_by(ERPRecord.entity, ERPRecord.status).all()
+    )
+    entities = {}
+    for entity, status, count in rows:
+        item = entities.setdefault(entity, {"total": 0, "ativos": 0, "inativos": 0, "por_situacao": {}})
+        item["total"] += count
+        item["ativos" if status == "ativo" else "inativos"] += count
+        item["por_situacao"][status] = count
+    return {"entidades": entities, "total_registros": sum(x["total"] for x in entities.values()),
+            "total_ativos": sum(x["ativos"] for x in entities.values()),
+            "total_inativos": sum(x["inativos"] for x in entities.values())}
