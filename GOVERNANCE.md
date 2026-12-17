@@ -14,7 +14,7 @@ Essas funções descrevem responsabilidades no fluxo de trabalho e não represen
 
 ## Tomada de decisão
 
-1. Mudanças devem ser propostas por issue ou pull request.
+1. Mudanças devem ser propostas por chamado ou solicitação de integração.
 2. Decisões técnicas relevantes devem registrar contexto, alternativas e consequências.
 3. Alterações devem respeitar segurança, integridade dos dados, compatibilidade e testes.
 4. O mantenedor avalia e integra contribuições conforme qualidade, escopo e prioridade.
@@ -26,4 +26,4 @@ Toda participação deve respeitar o [Código de Conduta](CODE_OF_CONDUCT.md) e 
 
 ## Alterações neste documento
 
-Propostas de melhoria da governança podem ser apresentadas por pull request, com justificativa e impacto esperado.
+Propostas de melhoria da governança podem ser apresentadas por solicitação de integração, com justificativa e impacto esperado.
