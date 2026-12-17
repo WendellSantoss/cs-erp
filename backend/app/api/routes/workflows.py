@@ -14,7 +14,7 @@ from app.modules.business.models import Product, StockMovement, Warehouse
 from app.modules.platform.models import AuditLog, User
 from app.modules.platform.service import record_audit
 
-router = APIRouter(prefix="/workflows", tags=["Fluxos operacionais"])
+router = APIRouter(prefix="/workflows", tags=["Operational workflows"])
 
 # Operações suportadas pelo núcleo de workflows. Registros representam cadastros
 # operacionais; documentos representam artefatos com numeração, parceiro e valor.
@@ -155,13 +155,13 @@ class WorkflowResult(BaseModel):
 def _definition(module: str, operation: str):
     operations = WORKFLOWS.get(module)
     if operations is None or operation not in operations:
-        raise HTTPException(status_code=404, detail="Fluxo operacional não encontrado")
+        raise HTTPException(status_code=404, detail="Operational workflow not found.")
     return operations[operation]
 
 def _authorize(user: User, allowed: tuple[str, ...]):
     roles = {role.name for role in user.roles}
     if not user.is_superuser and not roles.intersection(allowed):
-        raise HTTPException(status_code=403, detail="Você não possui permissão para este fluxo")
+        raise HTTPException(status_code=403, detail="You are not authorized to access this workflow.")
 
 def _result(resource: str, item: ERPRecord | ERPDocument, module: str, operation: str):
     if resource == "document":
@@ -182,14 +182,14 @@ def create_workflow(module: str, operation: str, payload: WorkflowCreate, reques
     resource, kind, allowed_roles = _definition(module, operation)
     _authorize(user, allowed_roles)
     if payload.data_vencimento and payload.data_emissao and payload.data_vencimento < payload.data_emissao:
-        raise HTTPException(status_code=422, detail="A data final não pode anteceder a data inicial")
+        raise HTTPException(status_code=422, detail="The end date cannot be earlier than the start date.")
 
     if resource == "document":
         duplicate = db.query(ERPDocument.id).filter_by(
             company_id=user.company_id, module=module, kind=kind, number=payload.codigo
         ).first()
         if duplicate:
-            raise HTTPException(status_code=409, detail="Já existe um documento com este código")
+            raise HTTPException(status_code=409, detail="A document with this code already exists.")
         item = ERPDocument(
             company_id=user.company_id, created_by=user.id, module=module, kind=kind,
             number=payload.codigo, title=payload.titulo, partner_name=payload.parceiro,
@@ -202,7 +202,7 @@ def create_workflow(module: str, operation: str, payload: WorkflowCreate, reques
             company_id=user.company_id, module=module, entity=kind, code=payload.codigo
         ).first()
         if duplicate:
-            raise HTTPException(status_code=409, detail="Já existe um registro com este código")
+            raise HTTPException(status_code=409, detail="A record with this code already exists.")
 
         operational_data = {"parceiro": payload.parceiro, "valor": str(payload.valor), **payload.dados}
         if module == "estoque" and operation in {"transferencias", "reservas"}:
@@ -212,13 +212,13 @@ def create_workflow(module: str, operation: str, payload: WorkflowCreate, reques
                 quantity = Decimal(str(payload.dados["quantidade"]))
                 target_id = int(payload.dados["deposito_destino_id"]) if operation == "transferencias" else None
             except (KeyError, TypeError, ValueError, ArithmeticError):
-                raise HTTPException(status_code=422, detail="Informe produto_id, depósito(s) e quantidade nos dados do fluxo")
+                raise HTTPException(status_code=422, detail="Provide produto_id, warehouse identifier(s), and quantity in the workflow data.")
             if not quantity.is_finite() or quantity <= 0:
                 raise HTTPException(status_code=422, detail="A quantidade deve ser maior que zero")
             product = db.query(Product).filter_by(id=product_id, company_id=user.company_id, active=True).with_for_update().first()
             source = db.query(Warehouse).filter_by(id=source_id, company_id=user.company_id, active=True).with_for_update().first()
             if product is None or source is None:
-                raise HTTPException(status_code=404, detail="Produto ou depósito de origem não encontrado nesta empresa")
+                raise HTTPException(status_code=404, detail="Source product or warehouse not found in this company.")
             movements = db.query(StockMovement).filter_by(
                 company_id=user.company_id, product_id=product_id, warehouse_id=source_id
             ).all()
@@ -231,18 +231,18 @@ def create_workflow(module: str, operation: str, payload: WorkflowCreate, reques
                             if int(row.data.get("produto_id", -1)) == product_id
                             and int(row.data.get("deposito_id", -1)) == source_id), Decimal("0"))
             if quantity > balance - reserved:
-                raise HTTPException(status_code=409, detail="Saldo disponível insuficiente após considerar reservas")
+                raise HTTPException(status_code=409, detail="Insufficient available balance after reservations.")
             if operation == "transferencias":
                 target = db.query(Warehouse).filter_by(id=target_id, company_id=user.company_id, active=True).with_for_update().first()
                 if target is None or target.id == source.id:
-                    raise HTTPException(status_code=422, detail="Depósito de destino inválido")
+                    raise HTTPException(status_code=422, detail="Invalid destination warehouse.")
                 db.add_all([
                     StockMovement(company_id=user.company_id, user_id=user.id, product_id=product_id,
                                   warehouse_id=source_id, kind="saida", quantity=quantity,
-                                  reference=payload.codigo, notes=f"Transferência para {target.code}"),
+                                  reference=payload.codigo, notes=f"Transfer to {target.code}"),
                     StockMovement(company_id=user.company_id, user_id=user.id, product_id=product_id,
                                   warehouse_id=target.id, kind="entrada", quantity=quantity,
-                                  reference=payload.codigo, notes=f"Transferência de {source.code}"),
+                                  reference=payload.codigo, notes=f"Transfer from {source.code}"),
                 ])
                 operational_data.update({"produto_id": product_id, "deposito_origem_id": source_id,
                                          "deposito_destino_id": target.id, "quantidade": str(quantity)})
@@ -288,7 +288,7 @@ def list_audit_events(action: str | None = None, resource: str | None = None,
 @router.get("/relatorio-csv/{module}")
 def export_domain_csv(module: str, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     if module not in {"compras", "vendas", "estoque", "logistica", "agricultura", "industria", "pessoas", "administracao", "financeiro", "ativos", "operacoes"}:
-        raise HTTPException(status_code=404, detail="Módulo não encontrado")
+        raise HTTPException(status_code=404, detail="Module not found.")
     import csv
     import io
     from fastapi import Response
@@ -336,7 +336,7 @@ def cancel_stock_reservation(record_id: int, request: Request,
         entity="reservas", status="ativo",
     ).with_for_update().first()
     if item is None:
-        raise HTTPException(status_code=404, detail="Reserva ativa não encontrada")
+        raise HTTPException(status_code=404, detail="Active reservation not found.")
     item.status = "cancelado"
     record_audit(
         db, company_id=user.company_id, user_id=user.id, action="cancelar_reserva",
@@ -353,7 +353,7 @@ def update_record_status(module: str, operation: str, record_id: int, payload: W
     resource, kind, allowed_roles = _definition(module, operation)
     _authorize(user, allowed_roles)
     if resource != "record":
-        raise HTTPException(status_code=409, detail="A situação deste documento deve ser alterada pela API de documentos")
+        raise HTTPException(status_code=409, detail="This document's status must be changed through the documents API.")
     transitions = {
         "ativo": {"em_andamento", "inativo", "cancelado"},
         "em_andamento": {"pausado", "concluido", "cancelado"},
@@ -364,9 +364,9 @@ def update_record_status(module: str, operation: str, record_id: int, payload: W
         id=record_id, company_id=user.company_id, module=module, entity=kind
     ).with_for_update().first()
     if item is None:
-        raise HTTPException(status_code=404, detail="Registro operacional não encontrado")
+        raise HTTPException(status_code=404, detail="Operational record not found.")
     if payload.situacao not in transitions.get(item.status, set()):
-        raise HTTPException(status_code=409, detail="Transição de situação não permitida")
+        raise HTTPException(status_code=409, detail="Status transition is not allowed.")
     previous = item.status
     item.status = payload.situacao
     record_audit(
