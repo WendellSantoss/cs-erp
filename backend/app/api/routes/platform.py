@@ -1,3 +1,4 @@
+from sqlalchemy import case, func
 from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -74,3 +75,30 @@ def create_user(payload: UserCreate, request: Request,
     return UserRead(id=new_user.id, company_id=new_user.company_id, branch_id=new_user.branch_id,
                     name=new_user.name, email=new_user.email, active=new_user.active,
                     created_at=new_user.created_at, roles=[role.name for role in new_user.roles])
+
+@router.get("/administration/branches/summary")
+def branches_summary(admin: User = Depends(require_roles("administrador")), db: Session = Depends(get_db)):
+    rows = (
+        db.query(
+            Branch.id, Branch.code, Branch.name, Branch.active,
+            func.count(User.id),
+            func.coalesce(func.sum(case((User.active.is_(True), 1), else_=0)), 0),
+        )
+        .outerjoin(User, (User.branch_id == Branch.id) & (User.company_id == admin.company_id))
+        .filter(Branch.company_id == admin.company_id)
+        .group_by(Branch.id, Branch.code, Branch.name, Branch.active)
+        .order_by(Branch.name)
+        .all()
+    )
+    unassigned = db.query(func.count(User.id)).filter(
+        User.company_id == admin.company_id, User.branch_id.is_(None)
+    ).scalar() or 0
+    return {
+        "total_filiais": len(rows),
+        "usuarios_sem_filial": unassigned,
+        "filiais": [
+            {"id": branch_id, "codigo": code, "nome": name, "ativa": active,
+             "total_usuarios": total, "usuarios_ativos": active_users}
+            for branch_id, code, name, active, total, active_users in rows
+        ],
+    }
