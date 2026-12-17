@@ -83,3 +83,70 @@ def test_dashboard_returns_only_company_data():
     finally:
         app.dependency_overrides.clear()
         Base.metadata.drop_all(engine)
+
+
+
+def test_workspace_lists_support_filters_and_pagination():
+    Base.metadata.drop_all(engine)
+    Base.metadata.create_all(engine)
+    db = TestingSession()
+    company = Company(name="Empresa de testes", slug="empresa-testes")
+    db.add(company)
+    db.flush()
+    user = User(company_id=company.id, name="Consulta", email="consulta@testes.local",
+                password_hash=hash_password("Senha-segura-123!"))
+    db.add(user)
+    db.flush()
+    db.add_all([
+        ERPRecord(company_id=company.id, module="compras", entity="requisicoes",
+                  code="REQ-001", name="Compra de papel", status="ativo", data={}, created_by=user.id),
+        ERPRecord(company_id=company.id, module="compras", entity="requisicoes",
+                  code="REQ-002", name="Compra de toner", status="pendente", data={}, created_by=user.id),
+        ERPRecord(company_id=company.id, module="compras", entity="fornecedores",
+                  code="FOR-001", name="Papelaria Central", status="ativo", data={}, created_by=user.id),
+        ERPDocument(company_id=company.id, module="compras", kind="pedido_compra",
+                    number="PC-001", title="Papel A4", partner_name="Papelaria Central",
+                    status="pendente", total=Decimal("120.00"), data={}, created_by=user.id),
+        ERPDocument(company_id=company.id, module="compras", kind="cotacao",
+                    number="COT-001", title="Toner preto", partner_name="Suprimentos Ltda",
+                    status="rascunho", total=Decimal("300.00"), data={}, created_by=user.id),
+    ])
+    db.commit()
+    user_id, company_id = user.id, company.id
+    db.close()
+
+    def override_db():
+        session = TestingSession()
+        try:
+            yield session
+        finally:
+            session.close()
+
+    app.dependency_overrides[get_db] = override_db
+    client = TestClient(app)
+    headers = {"Authorization": f"Bearer {create_access_token(user_id=user_id, company_id=company_id)}"}
+    try:
+        records = client.get(
+            "/api/v1/workspace/records?module=compras&entity=requisicoes&search=papel&limit=1",
+            headers=headers,
+        )
+        assert records.status_code == 200, records.text
+        assert len(records.json()) == 1
+        assert records.json()[0]["code"] == "REQ-001"
+
+        documents = client.get(
+            "/api/v1/workspace/documents?module=compras&status=pendente&kind=pedido_compra&search=papel",
+            headers=headers,
+        )
+        assert documents.status_code == 200, documents.text
+        assert len(documents.json()) == 1
+        assert documents.json()[0]["number"] == "PC-001"
+
+        invalid_period = client.get(
+            "/api/v1/workspace/documents?module=compras&due_from=2026-12-20&due_to=2026-12-01",
+            headers=headers,
+        )
+        assert invalid_period.status_code == 422
+    finally:
+        app.dependency_overrides.clear()
+        Base.metadata.drop_all(engine)

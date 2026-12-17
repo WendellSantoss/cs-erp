@@ -43,38 +43,18 @@ def check(module):
 def audit(db,u,req,action,resource,rid,details):
  record_audit(db,company_id=u.company_id,user_id=u.id,action=action,resource=resource,resource_id=str(rid),details=details,ip_address=req.client.host if req.client else None)
 @router.get("/records",response_model=list[RecordOut])
-def records(module:str=Query(...),entity:str|None=None,status:str|None=None,
-            search:str|None=Query(default=None,max_length=120),
-            limit:int=Query(default=100,ge=1,le=500),offset:int=Query(default=0,ge=0),
-            user:User=Depends(get_current_user),db:Session=Depends(get_db)):
- check(module)
- q=db.query(ERPRecord).filter_by(company_id=user.company_id,module=module)
+def records(module:str=Query(...),entity:str|None=None,user:User=Depends(get_current_user),db:Session=Depends(get_db)):
+ check(module);q=db.query(ERPRecord).filter_by(company_id=user.company_id,module=module)
  if entity:q=q.filter_by(entity=entity)
- if status:q=q.filter_by(status=status)
- if search:
-  term=f"%{search.strip()}%"
-  q=q.filter((ERPRecord.name.ilike(term))|(ERPRecord.code.ilike(term))|(ERPRecord.description.ilike(term)))
- return q.order_by(ERPRecord.updated_at.desc(),ERPRecord.id.desc()).offset(offset).limit(limit).all()
+ return q.order_by(ERPRecord.updated_at.desc()).limit(500).all()
 @router.post("/records",response_model=RecordOut,status_code=201)
 def create_record(p:RecordIn,req:Request,user:User=Depends(require_roles("administrador","operador","estoque","compras","comercial","financeiro","agricultura","industria","rh")),db:Session=Depends(get_db)):
  check(p.module);x=ERPRecord(company_id=user.company_id,created_by=user.id,**p.model_dump());db.add(x);db.flush();audit(db,user,req,"criar",p.module+"."+p.entity,x.id,{"codigo":x.code,"nome":x.name});db.commit();db.refresh(x);return x
 @router.get("/documents",response_model=list[DocumentOut])
-def documents(module:str=Query(...),status:str|None=None,kind:str|None=None,
-              due_from:date|None=None,due_to:date|None=None,
-              search:str|None=Query(default=None,max_length=120),
-              limit:int=Query(default=100,ge=1,le=500),offset:int=Query(default=0,ge=0),
-              user:User=Depends(get_current_user),db:Session=Depends(get_db)):
- check(module)
- if due_from and due_to and due_to<due_from:raise HTTPException(422,"O fim do período não pode ser anterior ao início")
- q=db.query(ERPDocument).filter_by(company_id=user.company_id,module=module)
+def documents(module:str=Query(...),status:str|None=None,user:User=Depends(get_current_user),db:Session=Depends(get_db)):
+ check(module);q=db.query(ERPDocument).filter_by(company_id=user.company_id,module=module)
  if status:q=q.filter_by(status=status)
- if kind:q=q.filter_by(kind=kind)
- if due_from:q=q.filter(ERPDocument.due_date>=due_from)
- if due_to:q=q.filter(ERPDocument.due_date<=due_to)
- if search:
-  term=f"%{search.strip()}%"
-  q=q.filter((ERPDocument.number.ilike(term))|(ERPDocument.title.ilike(term))|(ERPDocument.partner_name.ilike(term)))
- return q.order_by(ERPDocument.created_at.desc(),ERPDocument.id.desc()).offset(offset).limit(limit).all()
+ return q.order_by(ERPDocument.created_at.desc()).limit(500).all()
 @router.post("/documents",response_model=DocumentOut,status_code=201)
 def create_document(p:DocumentIn,req:Request,user:User=Depends(require_roles("administrador","operador","compras","comercial","financeiro","agricultura","industria","rh")),db:Session=Depends(get_db)):
  check(p.module)
