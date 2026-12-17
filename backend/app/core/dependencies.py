@@ -9,7 +9,7 @@ _bearer = HTTPBearer(auto_error=False)
 
 def get_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
                      db: Session = Depends(get_db)) -> User:
-    error = HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Autenticação necessária",
+    error = HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Authentication required.",
                           headers={"WWW-Authenticate": "Bearer"})
     if credentials is None:
         raise error
@@ -29,6 +29,6 @@ def require_roles(*allowed: str):
     def dependency(user: User = Depends(get_current_user)) -> User:
         names = {role.name for role in user.roles}
         if not user.is_superuser and not names.intersection(allowed):
-            raise HTTPException(status_code=403, detail="Permissão insuficiente")
+            raise HTTPException(status_code=403, detail="Insufficient permission.")
         return user
     return dependency
