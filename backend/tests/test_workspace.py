@@ -172,11 +172,11 @@ def test_notifications_are_scoped_and_can_be_marked_as_read():
         ERPNotification(company_id=company.id, user_id=user.id, title="Minha tarefa",
                         message="Action required", severity="warning", read=False),
         ERPNotification(company_id=company.id, user_id=coworker.id, title="Tarefa de colega",
-                        message="Não deve aparecer", severity="info", read=False),
+                        message="Must not be displayed", severity="info", read=False),
         ERPNotification(company_id=company.id, user_id=None, title="Aviso geral",
                         message="Aviso para a empresa", severity="info", read=False),
         ERPNotification(company_id=other_company.id, user_id=outsider.id, title="Aviso externo",
-                        message="Não deve aparecer", severity="info", read=False),
+                        message="Must not be displayed", severity="info", read=False),
     ])
     db.commit()
     user_id, company_id = user.id, company.id
