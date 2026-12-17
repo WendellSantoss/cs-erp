@@ -1,6 +1,6 @@
 from decimal import Decimal
 from fastapi import APIRouter, Depends, HTTPException, Request
-from sqlalchemy import func
+from sqlalchemy import case, func
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.core.dependencies import get_current_user, require_roles
@@ -157,3 +157,25 @@ def create_movement(payload: MovementCreate, request: Request,
     db.commit()
     db.refresh(item)
     return item
+
+@router.get("/inventory/summary", summary="Consolidar visão gerencial do estoque")
+def inventory_summary(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    movement_count = db.query(func.count(StockMovement.id)).filter(
+        StockMovement.company_id == user.company_id
+    ).scalar() or 0
+    net_quantity = db.query(func.coalesce(func.sum(
+        case((StockMovement.kind == "saida", -StockMovement.quantity),
+             else_=StockMovement.quantity)
+    ), 0)).filter(StockMovement.company_id == user.company_id).scalar()
+    products = db.query(func.count(Product.id)).filter(
+        Product.company_id == user.company_id, Product.active.is_(True)
+    ).scalar() or 0
+    warehouses = db.query(func.count(Warehouse.id)).filter(
+        Warehouse.company_id == user.company_id, Warehouse.active.is_(True)
+    ).scalar() or 0
+    return {
+        "produtos_ativos": products,
+        "depositos_ativos": warehouses,
+        "total_movimentacoes": movement_count,
+        "saldo_liquido_movimentado": str(net_quantity),
+    }
