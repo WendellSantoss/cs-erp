@@ -8,6 +8,8 @@ import { api, setToken, type Branch, type Company, type User } from "../services
 
 type Screen = "dashboard" | "users" | "branches" | "modules" | "workspace";
 
+const roleLabels: Record<string, string> = { administrador: "Administrator", operador: "Operator", estoque: "Inventory", compras: "Purchasing", vendas: "Sales", financeiro: "Finance", auditor: "Auditor", gestor: "Manager" };
+
 const modules = [
   { name: "Finance", description: "Accounts payable and receivable, cash, banking, and cash flow.", icon: Wallet },
   { name: "Inventory", description: "Products, warehouses, movements, and stocktakes.", icon: Boxes },
@@ -183,7 +185,7 @@ export default function App() {
           </div>
           <div className="user-menu">
             <span className="user-avatar">{firstName.slice(0, 1).toUpperCase()}</span>
-            <div><strong>{user?.name ?? "Loading"}</strong><small>{user?.roles.join(", ")}</small></div>
+            <div><strong>{user?.name ?? "Loading"}</strong><small>{user?.roles.map(role => roleLabels[role] || role).join(", ")}</small></div>
           </div>
         </header>
         <div className="page-content">
@@ -197,7 +199,7 @@ export default function App() {
             </section>
             <div className="stats-grid">
               <article><span>Active company</span><strong>{company?.active ? "Yes" : "No"}</strong><small>{company?.slug}</small></article>
-              <article><span>Your role</span><strong>{user?.roles[0] ?? "User"}</strong><small>Permissions linked to your account</small></article>
+              <article><span>Your role</span><strong>{user?.roles[0] ? (roleLabels[user.roles[0]] || user.roles[0]) : "User"}</strong><small>Permissions linked to your account</small></article>
               <article><span>Registered branches</span><strong>{branches.length}</strong><small>Branches in this organization</small></article>
             </div>
             <div className="section-title"><div><h2>System areas</h2><p>Modules planned for integrated management.</p></div><button className="text-button" onClick={() => setScreen("modules")}>View all modules</button></div>
@@ -235,7 +237,7 @@ export default function App() {
               <table>
                 <thead>{screen === "users" ? <tr><th>User</th><th>Email</th><th>Role</th><th>Status</th></tr> : <tr><th>Branch</th><th>Code</th><th>Location</th><th>Status</th></tr>}</thead>
                 <tbody>{screen === "users"
-                  ? users.filter(item => (item.name + item.email).toLowerCase().includes(search.toLowerCase())).map(item => <tr key={item.id}><td><strong>{item.name}</strong></td><td>{item.email}</td><td>{item.roles.join(", ")}</td><td><span className={item.active ? "status-active" : "status-inactive"}>{item.active ? "Active" : "Inactive"}</span></td></tr>)
+                  ? users.filter(item => (item.name + item.email).toLowerCase().includes(search.toLowerCase())).map(item => <tr key={item.id}><td><strong>{item.name}</strong></td><td>{item.email}</td><td>{item.roles.map(role => roleLabels[role] || role).join(", ")}</td><td><span className={item.active ? "status-active" : "status-inactive"}>{item.active ? "Active" : "Inactive"}</span></td></tr>)
                   : branches.filter(item => (item.name + item.code + (item.city ?? "")).toLowerCase().includes(search.toLowerCase())).map(item => <tr key={item.id}><td><strong>{item.name}</strong></td><td>{item.code}</td><td>{[item.city, item.state].filter(Boolean).join(" / ") || "—"}</td><td><span className={item.active ? "status-active" : "status-inactive"}>{item.active ? "Active" : "Inactive"}</span></td></tr>)}
                 </tbody>
               </table>
