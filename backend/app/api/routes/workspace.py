@@ -133,3 +133,30 @@ def mark_all_notifications_read(user:User=Depends(get_current_user),db:Session=D
   {ERPNotification.read:True},synchronize_session=False)
  db.commit()
  return {"atualizadas":count,"nao_lidas":0}
+
+
+@router.get("/logistics/dashboard", summary="Consolidar indicadores operacionais de logística")
+def logistics_dashboard(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    today = date.today()
+    records = (
+        db.query(ERPRecord.entity, ERPRecord.status, func.count(ERPRecord.id))
+        .filter(ERPRecord.company_id == user.company_id, ERPRecord.module == "logistica")
+        .group_by(ERPRecord.entity, ERPRecord.status).all()
+    )
+    documents = (
+        db.query(ERPDocument.kind, ERPDocument.status, func.count(ERPDocument.id),
+                 func.coalesce(func.sum(ERPDocument.total), 0))
+        .filter(ERPDocument.company_id == user.company_id, ERPDocument.module == "logistica")
+        .group_by(ERPDocument.kind, ERPDocument.status).all()
+    )
+    overdue = db.query(func.count(ERPDocument.id)).filter(
+        ERPDocument.company_id == user.company_id, ERPDocument.module == "logistica",
+        ERPDocument.due_date < today, ERPDocument.status.notin_(("concluido", "cancelado", "entregue"))
+    ).scalar() or 0
+    return {
+        "registros": [{"entidade": entity, "situacao": status, "quantidade": count}
+                      for entity, status, count in records],
+        "documentos": [{"tipo": kind, "situacao": status, "quantidade": count,
+                        "valor_total": str(total)} for kind, status, count, total in documents],
+        "documentos_vencidos": overdue,
+    }
