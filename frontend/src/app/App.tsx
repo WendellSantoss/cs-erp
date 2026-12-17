@@ -1,37 +1,38 @@
-import { Activity, Boxes, ChartNoAxesCombined, Factory, Leaf, ShoppingCart, Wallet } from "lucide-react";
-
-const modules = [
-  { name: "Financeiro", description: "Contas, caixa e fluxo financeiro", icon: Wallet, status: "Planejado" },
-  { name: "Estoque", description: "Produtos, depósitos e movimentações", icon: Boxes, status: "Planejado" },
-  { name: "Compras e vendas", description: "Fornecedores, clientes e pedidos", icon: ShoppingCart, status: "Planejado" },
-  { name: "Agricultura", description: "Propriedades, safras e atividades", icon: Leaf, status: "Planejado" },
-  { name: "Indústria", description: "Produção, materiais e apontamentos", icon: Factory, status: "Planejado" },
-  { name: "Operações", description: "Equipes, ativos e serviços", icon: Activity, status: "Planejado" },
+import { useEffect, useState } from "react";
+import { Activity, Boxes, Building2, ChartNoAxesCombined, Factory, Leaf, LogOut, Menu, Plus, Search, ShoppingCart, Users, Wallet, X } from "lucide-react";
+import { api, setToken, type Empresa, type Filial, type Usuario } from "../services/api";
+type Tela = "inicio" | "usuarios" | "filiais" | "modulos";
+const modulos = [
+ {nome:"Financeiro",descricao:"Contas a pagar e receber, caixa, bancos e fluxo de caixa.",icon:Wallet},
+ {nome:"Estoque",descricao:"Produtos, depósitos, movimentações e inventários.",icon:Boxes},
+ {nome:"Compras e vendas",descricao:"Fornecedores, clientes, cotações, pedidos e faturamento.",icon:ShoppingCart},
+ {nome:"Agricultura",descricao:"Propriedades, talhões, safras, culturas e atividades de campo.",icon:Leaf},
+ {nome:"Indústria",descricao:"Ordens de produção, materiais, consumo e apontamentos.",icon:Factory},
+ {nome:"Operações",descricao:"Equipes, tarefas, ativos, manutenção e indicadores.",icon:Activity}
 ];
-
-export default function App() {
-  return (
-    <main className="shell">
-      <aside className="sidebar">
-        <div className="brand"><span className="brand-mark">CS</span><div><strong>CS-ERP</strong><small>Gestão integrada</small></div></div>
-        <nav aria-label="Navegação principal">
-          <a className="active" href="#visao-geral"><ChartNoAxesCombined size={18} /> Visão geral</a>
-          {modules.map(({ name, icon: Icon }) => <a key={name} href="#modulos"><Icon size={18} /> {name}</a>)}
-        </nav>
-        <div className="sidebar-foot">Plataforma em desenvolvimento</div>
-      </aside>
-      <section className="content" id="visao-geral">
-        <header className="topbar"><div><span className="eyebrow">PLATAFORMA EMPRESARIAL</span><h1>Visão geral</h1></div><span className="environment">Ambiente de desenvolvimento</span></header>
-        <section className="welcome">
-          <div><span className="eyebrow">BEM-VINDO AO CS-ERP</span><h2>Gestão conectada em um só lugar.</h2><p>Uma base modular para integrar processos, informações e operações da empresa.</p></div>
-          <div className="welcome-mark">CS</div>
-        </section>
-        <div className="section-heading" id="modulos"><div><h2>Módulos do sistema</h2><p>Domínios previstos para a plataforma.</p></div><span className="count">06 módulos</span></div>
-        <section className="module-grid">
-          {modules.map(({ name, description, icon: Icon, status }) => <article className="module-card" key={name}><div className="module-icon"><Icon size={21} /></div><span className="module-status">{status}</span><h3>{name}</h3><p>{description}</p></article>)}
-        </section>
-        <footer>CS-ERP · Fundação técnica 0.1.0</footer>
-      </section>
-    </main>
-  );
+function Login({onLogin}:{onLogin:(email:string,password:string)=>Promise<void>}) {
+ const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [error,setError]=useState("");const [loading,setLoading]=useState(false);
+ async function submit(e:React.FormEvent){e.preventDefault();setError("");setLoading(true);try{await onLogin(email,password)}catch(err){setError(err instanceof Error?err.message:"Falha no acesso")}finally{setLoading(false)}}
+ return <main className="login-shell"><section className="login-brand"><div className="brand"><span className="brand-mark">CS</span><div><strong>CS-ERP</strong><small>Gestão empresarial integrada</small></div></div><div className="login-copy"><span className="eyebrow">PLATAFORMA DE GESTÃO</span><h1>Uma visão completa da sua operação.</h1><p>Organize equipes, unidades e processos em uma plataforma preparada para crescer junto com a empresa.</p></div><span className="login-foot">CS-ERP · Plataforma empresarial</span></section><section className="login-panel"><form className="login-form" onSubmit={submit}><span className="eyebrow">ACESSO AO SISTEMA</span><h2>Entre na sua conta</h2><p>Informe suas credenciais para continuar.</p><label>E-mail<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="voce@empresa.com" autoComplete="username" required/></label><label>Senha<input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Sua senha" autoComplete="current-password" required/></label>{error&&<div className="form-error">{error}</div>}<button className="primary-button" disabled={loading}>{loading?"Entrando...":"Entrar no sistema"}</button><small>O acesso inicial é criado pelo administrador da instalação.</small></form></section></main>;
+}
+export default function App(){
+ const [autenticado,setAutenticado]=useState(Boolean(sessionStorage.getItem("cs_erp_token")));
+ const [usuario,setUsuario]=useState<Usuario|null>(null);const [empresa,setEmpresa]=useState<Empresa|null>(null);
+ const [tela,setTela]=useState<Tela>("inicio");const [usuarios,setUsuarios]=useState<Usuario[]>([]);const [filiais,setFiliais]=useState<Filial[]>([]);
+ const [erro,setErro]=useState("");const [carregando,setCarregando]=useState(false);const [menu,setMenu]=useState(false);const [busca,setBusca]=useState("");const [form,setForm]=useState(false);
+ async function login(email:string,password:string){const r=await api<{access_token:string}>("/auth/login",{method:"POST",body:JSON.stringify({email,password})});setToken(r.access_token);setAutenticado(true)}
+ function sair(){setToken(null);setAutenticado(false);setUsuario(null);setEmpresa(null)}
+ useEffect(()=>{if(autenticado){Promise.all([api<Usuario>("/auth/me"),api<Empresa>("/companies/current")]).then(([u,e])=>{setUsuario(u);setEmpresa(e)}).catch(sair)}},[autenticado]);
+ async function carregar(){setCarregando(true);setErro("");try{if(tela==="usuarios")setUsuarios(await api<Usuario[]>("/users"));if(tela==="filiais")setFiliais(await api<Filial[]>("/branches"))}catch(e){setErro(e instanceof Error?e.message:"Erro ao carregar dados")}finally{setCarregando(false)}}
+ useEffect(()=>{if(autenticado&&usuario)void carregar()},[tela,autenticado,usuario?.id]);
+ async function salvar(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const isUser=tela==="usuarios";const body=isUser?{name:f.get("nome"),email:f.get("email"),password:f.get("senha"),role:"operador"}:{name:f.get("nome"),code:f.get("codigo"),city:f.get("cidade")||null,state:f.get("estado")||null};try{await api(isUser?"/users":"/branches",{method:"POST",body:JSON.stringify(body)});setForm(false);await carregar()}catch(err){setErro(err instanceof Error?err.message:"Não foi possível salvar")}}
+ if(!autenticado)return <Login onLogin={login}/>;
+ const primeiroNome=usuario?.name.split(" ")[0]??"Usuário";
+ const nav=[{id:"inicio" as Tela,label:"Visão geral",icon:ChartNoAxesCombined},{id:"usuarios" as Tela,label:"Usuários",icon:Users},{id:"filiais" as Tela,label:"Filiais",icon:Building2},{id:"modulos" as Tela,label:"Módulos do ERP",icon:Boxes}];
+ const titulo=nav.find(n=>n.id===tela)?.label??"Visão geral";
+ return <main className="app-shell"><aside className={`sidebar ${menu?"open":""}`}><div className="brand"><span className="brand-mark">CS</span><div><strong>CS-ERP</strong><small>Gestão integrada</small></div><button className="close-menu" onClick={()=>setMenu(false)}><X size={18}/></button></div><div className="company-switch"><span className="company-avatar">{empresa?.name.slice(0,1)??"E"}</span><div><strong>{empresa?.name??"Empresa"}</strong><small>Ambiente empresarial</small></div></div><span className="nav-caption">ESPAÇO DE TRABALHO</span><nav>{nav.map(n=><button key={n.id} className={tela===n.id?"active":""} onClick={()=>{setTela(n.id);setMenu(false);setForm(false)}}><n.icon size={18}/>{n.label}</button>)}</nav><div className="sidebar-bottom"><button onClick={sair}><LogOut size={17}/> Encerrar sessão</button><small>CS-ERP · Versão 0.2.0</small></div></aside>{menu&&<button className="menu-backdrop" onClick={()=>setMenu(false)} aria-label="Fechar menu"/>}<section className="main-area"><header className="topbar"><div className="topbar-left"><button className="mobile-menu" onClick={()=>setMenu(true)}><Menu/></button><div><span className="eyebrow">PLATAFORMA EMPRESARIAL</span><h1>{titulo}</h1></div></div><div className="user-menu"><span className="user-avatar">{primeiroNome.slice(0,1).toUpperCase()}</span><div><strong>{usuario?.name??"Carregando"}</strong><small>{usuario?.roles.join(", ")}</small></div></div></header><div className="page-content">{erro&&<div className="alert-error">{erro}</div>}
+ {tela==="inicio"&&<><section className="welcome"><div><span className="eyebrow">PAINEL DE CONTROLE</span><h2>Olá, {primeiroNome}. Bom ter você de volta.</h2><p>Acompanhe a estrutura da sua empresa e gerencie os acessos da plataforma.</p></div><div className="welcome-symbol">CS</div></section><div className="stats-grid"><article><span>Empresa ativa</span><strong>{empresa?.active?"Sim":"Não"}</strong><small>{empresa?.slug}</small></article><article><span>Seu perfil</span><strong>{usuario?.roles[0]??"Usuário"}</strong><small>Permissões vinculadas à conta</small></article><article><span>Filiais cadastradas</span><strong>{filiais.length}</strong><small>Unidades desta organização</small></article></div><div className="section-title"><div><h2>Áreas do sistema</h2><p>Módulos previstos para gestão integrada.</p></div><button className="text-button" onClick={()=>setTela("modulos")}>Ver todos</button></div><div className="module-grid">{modulos.slice(0,3).map(m=><article className="module-card" key={m.nome}><div className="module-icon"><m.icon size={21}/></div><span className="module-tag">Em planejamento</span><h3>{m.nome}</h3><p>{m.descricao}</p></article>)}</div></>}
+ {tela==="modulos"&&<><div className="section-title"><div><h2>Portfólio de módulos</h2><p>Estrutura funcional planejada para o CS-ERP.</p></div></div><div className="module-grid">{modulos.map(m=><article className="module-card" key={m.nome}><div className="module-icon"><m.icon size={21}/></div><span className="module-tag">Planejado</span><h3>{m.nome}</h3><p>{m.descricao}</p></article>)}</div></>}
+ {(tela==="usuarios"||tela==="filiais")&&<><div className="section-title"><div><h2>{tela==="usuarios"?"Equipe e acessos":"Unidades da empresa"}</h2><p>{tela==="usuarios"?"Gerencie os usuários vinculados à sua organização.":"Consulte e cadastre as filiais da organização."}</p></div><button className="primary-button compact" onClick={()=>setForm(!form)}><Plus size={16}/> Novo {tela==="usuarios"?"usuário":"filial"}</button></div>{form&&<form className="data-form" onSubmit={salvar}><h3>Novo {tela==="usuarios"?"usuário":"cadastro de filial"}</h3><label>Nome<input name="nome" required minLength={2}/></label>{tela==="usuarios"?<><label>E-mail<input name="email" type="email" required/></label><label>Senha inicial<input name="senha" type="password" minLength={12} required/><small>Mínimo de 12 caracteres.</small></label></>:<><label>Código<input name="codigo" required pattern="[A-Za-z0-9_-]+"/></label><label>Cidade<input name="cidade"/></label><label>UF<input name="estado" maxLength={2}/></label></>}<div className="form-actions"><button type="button" className="secondary-button" onClick={()=>setForm(false)}>Cancelar</button><button className="primary-button">Salvar cadastro</button></div></form>}<div className="table-toolbar"><div className="search-box"><Search size={17}/><input placeholder="Buscar registros..." value={busca} onChange={e=>setBusca(e.target.value)}/></div><span>{tela==="usuarios"?usuarios.length:filiais.length} registros</span></div>{carregando?<div className="empty-state">Carregando registros...</div>:<div className="data-table"><table><thead>{tela==="usuarios"?<tr><th>Usuário</th><th>E-mail</th><th>Perfil</th><th>Situação</th></tr>:<tr><th>Filial</th><th>Código</th><th>Localização</th><th>Situação</th></tr>}</thead><tbody>{tela==="usuarios"?usuarios.filter(u=>(u.name+u.email).toLowerCase().includes(busca.toLowerCase())).map(u=><tr key={u.id}><td><strong>{u.name}</strong></td><td>{u.email}</td><td>{u.roles.join(", ")}</td><td><span className={u.active?"status-active":"status-inactive"}>{u.active?"Ativo":"Inativo"}</span></td></tr>):filiais.filter(f=>(f.name+f.code+(f.city??"")).toLowerCase().includes(busca.toLowerCase())).map(f=><tr key={f.id}><td><strong>{f.name}</strong></td><td>{f.code}</td><td>{[f.city,f.state].filter(Boolean).join(" / ")||"—"}</td><td><span className={f.active?"status-active":"status-inactive"}>{f.active?"Ativa":"Inativa"}</span></td></tr>)}</tbody></table>{!carregando&&(tela==="usuarios"?usuarios.length===0:filiais.length===0)&&<div className="empty-state">Nenhum registro cadastrado.</div>}</div>}</>}
+ </div></section></main>;
 }
