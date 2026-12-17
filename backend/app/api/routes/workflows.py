@@ -16,8 +16,8 @@ from app.modules.platform.service import record_audit
 
 router = APIRouter(prefix="/workflows", tags=["Operational workflows"])
 
-# Operações suportadas pelo núcleo de workflows. Registros representam cadastros
-# operacionais; documentos representam artefatos com numeração, parceiro e valor.
+# Operations supported by the workflow core. Records represent operational master data;
+# documents represent artifacts with numbering, a partner, and a monetary value.
 WORKFLOWS: dict[str, dict[str, tuple[str, str, tuple[str, ...]]]] = {
     "compras": {
         "requisicoes": ("record", "requisicoes", ("administrador", "compras")),
