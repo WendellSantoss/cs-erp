@@ -5,13 +5,13 @@ Este documento explica como buscar ajuda para utilizar, configurar ou desenvolve
 ## Antes de solicitar suporte
 
 1. Consulte o [README](README.md) e a documentação em `documentacao/`.
-2. Verifique se o problema ocorre na versão mais recente da branch `main`.
-3. Consulte as [issues existentes](https://github.com/WendellSantoss/cs-erp/issues) para evitar duplicidade.
+2. Verifique se o problema ocorre na versão mais recente da ramificação `main`.
+3. Consulte as [chamados existentes](https://github.com/WendellSantoss/cs-erp/chamados) para evitar duplicidade.
 4. Reúna mensagens de erro, etapas para reproduzir e o comportamento esperado.
 
 ## Como pedir ajuda
 
-Abra uma issue no repositório e informe:
+Abra uma chamado no repositório e informe:
 - contexto e objetivo;
 - ambiente (sistema operacional, versões de Python, Node.js e banco);
 - passos para reproduzir;
@@ -24,7 +24,7 @@ Use o modelo de [relato de defeito](.github/ISSUE_TEMPLATE/relatar-defeito.md), 
 
 ## Segurança
 
-Não publique vulnerabilidades exploráveis, credenciais ou dados de clientes em issues públicas. Siga a política descrita em [SECURITY.md](SECURITY.md).
+Não publique vulnerabilidades exploráveis, credenciais ou dados de clientes em chamados públicas. Siga a política descrita em [SECURITY.md](SECURITY.md).
 
 ## Escopo do suporte
 
