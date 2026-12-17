@@ -1,43 +1,43 @@
-# Qualidade e testes
+# qualidade e testes
 
-Este documento descreve as verificações automatizadas do CS-ERP e os comandos para executá-las localmente.
+este documento descreve as verificações automatizadas do cs-erp e os comandos para executá-las localmente.
 
-## Verificações da integração contínua
+## verificações da integração contínua
 
-A rotina `.github/workflows/ci.yml` executa dois trabalhos independentes:
+a rotina `.github/workflows/ci.yml` executa dois trabalhos independentes:
 
-### Servidor
+### servidor
 
-- Prepara Python 3.12.
-- Instala as dependências de desenvolvimento declaradas em `pyproject.toml`.
-- Verifica a compilação dos arquivos Python.
-- Inicializa um PostgreSQL 16 descartável para a execução.
-- Aplica todas as migrações do Alembic no banco de testes.
-- Executa a suíte Pytest.
+- prepara python 3.12.
+- instala as dependências de desenvolvimento declaradas em `pyproject.toml`.
+- verifica a compilação dos arquivos python.
+- inicializa um postgresql 16 descartável para a execução.
+- aplica todas as migrações do alembic no banco de testes.
+- executa a suíte pytest.
 
-### Interface
+### interface
 
-- Prepara Node.js 22.
-- Instala as dependências do projeto.
-- Executa os testes automatizados com Vitest.
-- Compila a aplicação com TypeScript e Vite.
+- prepara node.js 22.
+- instala as dependências do projeto.
+- executa os testes automatizados com vitest.
+- compila a aplicação com typescript e vite.
 
-## Execução local
+## execução local
 
-Na raiz do repositório, instale as dependências do servidor:
+na raiz do repositório, instale as dependências do servidor:
 
 ```bash
 pip install -e ".[dev]"
 ```
 
-Configure `DATABASE_URL` para apontar para um PostgreSQL de desenvolvimento e aplique as migrações:
+configure `DATABASE_URL` para apontar para um postgresql de desenvolvimento e aplique as migrações:
 
 ```bash
 alembic -c servidor/alembic.ini upgrade head
 pytest -q
 ```
 
-Para validar o interface:
+para validar o interface:
 
 ```bash
 cd interface
@@ -46,12 +46,12 @@ npm test
 npm run build
 ```
 
-## Boas práticas
+## boas práticas
 
-1. Crie uma ramificação para cada correção ou melhoria.
-2. Inclua testes para novas regras de negócio e correções de defeitos.
-3. Não use dados reais, credenciais ou segredos nos testes.
-4. Execute as migrações em um banco descartável antes de propor alterações de esquema.
-5. Atualize a documentação quando mudar comandos, endpoints ou comportamento.
+1. crie uma ramificação para cada correção ou melhoria.
+2. inclua testes para novas regras de negócio e correções de defeitos.
+3. não use dados reais, credenciais ou segredos nos testes.
+4. execute as migrações em um banco descartável antes de propor alterações de esquema.
+5. atualize a documentação quando mudar comandos, endpoints ou comportamento.
 
-> A aprovação da integração contínua comprova apenas as verificações automatizadas configuradas. Ela não substitui testes de aceitação, revisão de segurança, testes de carga ou validação em ambiente de produção.
+> a aprovação da integração contínua comprova apenas as verificações automatizadas configuradas. ela não substitui testes de aceitação, revisão de segurança, testes de carga ou validação em ambiente de produção.

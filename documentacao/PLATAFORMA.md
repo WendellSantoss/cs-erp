@@ -1,54 +1,54 @@
-# Plataforma empresarial e cadastros
+# plataforma empresarial e cadastros
 
-## Escopo implementado
-A plataforma centraliza identidade e limites organizacionais:
-- Empresas e filiais.
-- Usuários vinculados a uma empresa e, opcionalmente, a uma filial.
-- Papéis iniciais por empresa.
-- Autenticação JWT com senha armazenada em Argon2id.
-- Auditoria inicial de logins e cadastros.
-- Isolamento por empresa no servidor.
-- Cadastros de clientes, fornecedores, produtos e depósitos.
-- Livro de movimentos de estoque com entradas, saídas e ajustes positivos.
+## escopo implementado
+a plataforma centraliza identidade e limites organizacionais:
+- empresas e filiais.
+- usuários vinculados a uma empresa e, opcionalmente, a uma filial.
+- papéis iniciais por empresa.
+- autenticação jwt com senha armazenada em argon2id.
+- auditoria inicial de logins e cadastros.
+- isolamento por empresa no servidor.
+- cadastros de clientes, fornecedores, produtos e depósitos.
+- livro de movimentos de estoque com entradas, saídas e ajustes positivos.
 
-## Inicialização
-1. Configure .env com DATABASE_URL e SECRET_KEY.
-2. Execute as migrações: alembic -c servidor/alembic.ini upgrade head.
-3. Crie a primeira empresa e administrador pelo comando documentado em SETUP.md.
-4. Inicie a API com uvicorn app.main:app --app-dir servidor --reload.
+## inicialização
+1. configure .env com database_url e secret_key.
+2. execute as migrações: alembic -c servidor/alembic.ini upgrade head.
+3. crie a primeira empresa e administrador pelo comando documentado em setup.md.
+4. inicie a api com uvicorn app.main:app --app-dir servidor --reload.
 
-Não existe cadastro público de empresas ou usuários administradores.
+não existe cadastro público de empresas ou usuários administradores.
 
-## Endpoints
-| Método | Rota | Acesso |
+## endpoints
+| método | rota | acesso |
 |---|---|---|
-| POST | /api/v1/auth/login | Público |
-| GET | /api/v1/auth/me | Autenticado |
-| POST | /api/v1/auth/logout | Autenticado (remove token no cliente) |
-| GET | /api/v1/companies/current | Autenticado |
-| GET / POST | /api/v1/branches | Autenticado / administrador |
-| GET / POST | /api/v1/users | Administrador |
-| GET / POST | /api/v1/customers | Autenticado / administrador ou comercial |
-| GET / POST | /api/v1/suppliers | Autenticado / administrador ou compras |
-| GET / POST | /api/v1/products | Autenticado / administrador ou estoque |
-| GET / POST | /api/v1/warehouses | Autenticado / administrador ou estoque |
-| GET | /api/v1/inventory/stock | Autenticado |
-| GET | /api/v1/inventory/movements | Autenticado |
-| POST | /api/v1/inventory/movements | Administrador ou estoque |
+| post | /api/v1/auth/login | público |
+| get | /api/v1/auth/me | autenticado |
+| post | /api/v1/auth/logout | autenticado (remove token no cliente) |
+| get | /api/v1/companies/current | autenticado |
+| get / post | /api/v1/branches | autenticado / administrador |
+| get / post | /api/v1/users | administrador |
+| get / post | /api/v1/customers | autenticado / administrador ou comercial |
+| get / post | /api/v1/suppliers | autenticado / administrador ou compras |
+| get / post | /api/v1/products | autenticado / administrador ou estoque |
+| get / post | /api/v1/warehouses | autenticado / administrador ou estoque |
+| get | /api/v1/inventory/stock | autenticado |
+| get | /api/v1/inventory/movements | autenticado |
+| post | /api/v1/inventory/movements | administrador ou estoque |
 
-## Regras de estoque
-- Cada movimento pertence a uma empresa, produto e depósito.
-- Produto e depósito são verificados no escopo da empresa autenticada.
-- A quantidade deve ser positiva e o tipo é entrada, saída ou ajuste.
-- Saídas não podem ultrapassar o saldo disponível.
-- Os movimentos são mantidos como histórico; não há exclusão física pela API.
-- O saldo é calculado a partir do livro de movimentos.
+## regras de estoque
+- cada movimento pertence a uma empresa, produto e depósito.
+- produto e depósito são verificados no escopo da empresa autenticada.
+- a quantidade deve ser positiva e o tipo é entrada, saída ou ajuste.
+- saídas não podem ultrapassar o saldo disponível.
+- os movimentos são mantidos como histórico; não há exclusão física pela api.
+- o saldo é calculado a partir do livro de movimentos.
 
-## Controles e limitações
-- O escopo empresarial é derivado da identidade autenticada.
-- Senhas são armazenadas com Argon2id; tokens JWT possuem expiração.
-- Encerramento de sessão ainda não revoga token no servidor.
-- Token de renovação com rotação, MFA, recuperação de senha, limitação de requisições, permissões granulares e consulta administrativa de auditoria ainda estão pendentes.
-- O saldo atual é calculado por consulta aos movimentos; otimização por agregação/índices e testes de concorrência precisam ser feitos antes de grandes volumes.
-- A CI usa SQLite. A integração real com PostgreSQL ainda precisa de teste específico.
-- Não utilizar em produção antes de concluir hardening e revisão de segurança.
+## controles e limitações
+- o escopo empresarial é derivado da identidade autenticada.
+- senhas são armazenadas com argon2id; tokens jwt possuem expiração.
+- encerramento de sessão ainda não revoga token no servidor.
+- token de renovação com rotação, mfa, recuperação de senha, limitação de requisições, permissões granulares e consulta administrativa de auditoria ainda estão pendentes.
+- o saldo atual é calculado por consulta aos movimentos; otimização por agregação/índices e testes de concorrência precisam ser feitos antes de grandes volumes.
+- a ci usa sqlite. a integração real com postgresql ainda precisa de teste específico.
+- não utilizar em produção antes de concluir hardening e revisão de segurança.

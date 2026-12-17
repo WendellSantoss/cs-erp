@@ -1,82 +1,82 @@
-# Engenharia de Segurança e Análise de Ameaças
+# engenharia de segurança e análise de ameaças
 
-## 1. Objetivo e princípios
+## 1. objetivo e princípios
 
-Definir abordagem de segurança por concepção para identidade, autorização, isolamento multiempresa, proteção de dados, API, persistência, cadeia de dependências e operação. Cada controle deve ser classificado conforme evidência verificável no código, configuração e testes.
+definir abordagem de segurança por concepção para identidade, autorização, isolamento multiempresa, proteção de dados, api, persistência, cadeia de dependências e operação. cada controle deve ser classificado conforme evidência verificável no código, configuração e testes.
 
-Princípios: menor privilégio; negação por padrão; defesa em profundidade; validação no servidor; isolamento de contexto; proteção de segredos; rastreabilidade; e falha segura.
+princípios: menor privilégio; negação por padrão; defesa em profundidade; validação no servidor; isolamento de contexto; proteção de segredos; rastreabilidade; e falha segura.
 
-## 2. Ativos a proteger
+## 2. ativos a proteger
 
-| Ativo | Impacto potencial |
+| ativo | impacto potencial |
 |---|---|
-| Credenciais e tokens | Sequestro de identidade |
-| Dados empresariais | Exposição, alteração ou destruição |
-| Dados financeiros | Fraude e inconsistência |
-| Movimentos de estoque | Distorção de saldo |
-| Configuração e segredos | Comprometimento sistêmico |
-| Logs e auditoria | Perda de evidência ou exposição |
-| Banco de dados | Indisponibilidade e corrupção |
-| Pipeline e artefatos | Distribuição de código comprometido |
+| credenciais e tokens | sequestro de identidade |
+| dados empresariais | exposição, alteração ou destruição |
+| dados financeiros | fraude e inconsistência |
+| movimentos de estoque | distorção de saldo |
+| configuração e segredos | comprometimento sistêmico |
+| logs e auditoria | perda de evidência ou exposição |
+| banco de dados | indisponibilidade e corrupção |
+| pipeline e artefatos | distribuição de código comprometido |
 
-## 3. Modelo de ameaças
+## 3. modelo de ameaças
 
-A análise deve considerar usuários autenticados maliciosos, usuários de empresas distintas, atacantes externos, credenciais comprometidas, dependências vulneráveis, erros de configuração, automações indevidas e falhas operacionais. Para cada ameaça, documentar ativo, vetor, pré-condição, impacto, probabilidade, controle preventivo, controle detectivo, resposta e risco residual.
+a análise deve considerar usuários autenticados maliciosos, usuários de empresas distintas, atacantes externos, credenciais comprometidas, dependências vulneráveis, erros de configuração, automações indevidas e falhas operacionais. para cada ameaça, documentar ativo, vetor, pré-condição, impacto, probabilidade, controle preventivo, controle detectivo, resposta e risco residual.
 
-## 4. Superfícies prioritárias
+## 4. superfícies prioritárias
 
-### Autenticação
-Riscos: força bruta, reutilização de credenciais, token roubado, sessão prolongada e enumeração de contas. Controles de referência: hash robusto, expiração, política de erro que não revele existência de usuário, limitação de tentativas, revogação de sessão e autenticação multifator quando aprovado.
+### autenticação
+riscos: força bruta, reutilização de credenciais, token roubado, sessão prolongada e enumeração de contas. controles de referência: hash robusto, expiração, política de erro que não revele existência de usuário, limitação de tentativas, revogação de sessão e autenticação multifator quando aprovado.
 
-O repositóriositório registra uso de Argon2id e JWT com expiração. Isso não implica que refresh token rotativo, autenticação multifator, revogação efetiva ou limitação de requisições estejam concluídos. Logout que apenas remove token no cliente não revoga, por si só, token já emitido.
+o repositóriositório registra uso de argon2id e jwt com expiração. isso não implica que refresh token rotativo, autenticação multifator, revogação efetiva ou limitação de requisições estejam concluídos. logout que apenas remove token no cliente não revoga, por si só, token já emitido.
 
-### Autorização e IDOR
-Risco: manipulação de identificadores para acessar registros de outro usuário, filial ou empresa. Controles: autorização por recurso no servidor, consultas limitadas ao contexto autenticado, validação de relacionamentos e testes negativos de acesso cruzado.
+### autorização e idor
+risco: manipulação de identificadores para acessar registros de outro usuário, filial ou empresa. controles: autorização por recurso no servidor, consultas limitadas ao contexto autenticado, validação de relacionamentos e testes negativos de acesso cruzado.
 
-### Isolamento multiempresa
-Risco: vazamento por filtro ausente, associação inconsistente ou confiança em company_id fornecido pelo cliente. Controles: contexto derivado da identidade, filtros obrigatórios, constraints relacionais, testes entre empresas e revisão de operações CRUD.
+### isolamento multiempresa
+risco: vazamento por filtro ausente, associação inconsistente ou confiança em company_id fornecido pelo cliente. controles: contexto derivado da identidade, filtros obrigatórios, constraints relacionais, testes entre empresas e revisão de operações crud.
 
-### Injeção e validação
-Risco: SQL injection, execução de comandos, manipulação de filtros e payloads excessivos. Controles: parâmetros vinculados, validação tipada, allowlists para ordenação dinâmica, limites de tamanho e rejeição de entradas fora do contrato.
+### injeção e validação
+risco: sql injection, execução de comandos, manipulação de filtros e payloads excessivos. controles: parâmetros vinculados, validação tipada, allowlists para ordenação dinâmica, limites de tamanho e rejeição de entradas fora do contrato.
 
-### Configuração
-Risco: segredo padrão em produção, CORS permissivo, serviço administrativo exposto, debug habilitado ou banco acessível publicamente. Controles: configuração por ambiente, validação no startup, HTTPS, rede privada, privilégio mínimo e revisão automatizada.
+### configuração
+risco: segredo padrão em produção, cors permissivo, serviço administrativo exposto, debug habilitado ou banco acessível publicamente. controles: configuração por ambiente, validação no startup, https, rede privada, privilégio mínimo e revisão automatizada.
 
-### Dependências e cadeia de suprimentos
-Risco: pacote comprometido, versão vulnerável ou artefato não confiável. Controles: dependências declaradas e revisadas, atualização periódica, análise de vulnerabilidade, lockfiles quando aplicável, origem confiável de imagens e permissões mínimas no CI.
+### dependências e cadeia de suprimentos
+risco: pacote comprometido, versão vulnerável ou artefato não confiável. controles: dependências declaradas e revisadas, atualização periódica, análise de vulnerabilidade, lockfiles quando aplicável, origem confiável de imagens e permissões mínimas no ci.
 
-### Logs e auditoria
-Risco: vazamento de tokens, senhas ou dados pessoais; adulteração ou acesso indevido a evidências. Controles: redaction, acesso restrito, retenção definida, integridade e correlação sem conteúdo sensível.
+### logs e auditoria
+risco: vazamento de tokens, senhas ou dados pessoais; adulteração ou acesso indevido a evidências. controles: redaction, acesso restrito, retenção definida, integridade e correlação sem conteúdo sensível.
 
-## 5. Matriz inicial
+## 5. matriz inicial
 
-| Ameaça | Consequência | Controle | Evidência |
+| ameaça | consequência | controle | evidência |
 |---|---|---|---|
-| Acesso cruzado | Vazamento de dados | Escopo no servidor | Testes multiempresa |
-| Elevação de privilégio | Ação indevida | RBAC e autorização contextual | Testes 401/403 |
-| Token roubado | Sequestro de sessão | Expiração e revogação | Testes de sessão |
-| Força bruta | Comprometimento de conta | Rate limiting | Teste de limitação |
-| Injeção | Leitura ou alteração | Parâmetros vinculados | Testes de entrada |
-| Segredo exposto | Comprometimento sistêmico | Gestão de segredos | Varredura do repositório |
-| Falha de migração | Indisponibilidade | Backup e ensaio | Teste de restauração |
-| Dependência vulnerável | Execução indevida | Atualização e análise | Relatório de dependências |
+| acesso cruzado | vazamento de dados | escopo no servidor | testes multiempresa |
+| elevação de privilégio | ação indevida | rbac e autorização contextual | testes 401/403 |
+| token roubado | sequestro de sessão | expiração e revogação | testes de sessão |
+| força bruta | comprometimento de conta | rate limiting | teste de limitação |
+| injeção | leitura ou alteração | parâmetros vinculados | testes de entrada |
+| segredo exposto | comprometimento sistêmico | gestão de segredos | varredura do repositório |
+| falha de migração | indisponibilidade | backup e ensaio | teste de restauração |
+| dependência vulnerável | execução indevida | atualização e análise | relatório de dependências |
 
-## 6. Requisitos de API segura
+## 6. requisitos de api segura
 
-Autenticar toda rota privada; autorizar ação e recurso; validar tamanho, tipo e estrutura do payload; aplicar paginação e limites; não aceitar campos privilegiados sem política; não retornar stack trace, SQL ou caminhos internos; registrar eventos sem dados sensíveis; proteger operações repetíveis contra duplicidade; e aplicar CORS restritivo conforme ambiente.
+autenticar toda rota privada; autorizar ação e recurso; validar tamanho, tipo e estrutura do payload; aplicar paginação e limites; não aceitar campos privilegiados sem política; não retornar stack trace, sql ou caminhos internos; registrar eventos sem dados sensíveis; proteger operações repetíveis contra duplicidade; e aplicar cors restritivo conforme ambiente.
 
-## 7. Segredos, dados e interface
+## 7. segredos, dados e interface
 
-Segredos devem ser injetados por variáveis protegidas ou serviço especializado. Arquivos de exemplo devem conter placeholders. Credenciais reais não podem entrar em commits, issues, logs ou capturas. Em caso de exposição, revogar ou rotacionar o segredo, identificar uso indevido e registrar incidente.
+segredos devem ser injetados por variáveis protegidas ou serviço especializado. arquivos de exemplo devem conter placeholders. credenciais reais não podem entrar em commits, issues, logs ou capturas. em caso de exposição, revogar ou rotacionar o segredo, identificar uso indevido e registrar incidente.
 
-Classificar dados por sensibilidade e finalidade. Minimizar coleta, limitar acesso, definir retenção e proteger exportações. Ambientes de teste devem utilizar dados sintéticos ou anonimizados.
+classificar dados por sensibilidade e finalidade. minimizar coleta, limitar acesso, definir retenção e proteger exportações. ambientes de teste devem utilizar dados sintéticos ou anonimizados.
 
-O interface não é fronteira de confiança. Ocultar botões não substitui autorização. Evitar renderização de HTML não confiável e não expor segredos em variáveis públicas de build.
+o interface não é fronteira de confiança. ocultar botões não substitui autorização. evitar renderização de html não confiável e não expor segredos em variáveis públicas de build.
 
-## 8. CI/CD e resposta a incidentes
+## 8. ci/cd e resposta a incidentes
 
-Fluxos automatizados devem utilizar permissões mínimas, fixar ações de terceiros em versões confiáveis, evitar exposição de segredos e separar validação de publicação. Artefatos devem ser rastreáveis ao commit.
+fluxos automatizados devem utilizar permissões mínimas, fixar ações de terceiros em versões confiáveis, evitar exposição de segredos e separar validação de publicação. artefatos devem ser rastreáveis ao commit.
 
-Resposta: registrar alerta e preservar evidências; classificar escopo e impacto; conter o vetor; revogar credenciais comprometidas; corrigir causa raiz; recuperar serviços e dados; comunicar responsáveis conforme obrigação aplicável; e produzir análise pós-incidente.
+resposta: registrar alerta e preservar evidências; classificar escopo e impacto; conter o vetor; revogar credenciais comprometidas; corrigir causa raiz; recuperar serviços e dados; comunicar responsáveis conforme obrigação aplicável; e produzir análise pós-incidente.
 
-Revisar ameaças diante de novo endpoint, módulo, papel, integração, tipo de dado, mecanismo de autenticação ou alteração de infraestrutura. O risco residual deve ser aceito por responsável identificado.
+revisar ameaças diante de novo endpoint, módulo, papel, integração, tipo de dado, mecanismo de autenticação ou alteração de infraestrutura. o risco residual deve ser aceito por responsável identificado.

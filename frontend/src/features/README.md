@@ -1,10 +1,10 @@
 # features
 
-Organização de funcionalidades da interface por domínio, quando essa estrutura for adotada.
+organização de funcionalidades da interface por domínio, quando essa estrutura for adotada.
 
-## Orientações
+## orientações
 
-- Mantenha aqui arquivos relacionados a esta responsabilidade.
-- Documente decisões e alterações relevantes.
-- Não versione segredos nem dados reais de clientes.
-- Esta pasta, por si só, não significa que a funcionalidade esteja concluída.
+- mantenha aqui arquivos relacionados a esta responsabilidade.
+- documente decisões e alterações relevantes.
+- não versione segredos nem dados reais de clientes.
+- esta pasta, por si só, não significa que a funcionalidade esteja concluída.
