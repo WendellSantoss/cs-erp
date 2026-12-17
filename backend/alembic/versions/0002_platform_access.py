@@ -1,4 +1,4 @@
-"""Adicionar empresas, filiais, usuários, papéis e auditoria.
+"""Add companies, branches, users, roles, and auditing.
 
 Revision ID: 0002_plataforma_acessos
 Revises: 0001_initial_platform
