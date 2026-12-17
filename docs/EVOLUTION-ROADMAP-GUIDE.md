@@ -1,31 +1,37 @@
-# Plano de evolução
+# Evolution Roadmap
 
-## Etapa 1 — Fundação técnica
-Estrutura modular, configuração por ambiente, PostgreSQL, Alembic, endpoint de saúde, CI e documentação arquitetural.
+## Stage 1 — Technical foundation
 
-## Etapa 2 — Plataforma e cadastros
-Empresas, unidades, usuários, autenticação, papéis, permissões, auditoria e isolamento multiempresa.
+Modular structure, environment-based configuration, PostgreSQL, Alembic, health endpoint, CI, and architectural documentation.
 
-## Etapa 3 — Cadastros centrais
-Clientes, fornecedores, colaboradores, produtos, categorias e unidades de medida.
+## Stage 2 — Platform and master data
 
-## Etapa 4 — Operação principal
-Estoque e movimentações; compras e recebimentos; vendas e pedidos.
+Companies, branches, users, authentication, roles, permissions, auditing, and multi-company isolation.
 
-## Etapa 5 — Financeiro
-Contas a pagar e receber, caixa, bancos, fluxo de caixa e integração com compras e vendas.
+## Stage 3 — Core master data
 
-## Etapa 6 — Domínios especializados
-Agricultura, indústria, produção, operações, ativos e manutenção.
+Customers, suppliers, employees, products, categories, and units of measure.
 
-## Etapa 7 — Consolidação
-Relatórios, indicadores, importação/exportação, testes de carga e segurança, observabilidade, backup e implantação.
+## Stage 4 — Core operations
 
-As etapas serão divididas em Pull Requests pequenas, revisáveis e documentadas.
+Inventory and movements; purchasing and receiving; sales and orders.
 
+## Stage 5 — Finance
 
-## Camada operacional dos módulos empresariais
+Accounts payable and receivable, cash, banking, cash flow, and integration with purchasing and sales.
 
-A revisão 0004 adiciona persistência multiempresa para cadastros especializados, documentos e notificações. A Central Operacional oferece interface inicial para consultar e registrar cadastros e documentos de compras, vendas, financeiro, agricultura, indústria, pessoas, ativos, operações e governança. A API registra auditoria nas gravações, valida transições de situação, fornece indicadores agregados e exporta documentos em CSV.
+## Stage 6 — Specialized domains
 
-**Limites desta entrega:** trata-se de uma base operacional genérica, não de módulos especializados completos. Ainda precisam ser desenvolvidos cálculos fiscais e contábeis, emissão de NF-e, integrações bancárias, folha de pagamento, custos industriais/agronômicos, rotinas de recebimento e baixa integradas ao estoque, permissões granulares e edição/exclusão com trilhas completas.
+Agriculture, manufacturing, production, operations, assets, and maintenance.
+
+## Stage 7 — Consolidation
+
+Reports, indicators, import/export, load and security testing, observability, backup, and deployment.
+
+Stages will be divided into small, reviewable, documented pull requests.
+
+## Operational layer for enterprise modules
+
+Revision 0004 adds multi-company persistence for specialized records, documents, and notifications. The Operations Center provides an initial interface to query and register master data and documents for purchasing, sales, finance, agriculture, manufacturing, people, assets, operations, and governance. The API records auditing on writes, validates status transitions, provides aggregated indicators, and exports documents as CSV.
+
+**Delivery limitations:** this is a generic operational foundation, not a set of complete specialized modules. Tax and accounting calculations, NF-e issuance, banking integrations, payroll, industrial/agronomic costing, receiving and settlement routines integrated with inventory, granular permissions, and editing/deletion with complete audit trails still need to be developed.
