@@ -1,69 +1,69 @@
-# Modelo de dados relacional do CS-ERP
+# CS-ERP Relational Data Model
 
-## Objetivo e escopo
+## Purpose and scope
 
-A revisão `0006_dominio_empresarial` acrescenta entidades relacionais para os domínios de Compras, Vendas, Logística, Agricultura, Indústria, Recursos Humanos, Ativos e Administração. Ela complementa — não substitui — as tabelas centrais de empresas, filiais, usuários, papéis, clientes, fornecedores, produtos, depósitos, movimentos de estoque e financeiro.
+Revision `0006_dominio_empresarial` adds relational entities for Purchasing, Sales, Logistics, Agriculture, Manufacturing, Human Resources, Assets, and Administration. It complements — and does not replace — the core tables for companies, branches, users, roles, customers, suppliers, products, warehouses, inventory movements, and finance.
 
-Os registros de domínio carregam `company_id` obrigatório. Chaves estrangeiras conectam os processos aos cadastros mestres existentes. Valores monetários e quantidades usam `NUMERIC` para evitar imprecisão de ponto flutuante; datas operacionais usam `DATE` ou `TIMESTAMP`.
+Domain records carry a required `company_id`. Foreign keys connect processes to existing master data. Monetary values and quantities use `NUMERIC` to avoid floating-point imprecision; operational dates use `DATE` or `TIMESTAMP`.
 
-## Entidades por domínio
+## Entities by domain
 
-| Domínio | Tabelas |
+| Domain | Tables |
 |---|---|
-| Compras | `purchase_requests`, `purchase_request_items`, `purchase_orders`, `purchase_order_items`, `goods_receipts`, `goods_receipt_items` |
-| Vendas | `sales_opportunities`, `sales_orders`, `sales_order_items`, `sales_invoices` |
-| Logística | `fleet_vehicles`, `deliveries`, `delivery_items`, `delivery_occurrences` |
-| Agricultura | `farm_properties`, `farm_plots`, `crop_seasons`, `field_activities`, `harvests` |
-| Indústria | `production_orders`, `production_materials`, `quality_inspections` |
-| RH | `departments`, `employees`, `employee_contracts`, `trainings`, `employee_trainings` |
-| Ativos | `assets`, `maintenance_orders`, `asset_movements` |
-| Administração | `permissions`, `role_permissions`, `access_requests`, `approvals`, `integration_connections`, `integration_executions` |
+| Purchasing | `purchase_requests`, `purchase_request_items`, `purchase_orders`, `purchase_order_items`, `goods_receipts`, `goods_receipt_items` |
+| Sales | `sales_opportunities`, `sales_orders`, `sales_order_items`, `sales_invoices` |
+| Logistics | `fleet_vehicles`, `deliveries`, `delivery_items`, `delivery_occurrences` |
+| Agriculture | `farm_properties`, `farm_plots`, `crop_seasons`, `field_activities`, `harvests` |
+| Manufacturing | `production_orders`, `production_materials`, `quality_inspections` |
+| HR | `departments`, `employees`, `employee_contracts`, `trainings`, `employee_trainings` |
+| Assets | `assets`, `maintenance_orders`, `asset_movements` |
+| Administration | `permissions`, `role_permissions`, `access_requests`, `approvals`, `integration_connections`, `integration_executions` |
 
-## Relacionamentos principais
+## Main relationships
 
-- Uma requisição de compra pode originar pedidos; cada pedido possui itens e pode receber entregas parciais registradas em recebimentos.
-- Uma oportunidade comercial pode originar um pedido de venda; o pedido possui itens e pode ser faturado.
-- Entregas podem estar associadas a pedidos, veículos, motoristas cadastrados como funcionários, itens e ocorrências.
-- Uma propriedade agrícola contém talhões; talhões recebem safras; safras possuem atividades e registros de colheita.
-- Ordens de produção referenciam produtos e depósitos; materiais consumidos e inspeções de qualidade ficam vinculados à ordem.
-- Funcionários podem pertencer a departamentos, possuir contratos e participar de treinamentos.
-- Ativos podem estar alocados a filiais e depósitos; ordens de manutenção e movimentações preservam histórico.
-- Papéis existentes recebem permissões; solicitações de acesso e aprovações mantêm responsáveis e estados.
-- Conexões de integração registram execuções, direção, resultado e quantidade processada.
+- A purchase request may originate orders; each order has items and may receive partial deliveries recorded as goods receipts.
+- A sales opportunity may originate a sales order; the order has items and may be invoiced.
+- Deliveries may be associated with orders, vehicles, drivers registered as employees, items, and incidents.
+- An agricultural property contains plots; plots receive crop seasons; crop seasons have activities and harvest records.
+- Production orders reference products and warehouses; consumed materials and quality inspections are linked to the order.
+- Employees may belong to departments, have contracts, and participate in training.
+- Assets may be allocated to branches and warehouses; maintenance orders and movements preserve history.
+- Existing roles receive permissions; access requests and approvals retain owners and states.
+- Integration connections record executions, direction, result, and processed quantity.
 
-## Restrições e integridade
+## Constraints and integrity
 
-A modelagem inclui unicidade de códigos por empresa, chaves estrangeiras com políticas de exclusão explícitas e verificações para quantidades e valores não negativos ou positivos conforme o caso. Registros históricos importantes usam `RESTRICT` ou `CASCADE` deliberadamente, evitando exclusões acidentais de dados transacionais.
+The model includes company-level code uniqueness, foreign keys with explicit deletion policies, and checks for non-negative or positive quantities and values as appropriate. Important historical records use `RESTRICT` or `CASCADE` deliberately to avoid accidental deletion of transactional data.
 
-A aplicação ainda precisa validar no serviço a igualdade de `company_id` entre registros relacionados em operações de escrita. Uma FK simples garante que o registro referenciado existe, mas não garante sozinha que ele pertença à mesma empresa. Esse controle deve permanecer obrigatório na camada de domínio/API e pode ser reforçado em uma revisão posterior com chaves estrangeiras compostas.
+The application still needs to validate in the service layer that related records have matching `company_id` values during write operations. A simple foreign key guarantees that the referenced record exists, but does not by itself guarantee that it belongs to the same company. This control must remain mandatory in the domain/API layer and may be reinforced in a later review with composite foreign keys.
 
-## Aplicação da migração
+## Applying the migration
 
-Na raiz do repositório, com o PostgreSQL disponível e `DATABASE_URL` apontando para ele:
+From the repository root, with PostgreSQL available and `DATABASE_URL` pointing to it:
 
 ```bash
-docker compose up -d banco
+docker compose up -d database
 cd backend
 alembic upgrade head
 ```
 
-Exemplo de variável de ambiente para desenvolvimento local (substitua a senha pela definida no Compose):
+Example local development environment variable (replace the password with the value configured in Compose):
 
 ```dotenv
-DATABASE_URL=postgresql+psycopg://cs_erp:SENHA_LOCAL@localhost:5432/cs_erp
+DATABASE_URL=postgresql+psycopg://cs_erp:LOCAL_PASSWORD@localhost:5432/cs_erp
 ```
 
-Para listar a revisão aplicada:
+To list the applied revision:
 
 ```bash
 alembic current
 alembic history
 ```
 
-## Limites funcionais importantes
+## Important functional limitations
 
-A criação das tabelas não equivale à implementação de todos os processos. As entidades fornecem persistência e relacionamentos; ainda são necessários serviços, endpoints, políticas de autorização por operação, validações transacionais, integração com estoque/financeiro, telas específicas, testes de fluxo e regras legais/fiscais aplicáveis.
+Creating tables is not equivalent to implementing every process. The entities provide persistence and relationships; services, endpoints, operation-level authorization policies, transactional validation, inventory/finance integration, dedicated screens, workflow tests, and applicable legal/fiscal rules are still required.
 
-Em particular, `sales_invoices` representa o registro interno de faturamento e não emite NF-e/NFS-e. `approvals` armazena solicitações genéricas de aprovação e não implementa, isoladamente, um motor completo de workflow. Segredos de integração devem ficar em cofre/variáveis protegidas; `secret_reference` guarda somente uma referência, nunca credenciais em texto puro.
+In particular, `sales_invoices` represents an internal billing record and does not issue NF-e/NFS-e. `approvals` stores generic approval requests and does not, by itself, implement a complete workflow engine. Integration secrets must be stored in a vault/protected environment variables; `secret_reference` stores only a reference, never plaintext credentials.
 
-A revisão atual utiliza os objetos SQLAlchemy registrados no pacote de modelos para criar as tabelas. Após aplicar a revisão em ambientes compartilhados, não se deve editar retroativamente essas definições para alterar o esquema histórico: toda evolução deve ser feita por uma nova migração Alembic.
+The current revision uses SQLAlchemy objects registered in the model package to create tables. After applying the revision in shared environments, do not retroactively edit these definitions to change the historical schema: all evolution must be delivered through a new Alembic migration.
