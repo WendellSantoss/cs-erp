@@ -1,0 +1,1 @@
+"""Modelos dos módulos operacionais."""
