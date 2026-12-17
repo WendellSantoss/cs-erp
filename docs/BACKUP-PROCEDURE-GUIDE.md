@@ -1,31 +1,35 @@
-# Rotina de backup e restauração
+# Backup and Restoration Procedure
 
-## Objetivo
+## Purpose
 
-Estabelecer uma rotina mínima para proteger os dados do CS-ERP. Os comandos abaixo são referências operacionais e devem ser ajustados ao ambiente de implantação.
+Establish a minimum routine to protect CS-ERP data. The commands below are operational references and must be adapted to the deployment environment.
 
-## Backup PostgreSQL
+## PostgreSQL backup
 
-Com acesso ao serviço PostgreSQL e às ferramentas oficiais instaladas, execute:
+With access to the PostgreSQL service and official tools installed, run:
 
-    pg_dump --format=custom --no-owner --file=cs-erp-$(date +%F).dump "$DATABASE_URL"
+```bash
+pg_dump --format=custom --no-owner --file=cs-erp-$(date +%F).dump "$DATABASE_URL"
+```
 
-Armazene o arquivo em local separado do servidor principal, com acesso restrito e criptografia em repouso. Não versione backups no Git.
+Store the file separately from the primary server, with restricted access and encryption at rest. Never commit backups to Git.
 
-## Restauração
+## Restoration
 
-Crie primeiro um banco de destino isolado e valide a compatibilidade da versão do PostgreSQL. Em seguida:
+First create an isolated target database and validate PostgreSQL version compatibility. Then run:
 
-    pg_restore --clean --if-exists --no-owner --dbname="$DATABASE_URL_RESTAURACAO" cs-erp-backup.dump
+```bash
+pg_restore --clean --if-exists --no-owner --dbname="$DATABASE_URL_RESTORATION" cs-erp-backup.dump
+```
 
-A opção `--clean` remove objetos existentes no destino e não deve ser usada sem confirmação do banco selecionado.
+The `--clean` option removes existing objects in the target and must not be used without confirming the selected database.
 
-## Verificações obrigatórias
+## Mandatory checks
 
-- Registrar data, responsável, tamanho e resultado do backup.
-- Monitorar falhas e espaço disponível.
-- Testar restaurações periodicamente.
-- Definir objetivos de recuperação (RPO e RTO) com os responsáveis pelo negócio.
-- Restringir acesso aos arquivos e nunca armazenar senhas no histórico do terminal ou no repositório.
+- Record the date, owner, size, and backup result.
+- Monitor failures and available storage.
+- Test restorations periodically.
+- Define recovery objectives (RPO and RTO) with business owners.
+- Restrict access to files and never store passwords in terminal history or the repository.
 
-Um backup só deve ser considerado confiável depois de uma restauração de teste bem-sucedida.
+A backup should only be considered reliable after a successful test restoration.
