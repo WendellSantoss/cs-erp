@@ -79,3 +79,38 @@ def report(module:str=Query(...),user:User=Depends(get_current_user),db:Session=
  f=io.StringIO();w=csv.writer(f,delimiter=";");w.writerow(["Número","Tipo","Título","Parceiro","Status","Emissão","Vencimento","Valor"])
  for x in rows:w.writerow([x.number,x.kind,x.title,x.partner_name or "",x.status,x.issue_date or "",x.due_date or "",x.total])
  return Response("\ufeff"+f.getvalue(),media_type="text/csv; charset=utf-8",headers={"Content-Disposition":f"attachment; filename=cs-erp-{module}.csv"})
+
+
+def _notification_query(user:User,db:Session):
+ return db.query(ERPNotification).filter(
+  ERPNotification.company_id==user.company_id,
+  (ERPNotification.user_id.is_(None))|(ERPNotification.user_id==user.id)
+ )
+
+@router.get("/notifications")
+def notifications(unread_only:bool=False,limit:int=Query(default=50,ge=1,le=200),
+                  offset:int=Query(default=0,ge=0),
+                  user:User=Depends(get_current_user),db:Session=Depends(get_db)):
+ q=_notification_query(user,db)
+ if unread_only:q=q.filter(ERPNotification.read.is_(False))
+ rows=q.order_by(ERPNotification.created_at.desc(),ERPNotification.id.desc()).offset(offset).limit(limit).all()
+ return [{"id":x.id,"title":x.title,"message":x.message,"severity":x.severity,
+          "read":x.read,"created_at":x.created_at,"user_id":x.user_id} for x in rows]
+
+@router.patch("/notifications/{notification_id}/read")
+def mark_notification_read(notification_id:int,user:User=Depends(get_current_user),
+                           db:Session=Depends(get_db)):
+ item=_notification_query(user,db).filter_by(id=notification_id).with_for_update().first()
+ if item is None:raise HTTPException(404,"Notificação não encontrada")
+ if not item.read:
+  item.read=True
+  db.commit()
+  db.refresh(item)
+ return {"id":item.id,"read":item.read}
+
+@router.post("/notifications/read-all")
+def mark_all_notifications_read(user:User=Depends(get_current_user),db:Session=Depends(get_db)):
+ count=_notification_query(user,db).filter(ERPNotification.read.is_(False)).update(
+  {ERPNotification.read:True},synchronize_session=False)
+ db.commit()
+ return {"atualizadas":count,"nao_lidas":0}
