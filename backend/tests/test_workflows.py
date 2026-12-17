@@ -43,7 +43,7 @@ def test_domain_workflows_create_records_and_documents_with_company_scope():
                 password_hash=hash_password("Senha-segura-123!"), is_superuser=True)
     outsider = User(company_id=other.id, name="Outro administrador", email="outro@workflow.test",
                     password_hash=hash_password("Senha-segura-123!"), is_superuser=True)
-    restricted = User(company_id=company.id, name="Usuário sem perfil", email="restrito@workflow.test",
+    restricted = User(company_id=company.id, name="User without a role", email="restrito@workflow.test",
                       password_hash=hash_password("Senha-segura-123!"), is_superuser=False)
     db.add_all([user, outsider, restricted])
     db.commit()
@@ -55,8 +55,8 @@ def test_domain_workflows_create_records_and_documents_with_company_scope():
     client, headers = _client_for(user_id, company_id)
     try:
         requisition = client.post("/api/v1/workflows/compras/requisicoes", headers=headers, json={
-            "codigo": "REQ-100", "titulo": "Aquisição de materiais",
-            "descricao": "Materiais para operação", "dados": {"centro_custo": "OP-01"},
+            "codigo": "REQ-100", "titulo": "Materials procurement",
+            "descricao": "Materials for operations", "dados": {"centro_custo": "OP-01"},
         })
         assert requisition.status_code == 201, requisition.text
         assert requisition.json()["recurso"] == "record"
@@ -77,7 +77,7 @@ def test_domain_workflows_create_records_and_documents_with_company_scope():
         assert invalid_transition.status_code == 409
 
         quotation = client.post("/api/v1/workflows/compras/cotacoes", headers=headers, json={
-            "codigo": "COT-100", "titulo": "Cotação de equipamentos",
+            "codigo": "COT-100", "titulo": "Equipment quotation",
             "parceiro": "Fornecedor Alfa", "valor": "1250.00",
             "data_emissao": "2026-12-01", "data_vencimento": "2026-12-15",
             "dados": {"prazo_entrega_dias": 5},
@@ -87,12 +87,12 @@ def test_domain_workflows_create_records_and_documents_with_company_scope():
         assert quotation.json()["valor"] == "1250.00"
 
         duplicate = client.post("/api/v1/workflows/compras/cotacoes", headers=headers, json={
-            "codigo": "COT-100", "titulo": "Cotação duplicada",
+            "codigo": "COT-100", "titulo": "Duplicate quotation",
         })
         assert duplicate.status_code == 409
 
         invalid_dates = client.post("/api/v1/workflows/vendas/orcamentos", headers=headers, json={
-            "codigo": "ORC-100", "titulo": "Orçamento", "data_emissao": "2026-12-20",
+            "codigo": "ORC-100", "titulo": "Sales quotation", "data_emissao": "2026-12-20",
             "data_vencimento": "2026-12-10",
         })
         assert invalid_dates.status_code == 422
@@ -119,7 +119,7 @@ def test_domain_workflows_create_records_and_documents_with_company_scope():
         restricted_client, restricted_headers = _client_for(restricted_id, company_id)
         forbidden = restricted_client.post("/api/v1/workflows/pessoas/funcionarios",
                                            headers=restricted_headers, json={
-            "codigo": "FUN-001", "titulo": "Funcionário sem permissão",
+            "codigo": "FUN-001", "titulo": "Employee without permission",
         })
         assert forbidden.status_code == 403
     finally:
@@ -141,8 +141,8 @@ def test_stock_reservations_and_transfers_preserve_available_balance():
     db.flush()
     product = Product(company_id=company.id, sku="SKU-100", name="Componente", unit="UN",
                       sale_price=Decimal("20.00"), cost_price=Decimal("10.00"))
-    source = Warehouse(company_id=company.id, code="DEP-A", name="Depósito A")
-    target = Warehouse(company_id=company.id, code="DEP-B", name="Depósito B")
+    source = Warehouse(company_id=company.id, code="DEP-A", name="Warehouse A")
+    target = Warehouse(company_id=company.id, code="DEP-B", name="Warehouse B")
     db.add_all([product, source, target])
     db.flush()
     db.add(StockMovement(company_id=company.id, user_id=user.id, product_id=product.id,
@@ -176,7 +176,7 @@ def test_stock_reservations_and_transfers_preserve_available_balance():
         assert blocked.status_code == 409
 
         transfer = client.post("/api/v1/workflows/estoque/transferencias", headers=headers, json={
-            "codigo": "TRF-001", "titulo": "Transferência entre depósitos",
+            "codigo": "TRF-001", "titulo": "Warehouse transfer",
             "dados": {"produto_id": product_id, "deposito_origem_id": source_id,
                       "deposito_destino_id": target_id, "quantidade": "70"},
         })
