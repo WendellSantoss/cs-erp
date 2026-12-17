@@ -133,3 +133,23 @@ def mark_all_notifications_read(user:User=Depends(get_current_user),db:Session=D
   {ERPNotification.read:True},synchronize_session=False)
  db.commit()
  return {"atualizadas":count,"nao_lidas":0}
+
+
+@router.get("/notifications/summary", summary="Consolidar indicadores de notificações")
+def notifications_summary(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    rows = (
+        _notification_query(user, db)
+        .with_entities(ERPNotification.severity, ERPNotification.read, func.count(ERPNotification.id))
+        .group_by(ERPNotification.severity, ERPNotification.read).all()
+    )
+    by_severity = {}
+    total = unread = 0
+    for severity, read, count in rows:
+        item = by_severity.setdefault(severity, {"total": 0, "nao_lidas": 0, "lidas": 0})
+        item["total"] += count
+        item["nao_lidas" if not read else "lidas"] += count
+        total += count
+        if not read:
+            unread += count
+    return {"total": total, "nao_lidas": unread, "lidas": total - unread,
+            "por_severidade": by_severity}
