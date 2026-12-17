@@ -129,9 +129,9 @@ def create_movement(payload: MovementCreate, request: Request,
                     user: User = Depends(require_roles("administrador", "estoque")),
                     db: Session = Depends(get_db)):
     product = db.query(Product).filter(Product.id == payload.product_id,
-                                       Product.company_id == user.company_id, Product.active.is_(True)).first()
+                                       Product.company_id == user.company_id, Product.active.is_(True)).with_for_update().first()
     warehouse = db.query(Warehouse).filter(Warehouse.id == payload.warehouse_id,
-                                           Warehouse.company_id == user.company_id, Warehouse.active.is_(True)).first()
+                                           Warehouse.company_id == user.company_id, Warehouse.active.is_(True)).with_for_update().first()
     if product is None or warehouse is None:
         raise HTTPException(status_code=404, detail="Produto ou depósito não encontrado nesta empresa")
     current = db.query(StockMovement).filter(
