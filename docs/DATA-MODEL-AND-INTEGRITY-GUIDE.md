@@ -1,98 +1,98 @@
-# Modelo de Dados, Persistência e Integridade Transacional
+# Data Model, Persistence, and Transactional Integrity
 
-## 1. Objetivo e plataforma
+## 1. Purpose and platform
 
-Estabelecer diretrizes para modelagem relacional, persistência, migrações, consistência transacional e governança de dados. A persistência de referência utiliza PostgreSQL, SQLAlchemy e Alembic. O banco é a fonte autoritativa dos registros persistidos; validações de domínio e restrições estruturais devem atuar de forma complementar.
+Establish guidelines for relational modeling, persistence, migrations, transactional consistency, and data governance. The reference persistence stack uses PostgreSQL, SQLAlchemy, and Alembic. The database is the authoritative source for persisted records; domain validations and structural constraints must complement one another.
 
-SQLite em testes isolados não comprova compatibilidade integral com PostgreSQL. Tipos, bloqueios, semântica transacional e recursos específicos devem ser verificados em instância PostgreSQL de teste.
+SQLite in isolated tests does not prove full PostgreSQL compatibility. Types, locks, transaction semantics, and database-specific features must be verified against a PostgreSQL test instance.
 
-## 2. Domínios de dados
+## 2. Data domains
 
-| Domínio | Conjuntos de dados | Observação |
+| Domain | Data sets | Notes |
 |---|---|---|
-| Plataforma | Empresas, filiais, usuários e papéis | Identidade e escopo |
-| Auditoria | Eventos de autenticação e operações | Retenção controlada |
-| Cadastros | Clientes, fornecedores e produtos | Dados mestres multiempresa |
-| Estoque | Depósitos e movimentos | Livro de quantidades |
-| Financeiro | Contas, títulos e lançamentos | Decimais e estornos |
-| Compras e vendas | Pedidos, itens e estados | Integração entre domínios |
-| Logística | Remessas, rotas e eventos | Rastreabilidade |
+| Platform | Companies, branches, users, and roles | Identity and scope |
+| Audit | Authentication and operation events | Controlled retention |
+| Master data | Customers, suppliers, and products | Multi-company master data |
+| Inventory | Warehouses and movements | Quantity ledger |
+| Finance | Accounts, titles, and entries | Decimals and reversals |
+| Purchasing and sales | Orders, items, and states | Cross-domain integration |
+| Logistics | Shipments, routes, and events | Traceability |
 
-O inventário deve distinguir tabelas presentes nas migrações de entidades planejadas.
+The inventory must distinguish tables present in migrations from planned entities.
 
-## 3. Chaves e relacionamentos
+## 3. Keys and relationships
 
-Cada entidade deve possuir chave primária estável. Chaves técnicas não devem carregar significado comercial mutável. Identificadores de negócio devem possuir unicidade no escopo correto — global, empresarial ou por filial — explicitada no modelo e na migração.
+Each entity must have a stable primary key. Technical keys must not carry mutable commercial meaning. Business identifiers must have uniqueness within the correct scope — global, company, or branch — explicitly defined in the model and migration.
 
-Chaves estrangeiras devem representar relações válidas e definir comportamento de exclusão compatível com o ciclo de vida. Exclusão em cascata não deve ser utilizada indiscriminadamente em registros financeiros, movimentos de estoque, auditoria ou entidades históricas.
+Foreign keys must represent valid relationships and define deletion behavior compatible with the lifecycle. Cascading deletion must not be used indiscriminately for financial records, inventory movements, audit events, or historical entities.
 
-## 4. Isolamento multiempresa
+## 4. Multi-company isolation
 
-Toda entidade operacional pertencente a uma organização deve possuir vínculo verificável com a empresa. O escopo empresarial deriva da identidade autenticada. A API deve filtrar consultas no banco por esse contexto, não apenas carregar registros e verificar posteriormente.
+Every operational entity belonging to an organization must have a verifiable company relationship. Company scope derives from the authenticated identity. The API must filter database queries using this context rather than loading records and checking them afterward.
 
-Regras mínimas:
-- validar a empresa proprietária de cada entidade relacionada;
-- impedir associação entre registros de empresas distintas;
-- não aceitar company_id arbitrário como autorização;
-- aplicar escopo em consultas de coleção e de item;
-- cobrir leitura, criação, atualização e exclusão lógica;
-- testar identificadores válidos pertencentes a outra organização;
-- avaliar restrições compostas para reforçar integridade.
+Minimum rules:
+- validate the owning company of every related entity;
+- prevent associations between records from different companies;
+- do not accept arbitrary `company_id` as authorization;
+- apply scope to collection and item queries;
+- cover reads, creation, updates, and soft deletion;
+- test valid identifiers belonging to another organization;
+- assess composite constraints to reinforce integrity.
 
-## 5. Tipos e precisão
+## 5. Types and precision
 
-Valores monetários devem utilizar NUMERIC/DECIMAL com precisão e escala documentadas, nunca FLOAT para cálculos financeiros. Regras de arredondamento devem ser explícitas por operação e moeda.
+Monetary values must use NUMERIC/DECIMAL with documented precision and scale, never FLOAT for financial calculations. Rounding rules must be explicit for each operation and currency.
 
-Quantidades podem exigir precisão fracionária. Cada valor deve possuir unidade de medida definida e conversões controladas.
+Quantities may require fractional precision. Every value must have a defined unit of measure and controlled conversions.
 
-Instantes devem possuir semântica de fuso horário. Datas de competência, vencimento e referência contábil não são equivalentes a timestamps de criação. Campos textuais devem possuir limites, normalização e validação definidos.
+Timestamps must have explicit time-zone semantics. Accounting dates, due dates, and accounting reference dates are not equivalent to creation timestamps. Text fields must have defined limits, normalization, and validation.
 
-## 6. Livro de movimentos de estoque
+## 6. Inventory movement ledger
 
-O estoque deve ser modelado como consequência de movimentos rastreáveis. Cada movimento deve registrar, conforme o escopo, produto, depósito, tipo, quantidade, instante, origem, responsável e contexto empresarial.
+Inventory must be modeled as the result of traceable movements. Each movement must record, as applicable, product, warehouse, type, quantity, timestamp, source, responsible party, and company context.
 
-A saída deve validar disponibilidade dentro de transação protegida contra concorrência. Uma consulta de saldo seguida por gravação sem controle transacional não é suficiente. Estratégias possíveis incluem bloqueio pessimista de linhas, atualização atômica, isolamento adequado ou mecanismo equivalente comprovadamente correto.
+Issues must validate availability within a transaction protected against concurrency. A balance query followed by an uncontrolled write is insufficient. Possible strategies include pessimistic row locking, atomic updates, appropriate isolation, or an equivalent proven mechanism.
 
-Correções devem preferir movimentos compensatórios em vez de alteração silenciosa do histórico. Políticas de inventário, reserva, lote, validade e transferência precisam ser especificadas antes da implementação.
+Corrections should use compensating movements instead of silently changing history. Inventory, reservation, lot, expiration, and transfer policies must be specified before implementation.
 
-## 7. Integridade financeira
+## 7. Financial integrity
 
-Títulos, lançamentos, baixas e estornos devem possuir relacionamento explícito com a origem. A liquidação deve ser idempotente ou possuir mecanismo equivalente para impedir duplicidade por reenvio. Estornos devem referenciar lançamentos originais e preservar auditoria.
+Titles, entries, settlements, and reversals must have explicit relationships to their source. Settlement must be idempotent or use an equivalent mechanism to prevent duplication on retries. Reversals must reference original entries and preserve audit history.
 
-O modelo deve distinguir valor original, valor liquidado, saldo pendente, juros, descontos, tarifas e moeda quando esses conceitos fizerem parte do escopo aprovado. Estruturas financeiras iniciais não implicam contabilidade fiscal ou conciliação bancária completas.
+The model must distinguish original amount, settled amount, outstanding balance, interest, discounts, fees, and currency when these concepts are part of the approved scope. Initial financial structures do not imply complete fiscal accounting or bank reconciliation.
 
-## 8. Transações
+## 8. Transactions
 
-Uma transação deve abranger todas as alterações necessárias para preservar uma invariável. Não manter transações abertas durante chamadas externas lentas. Padrões como outbox, idempotência e compensação devem ser introduzidos somente quando houver requisito e desenho operacional definidos.
+A transaction must cover all changes required to preserve an invariant. Do not keep transactions open during slow external calls. Patterns such as outbox, idempotency, and compensation should be introduced only when requirements and operational design are defined.
 
-Falhas devem resultar em rollback consistente. Testes de integração devem verificar estado final e ausência de efeitos parciais.
+Failures must result in consistent rollback. Integration tests must verify final state and the absence of partial effects.
 
-## 9. Migrações Alembic
+## 9. Alembic migrations
 
-Toda alteração deve modificar modelos coerentemente, gerar migração explícita, revisar upgrade e downgrade, considerar volume e bloqueios, aplicar em banco descartável, validar constraints e índices, testar compatibilidade e documentar riscos.
+Every change must update models consistently, generate an explicit migration, review upgrade and downgrade, consider volume and locks, apply to a disposable database, validate constraints and indexes, test compatibility, and document risks.
 
-Migrações destrutivas exigem plano de backup, janela de mudança e reversão. Não editar migração já aplicada em ambientes compartilhados sem processo formal.
+Destructive migrations require a backup plan, change window, and rollback strategy. Do not edit a migration already applied in shared environments without a formal process.
 
-## 10. Índices, auditoria e ciclo de vida
+## 10. Indexes, auditing, and lifecycle
 
-Índices devem corresponder a consultas reais: filtros por empresa, chaves estrangeiras, estados, datas e ordenações. Avaliar planos com EXPLAIN/EXPLAIN ANALYZE. Evitar consultas sem paginação, N+1, filtros somente em memória e exportações sem limite.
+Indexes must match real queries: company filters, foreign keys, states, dates, and ordering. Assess plans with EXPLAIN/EXPLAIN ANALYZE. Avoid unpaginated queries, N+1 queries, in-memory-only filtering, and unbounded exports.
 
-Eventos de auditoria devem responder quem realizou a operação, quando, em qual contexto e qual entidade foi afetada, sem duplicar dados pessoais ou segredos. Definir classificação, retenção, descarte, anonimização e controle de acesso.
+Audit events should answer who performed the operation, when, in which context, and which entity was affected, without duplicating personal data or secrets. Define classification, retention, disposal, anonymization, and access control.
 
-## 11. Backup e restauração
+## 11. Backup and restoration
 
-A estratégia deve especificar frequência, retenção, criptografia, localização, responsáveis, RPO e RTO aprovados. Esses objetivos devem refletir impacto operacional e capacidade de infraestrutura. Testes periódicos devem verificar integridade, consistência referencial e tempo de recuperação.
+The strategy must specify frequency, retention, encryption, location, owners, and approved RPO and RTO. These objectives must reflect operational impact and infrastructure capacity. Periodic tests must verify integrity, referential consistency, and recovery time.
 
-## 12. Checklist de revisão
+## 12. Review checklist
 
-- [ ] Entidade e finalidade documentadas.
-- [ ] Proprietário do dado e escopo empresarial definidos.
-- [ ] Chaves e relacionamentos revisados.
-- [ ] Unicidade e nulabilidade justificadas.
-- [ ] Tipos, precisão e unidades definidos.
-- [ ] Índices baseados em consultas previstas.
-- [ ] Exclusão e retenção definidas.
-- [ ] Migração criada e revisada.
-- [ ] Testes de integridade e isolamento adicionados.
-- [ ] Concorrência avaliada para operações críticas.
-- [ ] Backup e reversão considerados.
+- [ ] Entity and purpose documented.
+- [ ] Data owner and company scope defined.
+- [ ] Keys and relationships reviewed.
+- [ ] Uniqueness and nullability justified.
+- [ ] Types, precision, and units defined.
+- [ ] Indexes based on expected queries.
+- [ ] Deletion and retention defined.
+- [ ] Migration created and reviewed.
+- [ ] Integrity and isolation tests added.
+- [ ] Concurrency assessed for critical operations.
+- [ ] Backup and rollback considered.
