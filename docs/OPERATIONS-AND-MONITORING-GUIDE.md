@@ -1,29 +1,29 @@
-# Operação e monitoramento
+# Operations and Monitoring
 
-## Verificações de saúde
+## Health checks
 
-A API disponibiliza dois endpoints distintos:
+The API provides two distinct endpoints:
 
-- `GET /api/v1/health`: confirma que o processo HTTP está respondendo.
-- `GET /api/v1/ready`: executa `SELECT 1` e confirma que o banco está acessível.
+- `GET /api/v1/health`: confirms that the HTTP process is responding.
+- `GET /api/v1/ready`: executes `SELECT 1` and confirms that the database is reachable.
 
-Use `/health` como verificação de vida do processo e `/ready` como verificação de prontidão para receber tráfego. Uma resposta `503` em `/ready` indica indisponibilidade da dependência de banco.
+Use `/health` as the process liveness check and `/ready` as the readiness check before receiving traffic. A `503` response from `/ready` indicates that the database dependency is unavailable.
 
-## Sinais que devem ser acompanhados
+## Signals to monitor
 
-- Disponibilidade e latência dos endpoints.
-- Taxa de respostas HTTP 4xx e 5xx.
-- Tempo de resposta das consultas ao banco.
-- Uso de CPU, memória e espaço em disco.
-- Falhas de migração e reinicializações dos contêineres.
+- Endpoint availability and latency.
+- HTTP 4xx and 5xx response rates.
+- Database query response time.
+- CPU, memory, and disk usage.
+- Migration failures and container restarts.
 
-## Procedimento inicial de diagnóstico
+## Initial diagnostic procedure
 
-1. Consultar `/api/v1/health`.
-2. Consultar `/api/v1/ready`.
-3. Verificar os logs da API e do banco.
-4. Conferir `DATABASE_URL` e conectividade entre os serviços.
-5. Confirmar se as migrações foram aplicadas.
-6. Registrar horário, impacto, erro observado e ação executada.
+1. Query `/api/v1/health`.
+2. Query `/api/v1/ready`.
+3. Check API and database logs.
+4. Verify `DATABASE_URL` and connectivity between services.
+5. Confirm that migrations have been applied.
+6. Record the time, impact, observed error, and action taken.
 
-Não exponha segredos, tokens ou dados pessoais em logs ou relatórios de incidentes.
+Do not expose secrets, tokens, or personal data in logs or incident reports.
