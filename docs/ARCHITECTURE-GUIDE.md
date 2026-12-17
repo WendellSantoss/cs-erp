@@ -1,41 +1,45 @@
-# Arquitetura do CS-ERP
+# CS-ERP Architecture Guide
 
-## Estilo arquitetural
-O sistema começa como um **monólito modular**. Backend e frontend são aplicações separadas; os domínios de negócio permanecem em módulos com limites explícitos. Isso reduz a complexidade operacional inicial e permite evoluir módulos isoladamente quando houver necessidade comprovada.
+## Architectural style
 
-## Visão de alto nível
+The system starts as a **modular monolith**. The backend and frontend are separate applications; business domains remain in modules with explicit boundaries. This reduces initial operational complexity and allows modules to evolve independently when a demonstrated need arises.
+
+## High-level view
+
 ```mermaid
 flowchart TD
-    U[Usuário] --> WEB[Frontend React]
-    WEB --> API[API FastAPI]
-    API --> IAM[Identidade e permissões]
-    API --> DOM[Camada de módulos]
-    DOM --> FIN[Financeiro]
-    DOM --> EST[Estoque]
-    DOM --> COM[Compras]
-    DOM --> VEN[Vendas]
-    DOM --> AGR[Agricultura]
-    DOM --> IND[Indústria]
-    DOM --> OPS[Operações]
+    U[User] --> WEB[React frontend]
+    WEB --> API[FastAPI API]
+    API --> IAM[Identity and permissions]
+    API --> DOM[Module layer]
+    DOM --> FIN[Finance]
+    DOM --> INV[Inventory]
+    DOM --> PUR[Purchasing]
+    DOM --> SAL[Sales]
+    DOM --> AGR[Agriculture]
+    DOM --> MFG[Manufacturing]
+    DOM --> OPS[Operations]
     DOM --> DB[(PostgreSQL)]
 ```
 
-## Camadas do backend
-- **API:** contratos HTTP, autenticação, autorização e serialização.
-- **Aplicação:** orquestra casos de uso e transações.
-- **Domínio:** entidades, políticas e regras de negócio.
-- **Infraestrutura:** persistência, integrações e serviços externos.
-- **Compartilhado:** auditoria, identificadores, paginação e utilitários.
+## Backend layers
+- **API:** HTTP contracts, authentication, authorization, and serialization.
+- **Application:** orchestrates use cases and transactions.
+- **Domain:** entities, policies, and business rules.
+- **Infrastructure:** persistence, integrations, and external services.
+- **Shared:** auditing, identifiers, pagination, and utilities.
 
-## Regras
-- Um módulo não acessa diretamente tabelas internas de outro módulo.
-- Integrações passam por serviços públicos ou eventos internos documentados.
-- A camada HTTP não contém regras complexas de negócio.
-- Operações financeiras e de estoque são transacionais e auditáveis.
-- Toda consulta respeita empresa e unidade autorizadas.
+## Rules
+- A module must not directly access another module's internal tables.
+- Integrations must use public services or documented internal events.
+- The HTTP layer must not contain complex business rules.
+- Financial and inventory operations must be transactional and auditable.
+- Every query must respect the authorized company and branch.
 
 ## Frontend
-A interface é organizada por funcionalidades. Cada domínio possui suas telas, componentes e tipos; elementos genéricos ficam em `components/`. O backend é a autoridade de permissões.
 
-## Evolução
-A separação em serviços independentes só será considerada quando escala, autonomia de equipes ou disponibilidade justificarem o custo adicional.
+The interface is organized by features. Each domain has its own screens, components, and types; generic elements belong in `components/`. The backend is the authority for permissions.
+
+## Evolution
+
+Independent services will only be considered when scale, team autonomy, or availability requirements justify the additional cost.
