@@ -133,3 +133,27 @@ def mark_all_notifications_read(user:User=Depends(get_current_user),db:Session=D
   {ERPNotification.read:True},synchronize_session=False)
  db.commit()
  return {"atualizadas":count,"nao_lidas":0}
+
+
+@router.get("/sales/dashboard", summary="Consolidar indicadores do módulo comercial")
+def sales_dashboard(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    rows = (
+        db.query(ERPDocument.kind, ERPDocument.status, func.count(ERPDocument.id),
+                 func.coalesce(func.sum(ERPDocument.total), 0))
+        .filter(ERPDocument.company_id == user.company_id, ERPDocument.module == "vendas")
+        .group_by(ERPDocument.kind, ERPDocument.status).all()
+    )
+    by_kind = {}
+    for kind, status, count, total in rows:
+        item = by_kind.setdefault(kind, {"total": 0, "valor_total": Decimal("0"), "por_situacao": {}})
+        item["total"] += count
+        item["valor_total"] += total
+        item["por_situacao"][status] = {"quantidade": count, "valor_total": str(total)}
+    return {
+        "documentos": {
+            kind: {**data, "valor_total": str(data["valor_total"])}
+            for kind, data in by_kind.items()
+        },
+        "total_documentos": sum(item["total"] for item in by_kind.values()),
+        "valor_total": str(sum((item["valor_total"] for item in by_kind.values()), Decimal("0"))),
+    }
