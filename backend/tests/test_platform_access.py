@@ -61,7 +61,7 @@ def test_company_scope_and_role_protection():
 
         customer = client.post("/api/v1/customers",
             headers={"Authorization": f"Bearer {token_a}"},
-            json={"code":"CLI-001","name":"Cliente de teste","document":None,"email":None,"phone":None,"city":"Maceió","state":"AL"})
+            json={"code":"CLI-001","name":"Test customer","document":None,"email":None,"phone":None,"city":"Maceió","state":"AL"})
         assert customer.status_code == 201
         product = client.post("/api/v1/products",
             headers={"Authorization": f"Bearer {token_a}"},
@@ -69,7 +69,7 @@ def test_company_scope_and_role_protection():
         assert product.status_code == 201
         warehouse = client.post("/api/v1/warehouses",
             headers={"Authorization": f"Bearer {token_a}"},
-            json={"code":"DEP-01","name":"Depósito principal"})
+            json={"code":"DEP-01","name":"Main warehouse"})
         assert warehouse.status_code == 201
         movement = {"product_id":product.json()["id"],"warehouse_id":warehouse.json()["id"],
                     "kind":"entrada","quantity":"10.000","reference":"IN-001"}
