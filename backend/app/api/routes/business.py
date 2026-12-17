@@ -8,6 +8,7 @@ from app.db.session import get_db
 from app.modules.platform.models import User
 from app.modules.platform.service import record_audit
 from app.modules.business.models import Customer, Supplier, Product, Warehouse, StockMovement
+from app.modules.operations.models import ERPRecord
 from app.modules.business.schemas import ContactCreate, ContactRead, ProductCreate, ProductRead, WarehouseCreate, WarehouseRead, MovementCreate, MovementRead, StockBalance
 
 router = APIRouter(tags=["Cadastros e estoque"])
@@ -97,6 +98,13 @@ def stock_balance(user: User = Depends(get_current_user), db: Session = Depends(
     products = db.query(Product).filter(Product.company_id == user.company_id).all()
     warehouses = db.query(Warehouse).filter(Warehouse.company_id == user.company_id).all()
     rows = []
+    reservations = db.query(ERPRecord).filter_by(
+        company_id=user.company_id, module="estoque", entity="reservas", status="ativo"
+    ).all()
+    reserved_by_location = {}
+    for reservation in reservations:
+        key = (int(reservation.data.get("produto_id", -1)), int(reservation.data.get("deposito_id", -1)))
+        reserved_by_location[key] = reserved_by_location.get(key, Decimal("0")) + Decimal(str(reservation.data.get("quantidade", "0")))
     for product in products:
         for warehouse in warehouses:
             movements = db.query(StockMovement).filter(
@@ -104,10 +112,12 @@ def stock_balance(user: User = Depends(get_current_user), db: Session = Depends(
                 StockMovement.product_id == product.id,
                 StockMovement.warehouse_id == warehouse.id).all()
             quantity = sum((m.quantity if m.kind in ("entrada", "ajuste") else -m.quantity for m in movements), Decimal("0"))
-            if quantity != 0:
+            reserved = reserved_by_location.get((product.id, warehouse.id), Decimal("0"))
+            if quantity != 0 or reserved != 0:
                 rows.append(StockBalance(product_id=product.id, sku=product.sku,
                     product_name=product.name, warehouse_id=warehouse.id,
-                    warehouse_name=warehouse.name, quantity=quantity))
+                    warehouse_name=warehouse.name, quantity=quantity,
+                    reserved_quantity=reserved, available_quantity=quantity-reserved))
     return rows
 
 @router.get("/inventory/movements", response_model=list[MovementRead])
@@ -129,8 +139,15 @@ def create_movement(payload: MovementCreate, request: Request,
         StockMovement.product_id == product.id,
         StockMovement.warehouse_id == warehouse.id).all()
     balance = sum((m.quantity if m.kind in ("entrada", "ajuste") else -m.quantity for m in current), Decimal("0"))
-    if payload.kind == "saida" and payload.quantity > balance:
-        raise HTTPException(status_code=409, detail="Saldo insuficiente para realizar a saída")
+    reservations = db.query(ERPRecord).filter_by(
+        company_id=user.company_id, module="estoque", entity="reservas", status="ativo"
+    ).all()
+    reserved = sum((Decimal(str(row.data.get("quantidade", "0")))
+                    for row in reservations
+                    if int(row.data.get("produto_id", -1)) == product.id
+                    and int(row.data.get("deposito_id", -1)) == warehouse.id), Decimal("0"))
+    if payload.kind == "saida" and payload.quantity > balance - reserved:
+        raise HTTPException(status_code=409, detail="Saldo disponível insuficiente após considerar reservas")
     item = StockMovement(company_id=user.company_id, user_id=user.id, **payload.model_dump())
     db.add(item)
     record_audit(db, company_id=user.company_id, user_id=user.id, action=payload.kind,
