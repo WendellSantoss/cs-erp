@@ -102,6 +102,15 @@ def test_domain_workflows_create_records_and_documents_with_company_scope():
         assert summary.json()["registros_por_modulo"]["compras"] == 1
         assert summary.json()["documentos_por_modulo_situacao"][0]["valor"] == "1250.00"
 
+        audit_events = client.get("/api/v1/workflows/auditoria?limit=20", headers=headers)
+        assert audit_events.status_code == 200
+        assert any(event["acao"] == "criar_fluxo" for event in audit_events.json())
+
+        export = client.get("/api/v1/workflows/relatorio-csv/compras", headers=headers)
+        assert export.status_code == 200
+        assert "COT-100" in export.text
+        assert "REQ-100" in export.text
+
         other_client, other_headers = _client_for(outsider_id, outsider_company_id)
         isolated = other_client.get("/api/v1/workflows/compras/requisicoes", headers=other_headers)
         assert isolated.status_code == 200
