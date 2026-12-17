@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000/api/v1";
+const API_URL = (import.meta as ImportMeta & { env?: { VITE_API_URL?: string } }).env?.VITE_API_URL ?? "http://localhost:8000/api/v1";
 export type Usuario = { id:number; company_id:number; branch_id:number|null; name:string; email:string; active:boolean; created_at:string; roles:string[] };
 export type Filial = { id:number; company_id:number; name:string; code:string; city:string|null; state:string|null; active:boolean; created_at:string };
 export type Empresa = { id:number; name:string; slug:string; active:boolean; created_at:string };
