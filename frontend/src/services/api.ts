@@ -19,3 +19,20 @@ export async function api<T>(path:string, options:RequestInit = {}):Promise<T> {
   if (!response.ok) throw new Error(data.detail ?? "Não foi possível concluir a operação");
   return data as T;
 }
+
+
+export async function downloadCsv(path:string,filename:string):Promise<void>{
+  const headers=new Headers();
+  if(token)headers.set("Authorization",`Bearer ${token}`);
+  const response=await fetch(`${API_URL}${path}`,{headers});
+  if(!response.ok){
+    const data=await response.json().catch(()=>({detail:"Não foi possível exportar o relatório"}));
+    throw new Error(data.detail??"Não foi possível exportar o relatório");
+  }
+  const blob=await response.blob();
+  const url=URL.createObjectURL(blob);
+  const anchor=document.createElement("a");
+  anchor.href=url;anchor.download=filename;
+  document.body.appendChild(anchor);anchor.click();anchor.remove();
+  URL.revokeObjectURL(url);
+}
