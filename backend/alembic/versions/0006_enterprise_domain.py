@@ -4,8 +4,8 @@ Revision ID: 0006_dominio_empresarial
 Revises: 0005_financeiro
 
 Note: definitions are imported from this revision's model package.
-Ao evoluir o esquema, criar novas revisões Alembic; não alterar os modelos
-para tentar reescrever o histórico de banco já aplicado.
+When evolving the schema, create new Alembic revisions; do not modify models
+to rewrite database history that has already been applied.
 """
 from alembic import op
 from app.db.base import Base
