@@ -1,5 +1,5 @@
-# Banco de dados
+# Database
 
-O PostgreSQL é o banco relacional principal do CS-ERP. O esquema será mantido por migrações Alembic no backend. Os domínios terão ownership explícito das suas tabelas e integrações documentadas.
+PostgreSQL is the primary relational database for CS-ERP. The schema is maintained through Alembic migrations in the backend. Domains have explicit ownership of their tables and documented integrations.
 
-A estrutura inicial não cria tabelas de negócio. Isso será feito junto com o módulo de plataforma (empresas, usuários, papéis e permissões), evitando antecipar um modelo de dados sem regras aprovadas.
+The initial structure does not create business tables. This is intended to be done together with the platform module (companies, users, roles, and permissions), avoiding premature data modeling before rules are approved.
