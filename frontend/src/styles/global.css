@@ -313,3 +313,22 @@ button:disabled { cursor: not-allowed; opacity: .65; }
  .finance-list-head { align-items:flex-start; flex-direction:column; }
  .finance-list-head .workspace-tabs { width:100%; }
 }
+
+
+/* Cadastros, produtos e inventário */
+.stock-tabs { display:flex; gap:6px; flex-wrap:wrap; margin:16px 0; padding:5px; border:1px solid #e5ebf3; border-radius:12px; background:#fff; }
+.stock-tabs button { padding:9px 13px; border:0; border-radius:8px; background:transparent; color:#64748b; font-size:11px; transition:background var(--motion-standard),color var(--motion-standard); }
+.stock-tabs button:hover { background:#f1f5f9; }
+.stock-tabs button.active { background:#dbeafe; color:#1d4ed8; font-weight:700; }
+.stock-stats article > span { display:flex; align-items:center; gap:7px; }
+.stock-stats article > span svg { color:#2563eb; }
+.stock-form { margin:16px 0 22px; }
+.stock-count { color:#64748b; font-size:11px; white-space:nowrap; }
+.stock-workspace .data-table td { vertical-align:middle; }
+@media(max-width:720px) {
+ .stock-workspace .workspace-heading { flex-direction:column; }
+ .stock-workspace .finance-actions { width:100%; }
+ .stock-workspace .finance-actions button { flex:1; justify-content:center; }
+ .stock-tabs { overflow-x:auto; flex-wrap:nowrap; }
+ .stock-tabs button { white-space:nowrap; }
+}
