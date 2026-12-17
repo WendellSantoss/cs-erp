@@ -18,7 +18,7 @@ jobs:
           fetch-depth: 0
 
       - name: Generate release notes
-        id: notas
+        id: release-notes
         shell: bash
         run: |
           VERSION="${GITHUB_REF_NAME}"
