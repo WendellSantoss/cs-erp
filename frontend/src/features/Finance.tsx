@@ -41,7 +41,7 @@ export default function Finance() {
       setContas(c);
       setLancamentos(l);
     } catch (e) {
-      setErro(e instanceof Error ? e.message : "No foi possível carregar o financeiro.");
+      setErro(e instanceof Error ? e.message : "Unable to load financial data.");
     } finally {
       setLoading(false);
     }
@@ -74,7 +74,7 @@ export default function Finance() {
       setMensagem("Financial entry created.");
       await carregar();
     } catch (e) {
-      setErro(e instanceof Error ? e.message : "Unable to save o lançamento.");
+      setErro(e instanceof Error ? e.message : "Unable to save the entry.");
     } finally {
       setSaving(false);
     }
@@ -90,7 +90,7 @@ export default function Finance() {
       setMensagem(item.entry_type === "pagar" ? "Payment recorded." : "Receipt recorded.");
       await carregar();
     } catch (e) {
-      setErro(e instanceof Error ? e.message : "No foi possível baixar o lançamento.");
+      setErro(e instanceof Error ? e.message : "Unable to settle the entry.");
     }
   }
 
@@ -126,12 +126,12 @@ export default function Finance() {
       <label>Due date<input name="due_date" type="date" defaultValue={hoje()} required/></label>
       <label>Amount (BRL)<input name="amount" type="number" min="0.01" step="0.01" required placeholder="0,00"/></label>
       <label className="wide-field">Notes<textarea name="notes" rows={2}/></label>
-      <div className="form-actions"><button type="button" className="secondary-button" onClick={() => setFormulario(false)}>Cancel</button><button className="primary-button" disabled={salvando}>{salvando ? "Saving..." : "Save lançamento"}</button></div>
+      <div className="form-actions"><button type="button" className="secondary-button" onClick={() => setFormulario(false)}>Cancel</button><button className="primary-button" disabled={salvando}>{salvando ? "Saving..." : "Save entry"}</button></div>
     </form>}
 
     <div className="finance-list-head">
       <div><h3>Movements financeiras</h3><p>Latest entries recorded for the company.</p></div>
-      <div className="finance-filter-tools"><label className="finance-status-filter"><Filter size={14}/><select aria-label="Filter by status" value={situacao} onChange={e=>setSituacao(e.target.value)}><option value="todas">All statuses</option><option value="aberto">Open</option><option value="pago">Paid</option><option value="recebido">Received</option><option value="cancelado">Cancelled</option></select></label><div className="search-box"><Search size={15}/><input aria-label="Search entries" placeholder="Search by description, partner, or document..." value={busca} onChange={e=>setBusca(e.target.value)}/></div><div className="workspace-tabs" aria-label="Filtrar lançamentos">
+      <div className="finance-filter-tools"><label className="finance-status-filter"><Filter size={14}/><select aria-label="Filter by status" value={situacao} onChange={e=>setSituacao(e.target.value)}><option value="todas">All statuses</option><option value="aberto">Open</option><option value="pago">Paid</option><option value="recebido">Received</option><option value="cancelado">Cancelled</option></select></label><div className="search-box"><Search size={15}/><input aria-label="Search entries" placeholder="Search by description, partner, or document..." value={busca} onChange={e=>setBusca(e.target.value)}/></div><div className="workspace-tabs" aria-label="Filter entries">
         <button className={filtro === "todos" ? "active" : ""} onClick={() => setFiltro("todos")}>All</button>
         <button className={filtro === "pagar" ? "active" : ""} onClick={() => setFiltro("pagar")}>Payable</button>
         <button className={filtro === "receber" ? "active" : ""} onClick={() => setFiltro("receber")}>Receivable</button>
