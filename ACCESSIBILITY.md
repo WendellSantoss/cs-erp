@@ -25,7 +25,7 @@ A interface deve procurar:
 ## 3. Referências e escopo
 
 Como referências de projeto e avaliação, considere:
-- Web Content Accessibility Guidelines (WCAG), em sua versão aplicável;
+- Diretrizes de Acessibilidade para Conteúdo Web (WCAG), em sua versão aplicável;
 - documentação de acessibilidade do W3C;
 - padrões semânticos HTML;
 - orientações de acessibilidade das plataformas e navegadores;
@@ -188,7 +188,7 @@ A avaliação deve combinar verificações automatizadas e manuais.
 
 Ferramentas automáticas não detectam todos os problemas e não substituem avaliação com pessoas e tecnologias assistivas.
 
-## 15. Checklist para pull requests
+## 15. Checklist para solicitação de integraçãos
 
 Antes de concluir uma alteração de interface, considere:
 
@@ -205,7 +205,7 @@ Antes de concluir uma alteração de interface, considere:
 - [ ] Movimento e notificações avaliados.
 - [ ] Testes automatizados e manuais registrados.
 
-O checklist deve ser aplicado conforme o escopo; itens não aplicáveis podem ser justificados na pull request.
+O checklist deve ser aplicado conforme o escopo; itens não aplicáveis podem ser justificados na solicitação de integração.
 
 ## 16. Como relatar uma barreira
 
