@@ -1,0 +1,54 @@
+name: Publicar versão
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Criar release no GitHub
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código e histórico
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Criar notas da versão
+        id: notas
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          PREVIOUS_TAG="$(git tag --sort=-version:refname | grep -v "^$VERSION$" | head -n 1)"
+          if [ -n "$PREVIOUS_TAG" ]; then
+            git log "$PREVIOUS_TAG..$VERSION" --pretty=format:'- %s' > RELEASE_NOTES.md
+          else
+            git log -n 30 "$VERSION" --pretty=format:'- %s' > RELEASE_NOTES.md
+          fi
+          if [ ! -s RELEASE_NOTES.md ]; then
+            echo "- Consulte o histórico de alterações no repositório." > RELEASE_NOTES.md
+          fi
+          {
+            echo "## CS-ERP $VERSION"
+            echo
+            echo "### Alterações"
+            cat RELEASE_NOTES.md
+            echo
+            echo "### Imagens Docker"
+            echo "- ghcr.io/${GITHUB_REPOSITORY,,}-backend:$VERSION"
+            echo "- ghcr.io/${GITHUB_REPOSITORY,,}-frontend:$VERSION"
+            echo
+            echo "As imagens são publicadas pelo fluxo Publicar imagens Docker."
+          } > RELEASE_BODY.md
+
+      - name: Publicar release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: CS-ERP ${{ github.ref_name }}
+          body_path: RELEASE_BODY.md
+          generate_release_notes: false
+          draft: false
+          prerelease: ${{ contains(github.ref_name, '-') }}
