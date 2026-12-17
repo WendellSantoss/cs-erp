@@ -1,84 +1,87 @@
-# Operação, Observabilidade e Continuidade de Serviço
+# Operations, Observability, and Service Continuity
 
-## 1. Finalidade
+## 1. Purpose
 
-Definir práticas para execução, monitoramento, diagnóstico, backup, restauração, gestão de mudanças e continuidade. Este documento descreve procedimentos de referência e não comprova infraestrutura de produção implantada.
+Define practices for execution, monitoring, diagnostics, backup, restoration, change management, and continuity. This document describes reference procedures and does not prove that production infrastructure has been deployed.
 
-## 2. Ambientes
+## 2. Environments
 
-| Ambiente | Finalidade | Dados permitidos |
+| Environment | Purpose | Permitted data |
 |---|---|---|
-| Desenvolvimento | Implementação local | Dados sintéticos |
-| Teste | Verificação automatizada | Fixtures isoladas |
-| Homologação | Validação integrada | Dados sintéticos ou anonimizados |
-| Produção | Operação empresarial | Dados reais sob controles aplicáveis |
+| Development | Local implementation | Synthetic data |
+| Testing | Automated verification | Isolated fixtures |
+| Staging | Integrated validation | Synthetic or anonymized data |
+| Production | Business operations | Real data under applicable controls |
 
-Manter credenciais independentes. Não promover dumps de produção para ambientes inferiores sem anonimização aprovada.
+Maintain independent credentials. Do not promote production dumps to lower environments without approved anonymization.
 
-## 3. Inicialização e configuração
+## 3. Startup and configuration
 
-A configuração deve ser validada no startup. Variáveis obrigatórias, como conexão de banco e segredo de assinatura, devem possuir formato e política de ambiente documentados. Valores de desenvolvimento não podem ser aceitos silenciosamente em produção.
+Configuration must be validated at startup. Required variables, such as database connection and signing secret, must have documented formats and environment policies. Development values must not be silently accepted in production.
 
-Procedimento: provisionar dependências e rede; injetar segredos; validar conectividade; aplicar migrações compatíveis; iniciar aplicação; verificar liveness e readiness; executar smoke tests; liberar tráfego conforme capacidade.
+Procedure: provision dependencies and network; inject secrets; validate connectivity; apply compatible migrations; start the application; verify liveness and readiness; run smoke tests; and allow traffic according to capacity.
 
-## 4. Saúde e prontidão
+## 4. Health and readiness
 
-Liveness responde se o processo está ativo. Readiness verifica se dependências essenciais permitem atender requisições. O CS-ERP documenta GET /api/v1/health e GET /api/v1/ready, sendo este último associado à conectividade com o banco.
+Liveness indicates whether the process is active. Readiness checks whether essential dependencies allow it to serve requests. CS-ERP documents `GET /api/v1/health` and `GET /api/v1/ready`; the latter is associated with database connectivity.
 
-Falha de readiness não deve ser mascarada como sucesso. O orquestrador, proxy ou operador deve impedir tráfego a uma instância incapaz de operar.
+A readiness failure must not be masked as success. The orchestrator, proxy, or operator must prevent traffic from reaching an instance that cannot operate.
 
-## 5. Observabilidade
+## 5. Observability
 
 ### Logs
-Logs devem ser estruturados, com timestamp, nível, serviço, ambiente, identificador de correlação e evento. Não incluir senha, token, segredo, payload pessoal integral ou dados financeiros desnecessários.
 
-Níveis: DEBUG para diagnóstico local; INFO para eventos esperados; WARNING para condição anormal recuperável; ERROR para falha de operação; CRITICAL para indisponibilidade ou risco sistêmico.
+Logs should be structured and include timestamp, level, service, environment, correlation identifier, and event. Do not include passwords, tokens, secrets, full personal payloads, or unnecessary financial data.
 
-### Métricas
-Indicadores candidatos: taxa de requisições, distribuição de latência, respostas 4xx/5xx, disponibilidade, conexões e latência do banco, CPU, memória, armazenamento, falhas de autenticação, migrações e reinicializações.
+Levels: DEBUG for local diagnostics; INFO for expected events; WARNING for recoverable abnormal conditions; ERROR for operational failures; CRITICAL for outages or systemic risk.
 
-Metas e limiares devem derivar de linha de base e impacto de negócio, não de números arbitrários.
+### Metrics
 
-### Rastreamento
-Quando a complexidade justificar, adotar identificadores de correlação entre frontend, API e dependências. Não propagar dados pessoais ou credenciais como atributos. Em monólito, logs e métricas estruturados podem ser suficientes inicialmente.
+Candidate indicators include request rate, latency distribution, 4xx/5xx responses, availability, database connections and latency, CPU, memory, storage, authentication failures, migrations, and restarts.
 
-## 6. Gestão de incidentes
+Targets and thresholds must derive from a baseline and business impact, not arbitrary numbers.
 
-Um incidente deve possuir identificador, início, detecção, impacto, serviços afetados, responsável, ações, comunicações, causa provável e encerramento. Prioridade considera impacto, abrangência, sensibilidade dos dados e duração.
+### Tracing
 
-Fluxo: detectar; classificar; designar responsável; conter; diagnosticar; restaurar; validar integridade; comunicar; e realizar revisão pós-incidente. A revisão deve identificar causas sistêmicas e ações preventivas.
+When complexity justifies it, adopt correlation identifiers across the frontend, API, and dependencies. Do not propagate personal data or credentials as attributes. In a monolith, structured logs and metrics may initially be sufficient.
+
+## 6. Incident management
+
+An incident should have an identifier, start time, detection time, impact, affected services, owner, actions, communications, probable cause, and closure. Priority considers impact, scope, data sensitivity, and duration.
+
+Flow: detect; classify; assign an owner; contain; diagnose; restore; validate integrity; communicate; and conduct a post-incident review. The review should identify systemic causes and preventive actions.
 
 ## 7. Backup
 
-A política deve especificar escopo, modalidade e frequência; retenção e rotação; criptografia; controle de acesso; localização; monitoramento; responsáveis; e procedimento de restauração.
+The policy must specify scope, method and frequency; retention and rotation; encryption; access control; location; monitoring; owners; and restoration procedure.
 
-Backup não é válido apenas por ter sido gerado. Deve ser restaurável em ambiente isolado e ter consistência verificada.
+A backup is not valid merely because it was generated. It must be restorable in an isolated environment and its consistency must be verified.
 
-## 8. RPO e RTO
+## 8. RPO and RTO
 
-RPO define perda máxima de dados temporalmente aceitável; RTO define tempo-alvo para restabelecer serviço. Ambos dependem de criticidade, custo e capacidade operacional. Devem ser aprovados pelos responsáveis e exercitados em simulações.
+RPO defines the maximum acceptable data loss measured in time; RTO defines the target time to restore service. Both depend on criticality, cost, and operational capacity. They must be approved by owners and exercised through simulations.
 
-## 9. Restauração
+## 9. Restoration
 
-Selecionar ponto aprovado; provisionar ambiente isolado; restaurar banco e artefatos; verificar esquema e integridade referencial; executar smoke tests e consultas críticas; comparar consistência; registrar duração e limitações; liberar conforme plano de retorno. Não sobrescrever produção durante teste.
+Select an approved recovery point; provision an isolated environment; restore the database and artifacts; verify schema and referential integrity; run smoke tests and critical queries; compare consistency; record duration and limitations; and release according to the return plan. Do not overwrite production during a test.
 
-## 10. Mudanças e publicação
+## 10. Changes and releases
 
-Toda mudança deve possuir commit rastreável, revisão, resultado de CI e plano de reversão. Mudanças de esquema incompatíveis exigem implantação em etapas. Interromper publicação diante de falha em migração, teste crítico ou health check.
+Every change must have a traceable commit, review, CI result, and rollback plan. Incompatible schema changes require staged deployment. Stop a release if a migration, critical test, or health check fails.
 
-## 11. Capacidade e checklist
+## 11. Capacity and checklist
 
-Medir cenários representativos de usuários, volume e concorrência. Avaliar pool de conexões, consultas lentas, índices, memória, limites de payload e exportações. Não estabelecer garantias sem teste reproduzível.
+Measure representative user, volume, and concurrency scenarios. Assess connection pools, slow queries, indexes, memory, payload limits, and exports. Do not make guarantees without reproducible tests.
 
-- [ ] Configuração validada.
-- [ ] Segredos injetados por canal protegido.
-- [ ] Banco com privilégio mínimo.
-- [ ] Migrações verificadas.
-- [ ] Liveness e readiness operacionais.
-- [ ] Logs sem dados sensíveis.
-- [ ] Métricas e alertas essenciais.
-- [ ] Backup recente e íntegro.
-- [ ] Restauração testada.
-- [ ] Plano de incidente disponível.
-- [ ] Artefato rastreável ao commit.
-- [ ] Plano de reversão documentado.
+- [ ] Configuration validated.
+- [ ] Secrets injected through a protected channel.
+- [ ] Database uses least privilege.
+- [ ] Migrations verified.
+- [ ] Liveness and readiness operational.
+- [ ] Logs contain no sensitive data.
+- [ ] Essential metrics and alerts configured.
+- [ ] Recent and valid backup available.
+- [ ] Restoration tested.
+- [ ] Incident plan available.
+- [ ] Artifact traceable to a commit.
+- [ ] Rollback plan documented.
