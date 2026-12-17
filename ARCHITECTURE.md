@@ -10,7 +10,7 @@ O CS-ERP é concebido como plataforma integrada de gestão empresarial para cent
 
 ## 3. Estilo arquitetural
 
-A direção atual é um monólito modular, com aplicações de apresentação e servidor separadas. O backend utiliza FastAPI/Python; o frontend utiliza React, TypeScript e Vite; a persistência de referência utiliza PostgreSQL, SQLAlchemy e Alembic.
+A direção atual é um monólito modular, com aplicações de apresentação e servidor separadas. O servidor utiliza FastAPI/Python; o interface utiliza React, TypeScript e Vite; a persistência de referência utiliza PostgreSQL, SQLAlchemy e Alembic.
 
 A escolha reduz complexidade operacional prematura e mantém operações que exigem consistência no mesmo limite transacional. Microsserviços somente devem ser considerados quando existir evidência de necessidade independente de escala, isolamento de falhas, ciclo de implantação autônomo, restrição regulatória ou autonomia organizacional. A análise deve contabilizar latência, consistência eventual, idempotência, retentativas, observabilidade, segurança entre serviços e custo operacional.
 
@@ -19,7 +19,7 @@ A escolha reduz complexidade operacional prematura e mantém operações que exi
 ```mermaid
 flowchart TB
  U[Usuário empresarial] --> B[Navegador]
- B --> F[Frontend React e TypeScript]
+ B --> F[Interface React e TypeScript]
  F -->|HTTPS e JSON| A[API FastAPI]
  A --> S[Serviços de aplicação]
  S --> D[Domínios de negócio]
@@ -90,7 +90,7 @@ sequenceDiagram
  R-->>C: Resposta serializada
 ```
 
-O fluxo é conceitual e deve ser confirmado por endpoint.
+O fluxo é conceitual e deve ser confirmado por rota da API.
 
 ## 9. Persistência e consistência
 
@@ -111,9 +111,9 @@ A leitura de saldo seguida de gravação não garante consistência sob concorr�
 
 O contexto empresarial deve derivar da identidade autenticada e de associações verificadas no servidor. Identificadores enviados pelo navegador são dados de entrada, não provas de autorização. Consultas devem limitar resultados ao escopo autorizado antes da serialização. Testes negativos entre empresas distintas são requisito de regressão.
 
-## 11. Frontend
+## 11. Interface
 
-A interface deve separar páginas, componentes, serviços HTTP, tipos, estilos e estado compartilhado. A camada de serviços centraliza configuração HTTP, serialização e tratamento de erros. Tipos TypeScript não substituem validação no backend. Estados de carregamento, falha, vazio, sucesso e ausência de permissão devem ser representados explicitamente.
+A interface deve separar páginas, componentes, serviços HTTP, tipos, estilos e estado compartilhado. A camada de serviços centraliza configuração HTTP, serialização e tratamento de erros. Tipos TypeScript não substituem validação no servidor. Estados de carregamento, falha, vazio, sucesso e ausência de permissão devem ser representados explicitamente.
 
 ## 12. Segurança e observabilidade
 
@@ -125,11 +125,11 @@ Logs estruturados devem permitir correlação e diagnóstico sem registrar senha
 
 A estratégia deve contemplar testes unitários, integração, API, interface, ponta a ponta, segurança, concorrência e migração. A CI comprova somente os comandos configurados, não homologação ou prontidão para produção.
 
-Ambientes devem possuir configurações e credenciais independentes. Antes de publicar, verificar migrações, HTTPS, CORS, conectividade, backup, restauração, health checks e plano de reversão.
+Ambientes devem possuir configurações e credenciais independentes. Antes de publicar, verificar migrações, HTTPS, CORS, conectividade, cópia de segurança, restauração, verificações de integridade e plano de reversão.
 
 ## 14. Critérios de conclusão de módulo
 
-Um módulo somente pode ser considerado concluído quando requisitos estiverem definidos; regras e estados documentados; modelos e migrações revisados; endpoints validados; autorização e isolamento testados; interface integrada quando aplicável; tratamento de falhas e observabilidade adequados; testes executados; documentação atualizada; e evidências disponíveis.
+Um módulo somente pode ser considerado concluído quando requisitos estiverem definidos; regras e estados documentados; modelos e migrações revisados; rota da APIs validados; autorização e isolamento testados; interface integrada quando aplicável; tratamento de falhas e observabilidade adequados; testes executados; documentação atualizada; e evidências disponíveis.
 
 ## 15. Documentos relacionados
 
