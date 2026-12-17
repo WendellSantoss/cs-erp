@@ -1,59 +1,59 @@
-# Guia de interface e experiência do CS-ERP
+# CS-ERP User Interface and Experience Guide
 
-Este documento registra as diretrizes visuais aplicadas à interface web do CS-ERP. O objetivo é manter uma experiência consistente entre os módulos, sem transformar animações e efeitos em obstáculos para o trabalho diário.
+This document records the visual guidelines applied to the CS-ERP web interface. The goal is to maintain a consistent experience across modules without turning animations and effects into obstacles to daily work.
 
-## Princípios
+## Principles
 
-- **Clareza operacional:** títulos, ações principais e estados devem ser fáceis de localizar.
-- **Consistência:** botões, campos, cartões, tabelas e indicadores devem manter padrões compartilhados.
-- **Feedback:** interações devem apresentar estados visuais de foco, seleção, hover, carregamento e indisponibilidade.
-- **Responsividade:** os painéis devem continuar utilizáveis em telas menores, com tabelas roláveis e navegação adaptável.
-- **Acessibilidade:** foco de teclado visível, contraste adequado e respeito à preferência de redução de movimento do sistema operacional.
-- **Discrição:** transições curtas ajudam a orientar; animações contínuas e efeitos excessivos devem ser evitados.
+- **Operational clarity:** titles, primary actions, and states must be easy to locate.
+- **Consistency:** buttons, fields, cards, tables, and indicators must follow shared patterns.
+- **Feedback:** interactions must display visual focus, selection, hover, loading, and unavailable states.
+- **Responsiveness:** dashboards must remain usable on smaller screens, with scrollable tables and adaptive navigation.
+- **Accessibility:** visible keyboard focus, adequate contrast, and respect for the operating system's reduced-motion preference.
+- **Restraint:** short transitions help guide users; continuous animations and excessive effects should be avoided.
 
-## Identidade visual
+## Visual identity
 
-A interface utiliza uma base neutra para leitura prolongada, azul para ações e estados de seleção, superfícies claras para conteúdo e uma navegação escura para separar a área de trabalho. Bordas suaves, sombras discretas e cantos consistentes ajudam a estabelecer hierarquia sem competir com os dados.
+The interface uses a neutral foundation for extended reading, blue for actions and selected states, light surfaces for content, and dark navigation to separate the workspace. Soft borders, subtle shadows, and consistent corner radii establish hierarchy without competing with the data.
 
-## Componentes e padrões
+## Components and patterns
 
-### Navegação
-- A navegação lateral diferencia claramente o item ativo.
-- O menu móvel deve permitir abertura e fechamento sem ocultar o conteúdo de forma permanente.
-- O cabeçalho permanece visível durante a rolagem para preservar o contexto da tela.
+### Navigation
+- The sidebar clearly distinguishes the active item.
+- The mobile menu must open and close without permanently hiding content.
+- The header remains visible while scrolling to preserve screen context.
 
-### Cartões e indicadores
-- Indicadores resumem informações; não substituem relatórios detalhados.
-- Cartões podem apresentar elevação discreta ao passar o ponteiro.
-- Conteúdo importante deve permanecer legível sem depender de cor ou animação.
+### Cards and indicators
+- Indicators summarize information; they do not replace detailed reports.
+- Cards may use subtle elevation on hover.
+- Important content must remain readable without relying on color or animation.
 
-### Formulários
-- Rótulos devem permanecer visíveis.
-- Campos em foco recebem realce e contorno perceptível.
-- Ações de confirmação e cancelamento devem ser visualmente distintas.
-- Mensagens de erro devem explicar o que precisa ser corrigido.
+### Forms
+- Labels must remain visible.
+- Focused fields receive a highlight and perceptible outline.
+- Confirmation and cancellation actions must be visually distinct.
+- Error messages must explain what needs to be corrected.
 
-### Tabelas
-- Cabeçalhos devem ter hierarquia visual clara.
-- Linhas podem realçar suavemente durante a navegação com ponteiro.
-- Em telas estreitas, a tabela deve permitir rolagem horizontal sem quebrar o layout.
+### Tables
+- Headers must have a clear visual hierarchy.
+- Rows may be subtly highlighted during pointer navigation.
+- On narrow screens, tables must support horizontal scrolling without breaking the layout.
 
-### Animações
-- Entradas devem ser breves e não bloquear a interação.
-- Hover e pressionamento devem fornecer retorno visual imediato.
-- Nenhum dado ou ação deve depender exclusivamente de movimento.
-- A configuração `prefers-reduced-motion` deve ser respeitada.
+### Animations
+- Entrance transitions must be brief and must not block interaction.
+- Hover and pressed states must provide immediate visual feedback.
+- No data or action may depend exclusively on motion.
+- The `prefers-reduced-motion` setting must be respected.
 
-## Revisão antes de publicar uma tela
+## Review before publishing a screen
 
-1. Verificar hierarquia de título, descrição e ação principal.
-2. Conferir estados vazio, carregando, erro e sucesso.
-3. Testar navegação por teclado e foco visível.
-4. Conferir largura móvel e rolagem de tabelas.
-5. Verificar contraste e legibilidade dos textos.
-6. Confirmar que as animações não atrapalham usuários que reduziram movimento.
-7. Validar o comportamento real dos botões e formulários; aparência não substitui integração funcional.
+1. Check the hierarchy of title, description, and primary action.
+2. Review empty, loading, error, and success states.
+3. Test keyboard navigation and visible focus.
+4. Check mobile width and table scrolling.
+5. Verify text contrast and readability.
+6. Confirm animations do not interfere with users who reduce motion.
+7. Validate the actual behavior of buttons and forms; appearance does not replace functional integration.
 
-## Escopo desta camada
+## Scope of this layer
 
-As regras complementares deste guia estão em `frontend/src/styles/global.css`. Elas refinam componentes já existentes e não representam, por si só, a implementação de novos módulos de negócio.
+The complementary rules in this guide are located in `frontend/src/styles/global.css`. They refine existing components and do not, by themselves, represent implementation of new business modules.
