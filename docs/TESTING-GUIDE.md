@@ -1,39 +1,47 @@
-# Guia de testes
+# Testing Guide
 
 ## Backend
 
-Na raiz do repositório, crie e ative um ambiente virtual e instale as dependências de desenvolvimento:
+From the repository root, create and activate a virtual environment and install development dependencies:
 
-    python -m venv .venv
-    source .venv/bin/activate
-    pip install -e ".[dev]"
-    pytest
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+pytest
+```
 
-No Windows PowerShell, a ativação pode ser feita com:
+On Windows PowerShell, activate the environment with:
 
-    .venv\Scripts\Activate.ps1
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-## Qualidade estática
+## Static quality
 
-Execute o Ruff para verificar problemas de estilo e erros comuns:
+Run Ruff to check style issues and common errors:
 
-    ruff check backend
+```bash
+ruff check backend
+```
 
 ## Frontend
 
-Entre na pasta `frontend`, instale as dependências conforme o gerenciador adotado pelo projeto e execute os scripts disponíveis em `package.json`:
+Enter the `frontend` directory, install dependencies using the package manager adopted by the project, and inspect the scripts available in `package.json`:
 
-    npm install
-    npm run
+```bash
+npm install
+npm run
+```
 
-Use os scripts de teste e compilação definidos pelo próprio projeto. Não presuma que uma execução foi aprovada sem consultar seu resultado.
+Use the test and build scripts defined by the project itself. Do not assume a run passed without checking its result.
 
-## Critérios para uma alteração
+## Change criteria
 
-- Incluir teste para comportamento novo ou corrigido.
-- Cobrir cenários válidos, inválidos e de autorização quando aplicável.
-- Evitar dependência de serviços externos em testes unitários.
-- Isolar dados de teste e limpar overrides de dependências após cada caso.
-- Executar a suíte relevante antes de solicitar revisão.
+- Add a test for new or corrected behavior.
+- Cover valid, invalid, and authorization scenarios where applicable.
+- Avoid external service dependencies in unit tests.
+- Isolate test data and clean up dependency overrides after each case.
+- Run the relevant suite before requesting review.
 
-Registre no pull request os comandos executados e seus resultados reais.
+Record the commands executed and their actual results in the pull request.
