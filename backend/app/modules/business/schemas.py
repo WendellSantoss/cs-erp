@@ -73,3 +73,5 @@ class StockBalance(BaseModel):
     warehouse_id: int
     warehouse_name: str
     quantity: Decimal
+    reserved_quantity: Decimal = Decimal("0")
+    available_quantity: Decimal = Decimal("0")
