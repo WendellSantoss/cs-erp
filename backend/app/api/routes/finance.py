@@ -33,7 +33,7 @@ def create_account(payload: FinancialAccountCreate, request: Request,
     db.add(account)
     try:
         db.flush()
-        _audit(db, user, request, "criar", "conta_financeira", account.id, {"codigo": account.code})
+        _audit(db, user, request, "create", "financial_account", account.id, {"code": account.code})
         db.commit()
         db.refresh(account)
         return account
@@ -80,8 +80,8 @@ def create_entry(payload: FinancialEntryCreate, request: Request,
     entry = FinancialEntry(company_id=user.company_id, created_by=user.id, **payload.model_dump())
     db.add(entry)
     db.flush()
-    _audit(db, user, request, "criar_lancamento", "lancamento_financeiro", entry.id,
-           {"tipo": entry.entry_type, "valor": str(entry.amount), "vencimento": str(entry.due_date)})
+    _audit(db, user, request, "create_financial_entry", "financial_entry", entry.id,
+           {"entry_type": entry.entry_type, "amount": str(entry.amount), "due_date": str(entry.due_date)})
     db.commit()
     db.refresh(entry)
     return entry
@@ -97,8 +97,8 @@ def settle_entry(entry_id: int, payload: FinancialSettlement, request: Request,
         raise HTTPException(status_code=409, detail="Only open entries can be settled.")
     entry.status = "pago" if entry.entry_type == "pagar" else "recebido"
     entry.settled_at = payload.settled_at
-    _audit(db, user, request, "baixar_lancamento", "lancamento_financeiro", entry.id,
-           {"situacao": entry.status, "data": str(entry.settled_at)})
+    _audit(db, user, request, "settle_financial_entry", "financial_entry", entry.id,
+           {"status": entry.status, "settled_at": str(entry.settled_at)})
     db.commit()
     db.refresh(entry)
     return entry
