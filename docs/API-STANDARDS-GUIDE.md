@@ -1,35 +1,35 @@
-# Padrões de API
+# API Standards
 
-Este documento reúne convenções para novos endpoints do CS-ERP. Antes de alterar uma rota existente, confira seus consumidores e testes.
+This document defines conventions for new CS-ERP endpoints. Before changing an existing route, review its consumers and tests.
 
-## Endereçamento
+## Addressing
 
-- Manter as rotas sob `/api/v1`.
-- Usar substantivos no plural para coleções.
-- Usar identificadores no caminho para operações sobre um recurso.
-- Evitar criar uma segunda rota para uma operação já atendida.
+- Keep routes under `/api/v1`.
+- Use plural nouns for collections.
+- Use path identifiers for operations on a resource.
+- Avoid creating a second route for an operation that is already supported.
 
-## Métodos e respostas
+## Methods and responses
 
-| Operação | Método | Resposta esperada |
+| Operation | Method | Expected response |
 |---|---|---|
-| Consultar coleção | GET | 200 |
-| Consultar recurso | GET | 200 ou 404 |
-| Criar recurso | POST | 201 |
-| Substituir recurso | PUT | 200 |
-| Atualizar parcialmente | PATCH | 200 |
-| Excluir recurso | DELETE | 204 quando não houver corpo |
+| Query collection | GET | 200 |
+| Query resource | GET | 200 or 404 |
+| Create resource | POST | 201 |
+| Replace resource | PUT | 200 |
+| Partially update resource | PATCH | 200 |
+| Delete resource | DELETE | 204 when no response body is returned |
 
-## Validação e erros
+## Validation and errors
 
-Utilize schemas Pydantic para validar entradas. Retorne códigos HTTP coerentes: 400 para solicitação inválida, 401 para ausência de autenticação, 403 para falta de permissão, 404 para recurso inexistente e 409 para conflito de estado ou unicidade.
+Use Pydantic schemas to validate input. Return consistent HTTP status codes: 400 for invalid requests, 401 for missing authentication, 403 for insufficient permission, 404 for a missing resource, and 409 for state or uniqueness conflicts.
 
-As respostas de erro não devem revelar SQL, caminhos internos, credenciais ou detalhes de infraestrutura.
+Error responses must not reveal SQL, internal paths, credentials, or infrastructure details.
 
-## Isolamento por empresa
+## Company isolation
 
-Toda consulta e alteração de dados empresariais deve aplicar o escopo da empresa do usuário autenticado. Nunca confie em `company_id` enviado livremente pelo cliente para autorizar acesso.
+Every query and change involving business data must apply the scope of the authenticated user's company. Never trust a freely supplied `company_id` from the client to authorize access.
 
-## Paginação
+## Pagination
 
-Coleções extensas devem oferecer limite e deslocamento ou mecanismo de paginação equivalente. Defina limites máximos no servidor e ordenação determinística.
+Large collections must provide limit and offset or an equivalent pagination mechanism. Define maximum limits on the server and use deterministic ordering.
