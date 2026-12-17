@@ -18,6 +18,7 @@ python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows: .venv\\Scripts\\Activate.ps1
 pip install -e ".[dev]"
+alembic -c backend/alembic.ini upgrade head
 uvicorn app.main:app --app-dir backend --reload
 ```
 
