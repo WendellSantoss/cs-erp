@@ -11,7 +11,7 @@ from app.core.dependencies import get_current_user
 from app.db.session import get_db
 from app.modules.operations.models import ERPDocument, ERPRecord
 from app.modules.business.models import Product, StockMovement, Warehouse
-from app.modules.platform.models import User
+from app.modules.platform.models import AuditLog, User
 from app.modules.platform.service import record_audit
 
 router = APIRouter(prefix="/workflows", tags=["Fluxos operacionais"])
@@ -204,6 +204,49 @@ def create_workflow(module: str, operation: str, payload: WorkflowCreate, reques
     db.commit()
     db.refresh(item)
     return _result(resource, item, module, operation)
+
+@router.get("/auditoria")
+def list_audit_events(action: str | None = None, resource: str | None = None,
+                      limit: int = Query(default=100, ge=1, le=500),
+                      offset: int = Query(default=0, ge=0),
+                      user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    _authorize(user, ("administrador",))
+    query = db.query(AuditLog).filter(AuditLog.company_id == user.company_id)
+    if action:
+        query = query.filter(AuditLog.action == action)
+    if resource:
+        query = query.filter(AuditLog.resource == resource)
+    events = query.order_by(AuditLog.created_at.desc(), AuditLog.id.desc()).offset(offset).limit(limit).all()
+    return [{
+        "id": event.id, "usuario_id": event.user_id, "acao": event.action,
+        "recurso": event.resource, "recurso_id": event.resource_id,
+        "detalhes": event.details, "ip": event.ip_address, "criado_em": event.created_at,
+    } for event in events]
+
+@router.get("/relatorio-csv/{module}")
+def export_domain_csv(module: str, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    if module not in {"compras", "vendas", "estoque", "logistica", "agricultura", "industria", "pessoas", "administracao", "financeiro", "ativos", "operacoes"}:
+        raise HTTPException(status_code=404, detail="Módulo não encontrado")
+    import csv
+    import io
+    from fastapi import Response
+
+    def safe(value):
+        text = "" if value is None else str(value)
+        return "'" + text if text.startswith(("=", "+", "-", "@", "\t", "\r")) else text
+
+    output = io.StringIO()
+    writer = csv.writer(output, delimiter=";")
+    writer.writerow(["Tipo", "Código", "Título", "Situação", "Parceiro", "Valor", "Criado em"])
+    records = db.query(ERPRecord).filter_by(company_id=user.company_id, module=module).order_by(ERPRecord.created_at.desc()).limit(10000).all()
+    documents = db.query(ERPDocument).filter_by(company_id=user.company_id, module=module).order_by(ERPDocument.created_at.desc()).limit(10000).all()
+    for item in records:
+        writer.writerow([safe(item.entity), safe(item.code), safe(item.name), safe(item.status), "", "0", safe(item.created_at)])
+    for item in documents:
+        writer.writerow([safe(item.kind), safe(item.number), safe(item.title), safe(item.status),
+                         safe(item.partner_name), safe(item.total), safe(item.created_at)])
+    return Response("\ufeff" + output.getvalue(), media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": f"attachment; filename=cs-erp-{module}.csv"})
 
 @router.get("/{module}/{operation}", response_model=list[WorkflowResult])
 def list_workflows(module: str, operation: str,
