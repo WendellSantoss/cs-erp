@@ -27,7 +27,7 @@ Um relato útil pode conter:
 - evidências sanitizadas;
 - mitigação sugerida, se conhecida.
 
-Utilize dados fictícios. Remova tokens, senhas, cookies, chaves, endereços privados, dados pessoais e informações de clientes antes de anexar evidências.
+Utilize dados fictícios. Remova credenciais de acesso, senhas, cookies, chaves, endereços privados, dados pessoais e informações de clientes antes de anexar evidências.
 
 ## 3. Escopo técnico
 
@@ -50,7 +50,7 @@ Podem ser reportadas vulnerabilidades relacionadas a:
 - permissões excessivas no banco.
 
 ### Interface e integrações
-- armazenamento indevido de tokens;
+- armazenamento indevido de credenciais de acesso;
 - exposição de dados no navegador;
 - comunicação insegura com a API;
 - configuração inadequada de CORS;
@@ -122,8 +122,8 @@ O projeto não anuncia programa de recompensa por vulnerabilidades. Não há pro
 
 ### Identidade e autenticação
 - Armazenar senhas com algoritmo de hash apropriado, nunca em texto puro.
-- Definir expiração e validação dos tokens.
-- Evitar registrar credenciais e tokens em logs.
+- Definir expiração e validação dos credenciais de acesso.
+- Evitar registrar credenciais e credenciais de acesso em logs.
 - Planejar revogação de sessão, recuperação de conta e autenticação multifator.
 - Aplicar proteção contra tentativas automatizadas de autenticação.
 
@@ -163,7 +163,7 @@ Registre eventos suficientes para investigar operações relevantes, sem transfo
 
 Evite registrar:
 - senhas e códigos de recuperação;
-- tokens, cookies e chaves;
+- credenciais de acesso, cookies e chaves;
 - dados completos de pagamento;
 - documentos pessoais sem necessidade;
 - payloads integrais que possam conter informações confidenciais.
@@ -195,7 +195,7 @@ Não exponha consoles administrativos, bancos ou serviços internos diretamente 
 O código atual possui controles iniciais, incluindo hash de senhas com Argon2, uso de JWT com expiração e verificações iniciais de identidade, empresa e autorização. A presença desses mecanismos não comprova cobertura completa nem elimina a necessidade de revisão.
 
 Pontos que exigem validação ou evolução:
-- revogação efetiva de tokens e gerenciamento de sessões;
+- revogação efetiva de credenciais de acesso e gerenciamento de sessões;
 - MFA e recuperação segura de conta;
 - limitação de tentativas e proteção contra automação abusiva;
 - revisão sistemática de autorização em todas as rotas;
@@ -206,7 +206,7 @@ Pontos que exigem validação ou evolução:
 - análise de dependências e imagens;
 - revisão independente e testes de penetração autorizados.
 
-O comportamento de logout e de tokens deve ser conferido no código e nos testes da versão utilizada. Não presuma que descartar um token no navegador revogue uma credencial já emitida no servidor.
+O comportamento de encerramento de sessão e de credenciais de acesso deve ser conferido no código e nos testes da versão utilizada. Não presuma que descartar um token no navegador revogue uma credencial já emitida no servidor.
 
 ## 12. Segurança nas contribuições
 
@@ -242,5 +242,5 @@ Mudanças relevantes nesta política devem ser registradas no histórico do repo
 ---
 
 **Repositório:** https://github.com/WendellSantoss/cs-erp  
-**Canal de relato:** GitHub Security Advisories / relato privado, se habilitado  
+**Canal de relato:** Avisos de Segurança do GitHub / comunicação privada, se habilitada  
 **Idioma:** Português
