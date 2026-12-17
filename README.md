@@ -262,21 +262,44 @@ No Windows, copie o arquivo pelo Explorador ou utilize:
 Copy-Item .env.example .env
 ```
 
-### Executar com Docker Compose
+### Executar o banco de dados e a API com Docker Compose
 
-```bash
-docker compose up --build
+O Compose inicia o PostgreSQL com volume persistente e, após o banco ficar saudável, constrói a API. O comando de inicialização da API aplica automaticamente as migrações Alembic antes de iniciar o servidor.
+
+Configure a senha local no arquivo `.env` (não envie esse arquivo ao Git):
+
+```dotenv
+POSTGRES_PASSWORD=defina-uma-senha-local-forte
+SECRET_KEY=gere-uma-chave-aleatoria-com-pelo-menos-32-caracteres
 ```
 
-A disponibilidade de cada serviço depende das definições atuais em `docker-compose.yml), das variáveis configuradas e das portas livres no ambiente. Consulte os logs do Compose para verificar inicialização, migrações e conectividade.
+Inicie os serviços:
 
-Para encerrar:
+```bash
+docker compose up --build -d
+```
+
+Acompanhe a inicialização e a aplicação das migrações:
+
+```bash
+docker compose logs -f banco api
+```
+
+A API ficará disponível em `http://localhost:8000`; a documentação OpenAPI em `http://localhost:8000/docs`. O PostgreSQL será publicado em `localhost:5432` e os dados persistirão no volume Docker `cs_erp_data`.
+
+Para verificar os serviços:
+
+```bash
+docker compose ps
+```
+
+Para encerrar sem apagar o banco:
 
 ```bash
 docker compose down
 ```
 
-Não utilize opções de remoção de volumes em ambientes que contenham dados que devam ser preservados.
+**Atenção:** `docker compose down -v` remove o volume e apaga os dados persistidos. Não utilize essa opção se quiser preservar o banco.
 
 ### Executar o frontend separadamente
 
