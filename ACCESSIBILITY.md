@@ -1,245 +1,245 @@
-# Política e Guia de Acessibilidade — CS-ERP
+# CS-ERP Accessibility Policy and Guide
 
-## 1. Compromisso
+## 1. Commitment
 
-O CS-ERP busca oferecer uma aplicação que possa ser compreendida e utilizada por pessoas com diferentes capacidades, dispositivos, tecnologias assistivas e formas de interação.
+CS-ERP aims to provide an application that can be understood and used by people with different abilities, devices, assistive technologies, and interaction methods.
 
-A acessibilidade deve fazer parte do planejamento, design, implementação, testes e manutenção. Não deve ser tratada apenas como uma etapa visual ou como uma verificação automática antes da publicação.
+Accessibility must be part of planning, design, implementation, testing, and maintenance. It must not be treated only as a visual stage or an automated check before release.
 
-Este documento define objetivos e critérios de trabalho. Sua existência não significa que todas as páginas estejam auditadas ou que o sistema esteja integralmente em conformidade com WCAG, eMAG ou qualquer certificação.
+This document defines goals and working criteria. Its existence does not mean that every page has been audited or that the system is fully compliant with WCAG, eMAG, or any certification.
 
-## 2. Objetivos
+## 2. Objectives
 
-A interface deve procurar:
-- permitir navegação sem depender exclusivamente de mouse;
-- apresentar estrutura semântica compreensível;
-- oferecer nomes e instruções claras para controles;
-- manter foco visível e previsível;
-- comunicar erros e resultados de forma perceptível;
-- evitar que cor, som ou movimento sejam o único meio de transmitir informação;
-- permitir ampliação e leitura sem perda desnecessária de conteúdo;
-- respeitar preferências de interação e redução de movimento;
-- funcionar de forma consistente em diferentes tamanhos de tela;
-- reduzir esforço cognitivo em tarefas administrativas frequentes.
+The interface should aim to:
+- support navigation without relying exclusively on a mouse;
+- provide an understandable semantic structure;
+- give controls clear names and instructions;
+- maintain visible and predictable focus;
+- communicate errors and results perceptibly;
+- avoid using color, sound, or motion as the only means of conveying information;
+- allow zooming and reading without unnecessary content loss;
+- respect interaction and reduced-motion preferences;
+- work consistently across screen sizes;
+- reduce cognitive effort in frequent administrative tasks.
 
-## 3. Referências e escopo
+## 3. References and scope
 
-Como referências de projeto e avaliação, considere:
-- Web Content Accessibility Guidelines (WCAG), em sua versão aplicável;
-- documentação de acessibilidade do W3C;
-- padrões semânticos HTML;
-- orientações de acessibilidade das plataformas e navegadores;
-- requisitos legais aplicáveis ao contexto de implantação.
+Use the following as design and evaluation references:
+- Web Content Accessibility Guidelines (WCAG), in the applicable version;
+- W3C accessibility documentation;
+- HTML semantic standards;
+- accessibility guidance from platforms and browsers;
+- legal requirements applicable to the deployment context.
 
-A seleção de critérios deve considerar a tecnologia utilizada, o público e o contexto real de uso. Não declare conformidade com um padrão sem realizar avaliação apropriada.
+Criterion selection must consider the technology, audience, and actual usage context. Do not claim compliance with a standard without an appropriate assessment.
 
-## 4. Estrutura semântica
+## 4. Semantic structure
 
-- Utilize elementos HTML conforme sua finalidade.
-- Organize títulos em hierarquia lógica.
-- Identifique regiões principais da página.
-- Prefira botões para ações e links para navegação.
-- Associe campos a rótulos programáticos.
-- Agrupe controles relacionados com estruturas semânticas.
-- Evite elementos interativos aninhados de maneira inválida.
-- Forneça nomes acessíveis para controles cujo texto visual não seja suficiente.
-- Utilize atributos ARIA somente quando necessário e de forma compatível com a semântica nativa.
+- Use HTML elements according to their purpose.
+- Organize headings in a logical hierarchy.
+- Identify the main regions of each page.
+- Prefer buttons for actions and links for navigation.
+- Programmatically associate fields with labels.
+- Group related controls using semantic structures.
+- Avoid invalid nesting of interactive elements.
+- Provide accessible names when visible text is insufficient.
+- Use ARIA attributes only when necessary and consistently with native semantics.
 
-A estrutura deve permitir que tecnologias assistivas identifiquem a organização e a finalidade dos elementos.
+The structure must allow assistive technologies to identify the organization and purpose of elements.
 
-## 5. Teclado e foco
+## 5. Keyboard and focus
 
-Toda funcionalidade essencial deve poder ser operada por teclado, sem exigir movimentos precisos de ponteiro.
+Every essential feature must be operable by keyboard without requiring precise pointer movement.
 
-Critérios de revisão:
-- a ordem de tabulação acompanha a sequência lógica do conteúdo;
-- todos os controles interativos recebem foco quando necessário;
-- o indicador de foco é claramente visível;
-- não há armadilhas de teclado;
-- menus, diálogos e componentes compostos possuem comportamento previsível;
-- ao abrir um diálogo, o foco é encaminhado adequadamente;
-- ao fechar um diálogo, o foco retorna ao contexto apropriado;
-- atalhos não conflitam com recursos do navegador ou tecnologias assistivas;
-- ações importantes não dependem exclusivamente de arrastar e soltar.
+Review criteria:
+- tab order follows the logical content sequence;
+- all interactive controls receive focus when needed;
+- the focus indicator is clearly visible;
+- no keyboard traps exist;
+- menus, dialogs, and composite components behave predictably;
+- focus is moved appropriately when a dialog opens;
+- focus returns to the appropriate context when a dialog closes;
+- shortcuts do not conflict with browser or assistive technology features;
+- important actions do not depend exclusively on drag and drop.
 
-Não remova o contorno de foco sem oferecer alternativa visual equivalente.
+Do not remove focus outlines without providing an equivalent visual alternative.
 
-## 6. Formulários e validação
+## 6. Forms and validation
 
-Formulários são parte central de um ERP e devem ser especialmente claros.
+Forms are central to an ERP and must be especially clear.
 
-- Todo campo deve possuir rótulo identificável.
-- Instruções devem aparecer antes ou junto do campo relevante.
-- Campos obrigatórios devem ser indicados por texto ou recurso acessível, não apenas por cor.
-- Formatos esperados devem ser explicados.
-- Erros devem identificar o campo e orientar como corrigir.
-- Mensagens de validação devem ser associadas programaticamente ao controle.
-- O sistema deve preservar valores válidos quando ocorrer erro, sempre que seguro.
-- Campos com dados sensíveis devem explicar sua finalidade e tratamento.
-- Confirmações devem ser utilizadas em ações irreversíveis ou de impacto significativo.
+- Every field must have an identifiable label.
+- Instructions must appear before or alongside the relevant field.
+- Required fields must be indicated through text or an accessible mechanism, not color alone.
+- Expected formats must be explained.
+- Errors must identify the field and explain how to correct it.
+- Validation messages must be programmatically associated with the control.
+- Preserve valid values when an error occurs whenever it is safe.
+- Fields containing sensitive data must explain their purpose and handling.
+- Confirmations should be used for irreversible or high-impact actions.
 
-Evite apresentar somente uma mensagem genérica no topo quando for possível indicar o campo específico que precisa de correção.
+Avoid showing only a generic message at the top when the specific field requiring correction can be identified.
 
-## 7. Texto, leitura e compreensão
+## 7. Text, reading, and comprehension
 
-- Utilize linguagem direta e frases objetivas.
-- Explique siglas e termos específicos quando necessário.
-- Evite instruções que dependam apenas de posição, cor ou aparência.
-- Mantenha contraste suficiente entre texto e fundo.
-- Não transforme parágrafos longos em blocos visuais difíceis de percorrer.
-- Utilize títulos descritivos e listas para organizar procedimentos.
-- Dê nomes consistentes a ações equivalentes.
-- Informe consequências de operações importantes antes da confirmação.
+- Use direct language and concise sentences.
+- Explain acronyms and specialized terms when necessary.
+- Avoid instructions that depend only on position, color, or appearance.
+- Maintain sufficient contrast between text and background.
+- Avoid turning long paragraphs into visually difficult blocks.
+- Use descriptive headings and lists to organize procedures.
+- Use consistent names for equivalent actions.
+- Explain the consequences of important operations before confirmation.
 
-A clareza é especialmente importante em operações financeiras, estoque, cadastros e processos que podem alterar dados.
+Clarity is especially important for financial, inventory, master-data, and data-changing workflows.
 
-## 8. Cores, contraste e informação visual
+## 8. Color, contrast, and visual information
 
-- Não utilize apenas cor para indicar sucesso, erro, alerta ou estado.
-- Combine cores com texto, ícones identificados ou outros sinais.
-- Verifique contraste de texto, ícones essenciais, bordas e estados de foco.
-- Não utilize imagens de texto quando texto real for possível.
-- Garanta que gráficos tenham título, legenda e alternativa textual adequada.
-- Não dependa apenas de gráficos para comunicar valores ou tendências.
-- Diferencie estados de controles de forma perceptível.
+- Do not use color alone to indicate success, error, warning, or status.
+- Combine colors with text, labeled icons, or other cues.
+- Check contrast for text, essential icons, borders, and focus states.
+- Do not use images of text when real text is possible.
+- Ensure charts have titles, legends, and appropriate text alternatives.
+- Do not rely only on charts to communicate values or trends.
+- Make control states perceptibly distinct.
 
-A avaliação de contraste deve considerar texto normal, texto ampliado e componentes gráficos relevantes, conforme o critério de referência adotado.
+Contrast assessment must consider normal text, enlarged text, and relevant graphical components according to the selected reference criterion.
 
-## 9. Imagens, ícones e mídia
+## 9. Images, icons, and media
 
-- Imagens informativas devem possuir texto alternativo que comunique sua finalidade.
-- Imagens decorativas devem ser ignoradas por tecnologias assistivas.
-- Ícones que executam ações precisam de nome acessível.
-- Não utilize emojis ou símbolos isolados como único rótulo de uma ação importante.
-- Vídeos ou áudios futuros devem considerar legendas, transcrições ou alternativas apropriadas.
-- Conteúdo visual complexo, como gráficos, deve possuir explicação textual ou dados acessíveis.
+- Informative images must have alternative text that communicates their purpose.
+- Decorative images should be ignored by assistive technologies.
+- Action icons need accessible names.
+- Do not use emojis or isolated symbols as the only label for an important action.
+- Future video or audio content should consider captions, transcripts, or appropriate alternatives.
+- Complex visual content, such as charts, should have a text explanation or accessible data.
 
-O texto alternativo não deve repetir informação desnecessária nem inventar detalhes que a imagem não apresenta.
+Alternative text must not repeat unnecessary information or invent details that are not present in the image.
 
-## 10. Tabelas, listas e dados empresariais
+## 10. Tables, lists, and business data
 
-Tabelas devem possuir cabeçalhos identificáveis e relações claras entre linhas e colunas. Evite utilizar tabelas apenas para organizar o layout.
+Tables must have identifiable headers and clear relationships between rows and columns. Do not use tables solely for layout.
 
-Em tabelas extensas:
-- mantenha títulos e cabeçalhos compreensíveis;
-- identifique a finalidade de ações por linha;
-- não dependa exclusivamente da posição para explicar o conteúdo;
-- permita navegação e leitura em telas menores;
-- ofereça alternativa de consulta quando a estrutura tabular for inadequada.
+For large tables:
+- keep titles and headers understandable;
+- identify the purpose of row-level actions;
+- do not rely exclusively on position to explain content;
+- support navigation and reading on smaller screens;
+- provide an alternative query method when a tabular structure is unsuitable.
 
-Listas, filtros e resultados devem comunicar quantidade, estado e contexto de forma clara. Paginação e filtros precisam de rótulos compreensíveis.
+Lists, filters, and results must clearly communicate quantity, state, and context. Pagination and filters need understandable labels.
 
-## 11. Movimento, tempo e notificações
+## 11. Motion, time, and notifications
 
-- Evite animações que não acrescentem informação.
-- Respeite preferências de redução de movimento quando aplicável.
-- Não utilize flashes ou efeitos que possam causar desconforto.
-- Não imponha limites de tempo sem necessidade operacional.
-- Quando um tempo limite for inevitável, informe sua existência e consequências.
-- Mensagens dinâmicas importantes devem ser anunciadas de forma apropriada.
-- Notificações não devem interromper continuamente tarefas do usuário.
+- Avoid animations that add no information.
+- Respect reduced-motion preferences when applicable.
+- Do not use flashing effects that may cause discomfort.
+- Do not impose time limits without operational need.
+- When a time limit is unavoidable, explain its existence and consequences.
+- Important dynamic messages must be announced appropriately.
+- Notifications must not continuously interrupt user tasks.
 
-## 12. Responsividade e ampliação
+## 12. Responsiveness and zoom
 
-A aplicação deve ser revisada em diferentes larguras de tela e níveis de ampliação. Conteúdo essencial não deve desaparecer apenas porque a tela é estreita.
+Review the application at different screen widths and zoom levels. Essential content must not disappear merely because the screen is narrow.
 
-Verifique:
-- leitura sem rolagem horizontal desnecessária;
-- controles com tamanho e espaçamento adequados;
-- campos e botões que não fiquem sobrepostos;
-- navegação móvel consistente;
-- conteúdo que continue disponível com ampliação;
-- diálogos que possam ser fechados e operados em telas menores;
-- tabelas e painéis com alternativas de apresentação.
+Check:
+- reading without unnecessary horizontal scrolling;
+- controls with adequate size and spacing;
+- fields and buttons that do not overlap;
+- consistent mobile navigation;
+- content that remains available when zoomed;
+- dialogs that can be closed and operated on smaller screens;
+- tables and dashboards with alternative presentations.
 
-## 13. Componentes reutilizáveis
+## 13. Reusable components
 
-Componentes compartilhados devem oferecer comportamento acessível por padrão. Ao criar ou alterar um componente, documente:
-- finalidade e contexto de uso;
-- nome acessível esperado;
-- comportamento de teclado;
-- estados de foco, desabilitado, carregamento e erro;
-- relação entre rótulos e conteúdo;
-- uso de ARIA, quando necessário;
-- limitações conhecidas.
+Shared components should provide accessible behavior by default. When creating or changing a component, document:
+- purpose and usage context;
+- expected accessible name;
+- keyboard behavior;
+- focus, disabled, loading, and error states;
+- relationship between labels and content;
+- ARIA usage, when needed;
+- known limitations.
 
-Corrigir um componente compartilhado pode beneficiar diversas telas; por isso, mudanças nele devem incluir testes representativos.
+Fixing a shared component may benefit multiple screens; therefore, changes to it should include representative tests.
 
-## 14. Testes e validação
+## 14. Testing and validation
 
-A avaliação deve combinar verificações automatizadas e manuais.
+Assessment must combine automated and manual checks.
 
-### Verificações automatizadas
-- análise de estrutura e atributos;
-- identificação de campos sem rótulo;
-- detecção de problemas comuns de contraste;
-- inspeção de nomes acessíveis;
-- análise de elementos interativos inválidos.
+### Automated checks
+- structure and attribute analysis;
+- detection of unlabeled fields;
+- identification of common contrast issues;
+- accessible-name inspection;
+- detection of invalid interactive elements.
 
-### Verificações manuais
-- navegar por teclado do início ao fim;
-- observar foco em menus, formulários e diálogos;
-- testar ampliação e redimensionamento;
-- verificar mensagens de erro e sucesso;
-- revisar textos alternativos;
-- avaliar leitura de tabelas e gráficos;
-- utilizar leitores de tela quando disponíveis;
-- validar fluxos completos, não somente componentes isolados.
+### Manual checks
+- navigate from beginning to end using a keyboard;
+- observe focus in menus, forms, and dialogs;
+- test zoom and resizing;
+- verify error and success messages;
+- review alternative text;
+- assess table and chart reading;
+- use screen readers when available;
+- validate complete workflows, not only isolated components.
 
-Ferramentas automáticas não detectam todos os problemas e não substituem avaliação com pessoas e tecnologias assistivas.
+Automated tools do not detect every issue and do not replace assessment with people and assistive technologies.
 
-## 15. Checklist para pull requests
+## 15. Pull request checklist
 
-Antes de concluir uma alteração de interface, considere:
+Before completing an interface change, consider:
 
-- [ ] Elementos semânticos adequados.
-- [ ] Títulos e regiões organizados.
-- [ ] Campos com rótulos e instruções.
-- [ ] Operação por teclado.
-- [ ] Foco visível e ordem lógica.
-- [ ] Mensagens de erro associadas aos campos.
-- [ ] Contraste e estados visuais revisados.
-- [ ] Informação não transmitida somente por cor.
-- [ ] Imagens e ícones com alternativas apropriadas.
-- [ ] Layout utilizável em telas menores.
-- [ ] Movimento e notificações avaliados.
-- [ ] Testes automatizados e manuais registrados.
+- [ ] Appropriate semantic elements.
+- [ ] Organized headings and regions.
+- [ ] Fields with labels and instructions.
+- [ ] Keyboard operation.
+- [ ] Visible focus and logical order.
+- [ ] Error messages associated with fields.
+- [ ] Contrast and visual states reviewed.
+- [ ] Information not conveyed by color alone.
+- [ ] Images and icons have appropriate alternatives.
+- [ ] Layout usable on smaller screens.
+- [ ] Motion and notifications assessed.
+- [ ] Automated and manual tests recorded.
 
-O checklist deve ser aplicado conforme o escopo; itens não aplicáveis podem ser justificados na pull request.
+Apply the checklist according to scope; non-applicable items may be justified in the pull request.
 
-## 16. Como relatar uma barreira
+## 16. Reporting an accessibility barrier
 
-Ao identificar um problema de acessibilidade, abra uma issue sem incluir dados pessoais ou informações confidenciais. Informe:
-1. página ou componente afetado;
-2. tarefa que estava tentando realizar;
-3. passos para reproduzir;
-4. comportamento observado;
-5. comportamento esperado;
-6. navegador, dispositivo e tecnologia assistiva, se relevantes;
-7. impacto na conclusão da tarefa.
+When identifying an accessibility issue, open an issue without including personal data or confidential information. Provide:
+1. the affected page or component;
+2. the task you were trying to complete;
+3. reproduction steps;
+4. observed behavior;
+5. expected behavior;
+6. browser, device, and assistive technology, if relevant;
+7. impact on task completion.
 
-Se o problema envolver dados sensíveis ou uma vulnerabilidade, utilize o canal privado correspondente.
+If the issue involves sensitive data or a vulnerability, use the appropriate private channel.
 
-## 17. Priorização de correções
+## 17. Prioritizing fixes
 
-Considere prioritárias as barreiras que:
-- impedem acesso a funções essenciais;
-- bloqueiam autenticação ou envio de formulários;
-- impedem operação por teclado;
-- ocultam mensagens críticas;
-- provocam perda de dados ou ações involuntárias;
-- afetam amplamente componentes compartilhados.
+Prioritize barriers that:
+- prevent access to essential functions;
+- block authentication or form submission;
+- prevent keyboard operation;
+- hide critical messages;
+- cause data loss or unintended actions;
+- broadly affect shared components.
 
-A prioridade deve considerar severidade, quantidade de pessoas afetadas, frequência da tarefa e existência de alternativa acessível.
+Priority should consider severity, number of people affected, task frequency, and availability of an accessible alternative.
 
-## 18. Estado e evolução
+## 18. Status and evolution
 
-Este guia representa critérios de desenvolvimento, não um relatório de conformidade. A situação de cada tela deve ser verificada por testes e revisões reais. Problemas conhecidos devem ser registrados e acompanhados até sua resolução.
+This guide defines development criteria; it is not a compliance report. The status of each screen must be verified through actual tests and reviews. Known issues should be recorded and tracked until resolved.
 
-Contribuições para ampliar esta política são bem-vindas. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e siga o [Código de Conduta](CODE_OF_CONDUCT.md).
+Contributions to this policy are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ---
 
-**Projeto:** [WendellSantoss/cs-erp](https://github.com/WendellSantoss/cs-erp)  
-**Documento:** Política e Guia de Acessibilidade  
-**Idioma:** Português
+**Project:** [WendellSantoss/cs-erp](https://github.com/WendellSantoss/cs-erp)  
+**Document:** Accessibility Policy and Guide  
+**Language:** English
