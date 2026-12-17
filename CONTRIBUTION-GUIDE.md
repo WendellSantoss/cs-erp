@@ -1,32 +1,32 @@
-# Guia de contribuição
+# Contribution Guide
 
-## Idioma
-Utilize português nos títulos e descrições de Pull Requests, issues, documentação e mensagens de commit, sempre que possível. Identificadores de código seguem convenções técnicas consistentes.
+## Language
+Use English for pull request and issue titles and descriptions, documentation, and commit messages whenever possible. Code identifiers must follow consistent technical conventions.
 
-## Fluxo
-1. Atualize sua branch a partir de `main`.
-2. Crie uma branch com prefixo: `feature/`, `fix/`, `docs/`, `test/` ou `refactor/`.
-3. Implemente uma alteração pequena e coesa.
-4. Adicione ou atualize testes.
-5. Execute testes e verificações locais.
-6. Abra uma Pull Request em português, descrevendo contexto, solução, testes e limitações.
-7. Não faça merge sem revisão e aprovação.
+## Workflow
+1. Update your branch from `main`.
+2. Create a branch using one of these prefixes: `feature/`, `fix/`, `docs/`, `test/`, or `refactor/`.
+3. Implement a small, cohesive change.
+4. Add or update tests.
+5. Run the relevant tests and local checks.
+6. Open a pull request in English, describing the context, solution, tests, and limitations.
+7. Do not merge without review and approval.
 
-## Organização
-- Backend: módulos por domínio em `backend/app/modules/`.
-- Frontend: funcionalidades em `frontend/src/features/`.
-- Documentação técnica em `docs/`.
-- Migrações exclusivamente pelo Alembic.
+## Repository organization
+- Backend: domain modules under `backend/app/modules/`.
+- Frontend: features under `frontend/src/features/`.
+- Technical documentation under `docs/`.
+- Database migrations must be managed exclusively through Alembic.
 
-## Commits
-- `feat(financeiro): adicionar contas a pagar`
-- `fix(estoque): impedir saldo negativo`
-- `test(vendas): cobrir cancelamento de pedido`
-- `docs(arquitetura): atualizar visão dos módulos`
+## Commit messages
+- `feat(finance): add accounts payable`
+- `fix(inventory): prevent negative stock balances`
+- `test(sales): cover order cancellation`
+- `docs(architecture): update module overview`
 
-## Critérios de aceite
-- Funcionalidade documentada.
-- Testes relevantes aprovados.
-- Validação de permissões e isolamento por empresa.
-- Sem segredos, credenciais ou dados pessoais reais.
-- Sem regressões.
+## Acceptance criteria
+- The feature is documented.
+- Relevant tests pass.
+- Permissions and company-level isolation are validated.
+- No secrets, credentials, or real personal data are included.
+- No regressions are introduced.
