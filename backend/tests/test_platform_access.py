@@ -18,9 +18,9 @@ def preparar():
     empresa_b = Company(name="Empresa B", slug="empresa-b")
     db.add_all([empresa_a, empresa_b])
     db.flush()
-    admin = User(company_id=empresa_a.id, name="Admin A", email="admin@a.test",
+    admin = User(company_id=empresa_a.id, name="Admin A", email="admin@empresa-a.com",
                  password_hash=hash_password("Senha-segura-123!"))
-    member = User(company_id=empresa_b.id, name="Pessoa B", email="pessoa@b.test",
+    member = User(company_id=empresa_b.id, name="Pessoa B", email="pessoa@empresa-b.com",
                   password_hash=hash_password("Senha-segura-123!"))
     role = Role(company_id=empresa_a.id, name="administrador")
     db.add_all([admin, member, role])
