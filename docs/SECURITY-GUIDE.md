@@ -1,25 +1,27 @@
-# Segurança
+# Security Guide
 
-## Controles implementados
-- Senhas armazenadas com Argon2id.
-- Tokens JWT assinados e com expiração configurável.
-- Verificação de usuário e empresa ativos em cada requisição autenticada.
-- Autorização inicial por papéis no backend.
-- Escopo de usuários e filiais limitado à empresa autenticada.
-- Associação de filial validada dentro da empresa do usuário.
-- Auditoria de login e operações de criação.
-- Segredo configurável por variável de ambiente; produção rejeita a chave de desenvolvimento.
+## Implemented controls
+- Passwords stored using Argon2id.
+- Signed JWTs with configurable expiration.
+- Active user and company checks on every authenticated request.
+- Initial role-based authorization in the backend.
+- User and branch scope restricted to the authenticated company.
+- Branch association validated within the user's company.
+- Auditing of login and creation operations.
+- Secret configurable through an environment variable; production rejects the development key.
 
-## Requisitos ainda pendentes
-- Refresh token rotativo e revogação efetiva de sessões.
-- MFA, recuperação de senha e bloqueio após tentativas falhas.
-- Rate limiting, monitoramento e permissões granulares por recurso.
-- Política de retenção, consulta e exportação da auditoria.
-- Testes de integração PostgreSQL e revisão independente de segurança.
-- Gestão de segredos e configuração CORS por ambiente.
+## Outstanding requirements
+- Rotating refresh tokens and effective session revocation.
+- MFA, password recovery, and lockout after failed attempts.
+- Rate limiting, monitoring, and granular resource permissions.
+- Retention, query, and export policy for audit records.
+- PostgreSQL integration tests and independent security review.
+- Secret management and environment-specific CORS configuration.
 
-## Multiempresa
-O escopo empresarial é derivado da identidade autenticada. As rotas de usuários e filiais filtram os dados pelo identificador da empresa do usuário autenticado. O identificador enviado pelo cliente não substitui esse contexto. Os testes cobrem tentativa de consultar usuários de outra empresa e tentativa de forçar a criação de filial em organização diferente.
+## Multi-company isolation
 
-## Operação
-Nunca utilize os valores locais de .env.example em produção. Gere uma chave aleatória forte, proteja as credenciais do banco e publique a API somente após completar os controles pendentes e validar a implantação.
+Company scope is derived from the authenticated identity. User and branch routes filter data by the company identifier of the authenticated user. A client-supplied identifier does not replace this context. Tests cover attempts to query users from another company and attempts to force branch creation in a different organization.
+
+## Operations
+
+Never use local values from `.env.example` in production. Generate a strong random key, protect database credentials, and deploy the API only after completing outstanding controls and validating the deployment.
