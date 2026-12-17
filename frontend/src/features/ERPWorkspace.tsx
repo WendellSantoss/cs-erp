@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useState,type FormEvent} from "react";
 import {api} from "../services/api";
-import {Activity,ArrowDownUp,Boxes,BriefcaseBusiness,Building2,CalendarDays,ChartNoAxesCombined,CheckCircle2,ClipboardList,Factory,FileText,Filter,Leaf,Package,Plus,RefreshCw,Route,Search,ShieldCheck,ShoppingCart,Truck,Users,Wallet,Wrench} from "lucide-react";
+import {Activity,Boxes,CalendarDays,ChartNoAxesCombined,ClipboardList,Factory,FileText,Filter,Leaf,Plus,RefreshCw,Search,ShieldCheck,ShoppingCart,Truck,Users,Wallet,Wrench} from "lucide-react";
 import Financeiro from "./Financeiro";
 import EstoqueCadastros from "./EstoqueCadastros";
 import CentralNotificacoes from "./CentralNotificacoes";
