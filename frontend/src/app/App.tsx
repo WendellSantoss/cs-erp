@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Activity, Boxes, Building2, ChartNoAxesCombined, Factory, Leaf, LogOut, Menu, Plus, Search, ShoppingCart, Users, Wallet, X } from "lucide-react";
 import { api, setToken, type Empresa, type Filial, type Usuario } from "../services/api";
 type Tela = "inicio" | "usuarios" | "filiais" | "modulos";
@@ -12,7 +12,7 @@ const modulos = [
 ];
 function Login({onLogin}:{onLogin:(email:string,password:string)=>Promise<void>}) {
  const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [error,setError]=useState("");const [loading,setLoading]=useState(false);
- async function submit(e:React.FormEvent){e.preventDefault();setError("");setLoading(true);try{await onLogin(email,password)}catch(err){setError(err instanceof Error?err.message:"Falha no acesso")}finally{setLoading(false)}}
+ async function submit(e:FormEvent){e.preventDefault();setError("");setLoading(true);try{await onLogin(email,password)}catch(err){setError(err instanceof Error?err.message:"Falha no acesso")}finally{setLoading(false)}}
  return <main className="login-shell"><section className="login-brand"><div className="brand"><span className="brand-mark">CS</span><div><strong>CS-ERP</strong><small>Gestão empresarial integrada</small></div></div><div className="login-copy"><span className="eyebrow">PLATAFORMA DE GESTÃO</span><h1>Uma visão completa da sua operação.</h1><p>Organize equipes, unidades e processos em uma plataforma preparada para crescer junto com a empresa.</p></div><span className="login-foot">CS-ERP · Plataforma empresarial</span></section><section className="login-panel"><form className="login-form" onSubmit={submit}><span className="eyebrow">ACESSO AO SISTEMA</span><h2>Entre na sua conta</h2><p>Informe suas credenciais para continuar.</p><label>E-mail<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="voce@empresa.com" autoComplete="username" required/></label><label>Senha<input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Sua senha" autoComplete="current-password" required/></label>{error&&<div className="form-error">{error}</div>}<button className="primary-button" disabled={loading}>{loading?"Entrando...":"Entrar no sistema"}</button><small>O acesso inicial é criado pelo administrador da instalação.</small></form></section></main>;
 }
 export default function App(){
@@ -25,7 +25,7 @@ export default function App(){
  useEffect(()=>{if(autenticado){Promise.all([api<Usuario>("/auth/me"),api<Empresa>("/companies/current")]).then(([u,e])=>{setUsuario(u);setEmpresa(e)}).catch(sair)}},[autenticado]);
  async function carregar(){setCarregando(true);setErro("");try{if(tela==="usuarios")setUsuarios(await api<Usuario[]>("/users"));if(tela==="filiais")setFiliais(await api<Filial[]>("/branches"))}catch(e){setErro(e instanceof Error?e.message:"Erro ao carregar dados")}finally{setCarregando(false)}}
  useEffect(()=>{if(autenticado&&usuario)void carregar()},[tela,autenticado,usuario?.id]);
- async function salvar(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const isUser=tela==="usuarios";const body=isUser?{name:f.get("nome"),email:f.get("email"),password:f.get("senha"),role:"operador"}:{name:f.get("nome"),code:f.get("codigo"),city:f.get("cidade")||null,state:f.get("estado")||null};try{await api(isUser?"/users":"/branches",{method:"POST",body:JSON.stringify(body)});setForm(false);await carregar()}catch(err){setErro(err instanceof Error?err.message:"Não foi possível salvar")}}
+ async function salvar(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const isUser=tela==="usuarios";const body=isUser?{name:f.get("nome"),email:f.get("email"),password:f.get("senha"),role:"operador"}:{name:f.get("nome"),code:f.get("codigo"),city:f.get("cidade")||null,state:f.get("estado")||null};try{await api(isUser?"/users":"/branches",{method:"POST",body:JSON.stringify(body)});setForm(false);await carregar()}catch(err){setErro(err instanceof Error?err.message:"Não foi possível salvar")}}
  if(!autenticado)return <Login onLogin={login}/>;
  const primeiroNome=usuario?.name.split(" ")[0]??"Usuário";
  const nav=[{id:"inicio" as Tela,label:"Visão geral",icon:ChartNoAxesCombined},{id:"usuarios" as Tela,label:"Usuários",icon:Users},{id:"filiais" as Tela,label:"Filiais",icon:Building2},{id:"modulos" as Tela,label:"Módulos do ERP",icon:Boxes}];
