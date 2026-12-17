@@ -30,7 +30,7 @@ class ERPDocument(Base):
  partner_name:Mapped[str|None]=mapped_column(String(180))
  status:Mapped[str]=mapped_column(String(24),default="rascunho",nullable=False)
  issue_date:Mapped[date|None]=mapped_column(Date)
- due_date:Mapped[datetime.date|None]=mapped_column(Date)
+ due_date:Mapped[date|None]=mapped_column(Date)
  total:Mapped[Decimal]=mapped_column(Numeric(16,2),default=0,nullable=False)
  data:Mapped[dict]=mapped_column(JSON,default=dict,nullable=False)
  created_by:Mapped[int|None]=mapped_column(ForeignKey("users.id",ondelete="SET NULL"))
