@@ -53,6 +53,11 @@ def test_financial_workflow_is_scoped_to_company():
         entry = client.post("/api/v1/finance/entries", headers=headers, json=payload)
         assert entry.status_code == 201, entry.text
         assert entry.json()["status"] == "aberto"
+        detail = client.get(f"/api/v1/finance/entries/{entry.json()['id']}", headers=headers)
+        assert detail.status_code == 200
+        assert detail.json()["id"] == entry.json()["id"]
+        hidden_detail = client.get(f"/api/v1/finance/entries/{entry.json()['id']}", headers=outsider_headers)
+        assert hidden_detail.status_code == 404
         assert client.get("/api/v1/finance/entries", headers=outsider_headers).json() == []
         settled = client.post(f"/api/v1/finance/entries/{entry.json()['id']}/settle", headers=headers,
                               json={"settled_at": "2026-12-10"})
