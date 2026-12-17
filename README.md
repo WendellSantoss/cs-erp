@@ -4,6 +4,20 @@ Sistema ERP web modular para gestão integrada de finanças, estoque, compras, v
 
 > **Estado atual:** fundação técnica do projeto. Os módulos de negócio serão implementados progressivamente, com regras, permissões, testes e migrações próprias.
 
+## Prévia do sistema
+
+A interface atual apresenta o painel inicial do CS-ERP e a organização visual dos módulos previstos.
+
+### Painel desktop
+
+![Painel principal do CS-ERP em desktop](docs/imagens/dashboard-desktop.svg)
+
+### Visualização mobile
+
+![Painel principal do CS-ERP em dispositivos móveis](docs/imagens/dashboard-mobile.svg)
+
+> **Observação:** as imagens representam a interface inicial implementada no frontend. Os cartões de Financeiro, Estoque, Compras e vendas, Agricultura, Indústria e Operações identificam módulos planejados; eles ainda não representam funcionalidades de negócio concluídas.
+
 ## Objetivos
 - Centralizar cadastros e processos empresariais em uma única plataforma.
 - Separar os domínios de negócio em módulos independentes dentro de um monólito modular.
