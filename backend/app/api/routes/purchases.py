@@ -44,6 +44,10 @@ class PurchaseRequestInput(BaseModel):
         return self
 
 
+class PurchaseRequestStatusInput(BaseModel):
+    status: str = Field(pattern=r"^(enviada|aprovada|rejeitada|cancelada)$")
+
+
 class PurchaseOrderInput(BaseModel):
     number: str = Field(min_length=2, max_length=40, pattern=r"^[A-Za-z0-9_-]+$")
     supplier_id: int
@@ -112,6 +116,36 @@ def list_purchase_requests(
         query = query.filter(PurchaseRequest.status == status)
     items = query.order_by(PurchaseRequest.requested_at.desc(), PurchaseRequest.id.desc()).offset(offset).limit(limit).all()
     return [_request_result(item, db) for item in items]
+
+
+@router.patch("/requests/{request_id}/status")
+def update_purchase_request_status(
+    request_id: int, payload: PurchaseRequestStatusInput, request: Request,
+    user: User = Depends(require_roles(*PURCHASE_ROLES)), db: Session = Depends(get_db),
+):
+    item = db.query(PurchaseRequest).filter_by(
+        id=request_id, company_id=user.company_id
+    ).with_for_update().first()
+    if item is None:
+        raise HTTPException(status_code=404, detail="Requisição de compra não encontrada")
+    transitions = {
+        "rascunho": {"enviada", "cancelada"},
+        "enviada": {"aprovada", "rejeitada", "cancelada"},
+        "aprovada": {"cancelada"},
+    }
+    if payload.status not in transitions.get(item.status, set()):
+        raise HTTPException(status_code=409, detail="Transição de situação não permitida")
+    previous = item.status
+    item.status = payload.status
+    record_audit(
+        db, company_id=user.company_id, user_id=user.id,
+        action="alterar_situacao_requisicao_compra", resource="purchase_requests",
+        resource_id=str(item.id), details={"de": previous, "para": item.status},
+        ip_address=request.client.host if request.client else None,
+    )
+    db.commit()
+    db.refresh(item)
+    return _request_result(item, db)
 
 
 @router.post("/requests", status_code=201)
