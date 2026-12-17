@@ -1,0 +1,16 @@
+"""Persistência dos módulos operacionais. Revision 0004; revises 0003_cadastros_estoque."""
+from alembic import op
+import sqlalchemy as sa
+revision="0004_modulos_empresariais"
+down_revision="0003_cadastros_estoque"
+branch_labels=None
+depends_on=None
+def upgrade():
+ op.create_table("erp_records",sa.Column("id",sa.Integer(),primary_key=True),sa.Column("company_id",sa.Integer(),sa.ForeignKey("companies.id",ondelete="CASCADE"),nullable=False),sa.Column("module",sa.String(32),nullable=False),sa.Column("entity",sa.String(48),nullable=False),sa.Column("code",sa.String(48),nullable=False),sa.Column("name",sa.String(180),nullable=False),sa.Column("description",sa.Text()),sa.Column("status",sa.String(24),nullable=False,server_default="ativo"),sa.Column("data",sa.JSON(),nullable=False),sa.Column("created_by",sa.Integer(),sa.ForeignKey("users.id",ondelete="SET NULL")),sa.Column("created_at",sa.DateTime(timezone=True),server_default=sa.func.now(),nullable=False),sa.Column("updated_at",sa.DateTime(timezone=True),server_default=sa.func.now(),nullable=False))
+ op.create_index("ix_erp_records_company_id","erp_records",["company_id"]);op.create_index("ix_erp_records_company_module_entity","erp_records",["company_id","module","entity"])
+ op.create_table("erp_documents",sa.Column("id",sa.Integer(),primary_key=True),sa.Column("company_id",sa.Integer(),sa.ForeignKey("companies.id",ondelete="CASCADE"),nullable=False),sa.Column("module",sa.String(32),nullable=False),sa.Column("kind",sa.String(48),nullable=False),sa.Column("number",sa.String(48),nullable=False),sa.Column("title",sa.String(180),nullable=False),sa.Column("partner_name",sa.String(180)),sa.Column("status",sa.String(24),nullable=False,server_default="rascunho"),sa.Column("issue_date",sa.Date()),sa.Column("due_date",sa.Date()),sa.Column("total",sa.Numeric(16,2),nullable=False,server_default="0"),sa.Column("data",sa.JSON(),nullable=False),sa.Column("created_by",sa.Integer(),sa.ForeignKey("users.id",ondelete="SET NULL")),sa.Column("created_at",sa.DateTime(timezone=True),server_default=sa.func.now(),nullable=False),sa.Column("updated_at",sa.DateTime(timezone=True),server_default=sa.func.now(),nullable=False))
+ op.create_index("ix_erp_documents_company_id","erp_documents",["company_id"]);op.create_index("ix_erp_documents_company_module_status","erp_documents",["company_id","module","status"])
+ op.create_table("erp_notifications",sa.Column("id",sa.Integer(),primary_key=True),sa.Column("company_id",sa.Integer(),sa.ForeignKey("companies.id",ondelete="CASCADE"),nullable=False),sa.Column("user_id",sa.Integer(),sa.ForeignKey("users.id",ondelete="CASCADE")),sa.Column("title",sa.String(180),nullable=False),sa.Column("message",sa.Text(),nullable=False),sa.Column("severity",sa.String(16),nullable=False,server_default="info"),sa.Column("read",sa.Boolean(),nullable=False,server_default=sa.false()),sa.Column("created_at",sa.DateTime(timezone=True),server_default=sa.func.now(),nullable=False))
+ op.create_index("ix_erp_notifications_company_id","erp_notifications",["company_id"]);op.create_index("ix_erp_notifications_user_id","erp_notifications",["user_id"])
+def downgrade():
+ op.drop_table("erp_notifications");op.drop_table("erp_documents");op.drop_table("erp_records")
