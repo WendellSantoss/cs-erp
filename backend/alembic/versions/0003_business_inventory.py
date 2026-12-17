@@ -1,4 +1,4 @@
-"""Criar cadastros comerciais e controle de estoque.
+"""Create commercial master data and inventory control.
 
 Revision ID: 0003_cadastros_estoque
 Revises: 0002_plataforma_acessos
