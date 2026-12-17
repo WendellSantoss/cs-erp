@@ -214,7 +214,7 @@ def create_workflow(module: str, operation: str, payload: WorkflowCreate, reques
             except (KeyError, TypeError, ValueError, ArithmeticError):
                 raise HTTPException(status_code=422, detail="Provide produto_id, warehouse identifier(s), and quantity in the workflow data.")
             if not quantity.is_finite() or quantity <= 0:
-                raise HTTPException(status_code=422, detail="A quantidade deve ser maior que zero")
+                raise HTTPException(status_code=422, detail="Quantity must be greater than zero.")
             product = db.query(Product).filter_by(id=product_id, company_id=user.company_id, active=True).with_for_update().first()
             source = db.query(Warehouse).filter_by(id=source_id, company_id=user.company_id, active=True).with_for_update().first()
             if product is None or source is None:
@@ -299,7 +299,7 @@ def export_domain_csv(module: str, user: User = Depends(get_current_user), db: S
 
     output = io.StringIO()
     writer = csv.writer(output, delimiter=";")
-    writer.writerow(["Tipo", "Código", "Título", "Situação", "Parceiro", "Valor", "Criado em"])
+    writer.writerow(["Type", "Code", "Title", "Status", "Partner", "Amount", "Created at"])
     records = db.query(ERPRecord).filter_by(company_id=user.company_id, module=module).order_by(ERPRecord.created_at.desc()).limit(10000).all()
     documents = db.query(ERPDocument).filter_by(company_id=user.company_id, module=module).order_by(ERPDocument.created_at.desc()).limit(10000).all()
     for item in records:
