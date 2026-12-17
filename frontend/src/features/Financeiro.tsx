@@ -19,7 +19,9 @@ export default function Financeiro() {
   const [resumo, setResumo] = useState<Resumo | null>(null);
   const [contas, setContas] = useState<Conta[]>([]);
   const [lancamentos, setLancamentos] = useState<Lancamento[]>([]);
-  const [filtro, setFiltro] = useState<"todos" | "pagar" | "receber">("todos");\n  const [situacao,setSituacao]=useState("todas");\n  const [busca,setBusca]=useState("");
+  const [filtro, setFiltro] = useState<"todos" | "pagar" | "receber">("todos");
+  const [situacao,setSituacao]=useState("todas");
+  const [busca,setBusca]=useState("");
   const [formulario, setFormulario] = useState(false);
   const [carregando, setCarregando] = useState(true);
   const [salvando, setSalvando] = useState(false);
@@ -133,6 +135,7 @@ export default function Financeiro() {
         <button className={filtro === "todos" ? "active" : ""} onClick={() => setFiltro("todos")}>Todos</button>
         <button className={filtro === "pagar" ? "active" : ""} onClick={() => setFiltro("pagar")}>A pagar</button>
         <button className={filtro === "receber" ? "active" : ""} onClick={() => setFiltro("receber")}>A receber</button>
+      </div>
       </div>
     </div>
 
