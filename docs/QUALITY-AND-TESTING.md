@@ -1,43 +1,43 @@
-# Qualidade e testes
+# Quality and Testing
 
-Este documento descreve as verificações automatizadas do CS-ERP e os comandos para executá-las localmente.
+This document describes CS-ERP automated checks and the commands to run them locally.
 
-## Verificações da integração contínua
+## Continuous integration checks
 
-A rotina `.github/workflows/ci.yml` executa dois trabalhos independentes:
+The `.github/workflows/ci.yml` workflow runs two independent jobs:
 
 ### Backend
 
-- Prepara Python 3.12.
-- Instala as dependências de desenvolvimento declaradas em `pyproject.toml`.
-- Verifica a compilação dos arquivos Python.
-- Inicializa um PostgreSQL 16 descartável para a execução.
-- Aplica todas as migrações do Alembic no banco de testes.
-- Executa a suíte Pytest.
+- Sets up Python 3.12.
+- Installs development dependencies declared in `pyproject.toml`.
+- Checks Python file compilation.
+- Starts a disposable PostgreSQL 16 instance for execution.
+- Applies all Alembic migrations to the test database.
+- Runs the Pytest suite.
 
 ### Frontend
 
-- Prepara Node.js 22.
-- Instala as dependências do projeto.
-- Executa os testes automatizados com Vitest.
-- Compila a aplicação com TypeScript e Vite.
+- Sets up Node.js 22.
+- Installs project dependencies.
+- Runs automated tests with Vitest.
+- Builds the application with TypeScript and Vite.
 
-## Execução local
+## Local execution
 
-Na raiz do repositório, instale as dependências do backend:
+From the repository root, install backend dependencies:
 
 ```bash
 pip install -e ".[dev]"
 ```
 
-Configure `DATABASE_URL` para apontar para um PostgreSQL de desenvolvimento e aplique as migrações:
+Configure `DATABASE_URL` to point to a development PostgreSQL instance and apply migrations:
 
 ```bash
 alembic -c backend/alembic.ini upgrade head
 pytest -q
 ```
 
-Para validar o frontend:
+To validate the frontend:
 
 ```bash
 cd frontend
@@ -46,12 +46,12 @@ npm test
 npm run build
 ```
 
-## Boas práticas
+## Good practices
 
-1. Crie uma branch para cada correção ou melhoria.
-2. Inclua testes para novas regras de negócio e correções de defeitos.
-3. Não use dados reais, credenciais ou segredos nos testes.
-4. Execute as migrações em um banco descartável antes de propor alterações de esquema.
-5. Atualize a documentação quando mudar comandos, endpoints ou comportamento.
+1. Create a branch for each fix or improvement.
+2. Add tests for new business rules and bug fixes.
+3. Do not use real data, credentials, or secrets in tests.
+4. Run migrations against a disposable database before proposing schema changes.
+5. Update documentation when commands, endpoints, or behavior change.
 
-> A aprovação da integração contínua comprova apenas as verificações automatizadas configuradas. Ela não substitui testes de aceitação, revisão de segurança, testes de carga ou validação em ambiente de produção.
+> Passing continuous integration proves only that the configured automated checks passed. It does not replace acceptance testing, security review, load testing, or validation in a production environment.
