@@ -11,23 +11,23 @@ from app.modules.business.models import Customer, Supplier, Product, Warehouse, 
 from app.modules.operations.models import ERPRecord
 from app.modules.business.schemas import ContactCreate, ContactRead, ProductCreate, ProductRead, WarehouseCreate, WarehouseRead, MovementCreate, MovementRead, StockBalance
 
-router = APIRouter(tags=["Cadastros e estoque"])
+router = APIRouter(tags=["Master data and inventory"])
 
 def _create_contact(model, payload, user, db, request):
     item = model(company_id=user.company_id, **payload.model_dump())
     db.add(item)
     try:
         db.flush()
-        record_audit(db, company_id=user.company_id, user_id=user.id, action="criar",
+        record_audit(db, company_id=user.company_id, user_id=user.id, action="create",
                      resource=model.__tablename__, resource_id=str(item.id),
-                     details={"codigo": item.code, "nome": item.name},
+                     details={"code": item.code, "name": item.name},
                      ip_address=request.client.host if request.client else None)
         db.commit()
         db.refresh(item)
         return item
     except IntegrityError:
         db.rollback()
-        raise HTTPException(status_code=409, detail="Já existe um cadastro com esse código")
+        raise HTTPException(status_code=409, detail="A record with this code already exists.")
 
 @router.get("/customers", response_model=list[ContactRead])
 def list_customers(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
@@ -62,14 +62,14 @@ def create_product(payload: ProductCreate, request: Request,
     try:
         db.flush()
         record_audit(db, company_id=user.company_id, user_id=user.id, action="criar",
-                     resource="produto", resource_id=str(item.id), details={"sku": item.sku, "nome": item.name},
+                     resource="product", resource_id=str(item.id), details={"sku": item.sku, "name": item.name},
                      ip_address=request.client.host if request.client else None)
         db.commit()
         db.refresh(item)
         return item
     except IntegrityError:
         db.rollback()
-        raise HTTPException(status_code=409, detail="Já existe um produto com esse SKU")
+        raise HTTPException(status_code=409, detail="A product with this SKU already exists.")
 
 @router.get("/warehouses", response_model=list[WarehouseRead])
 def list_warehouses(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
@@ -84,14 +84,14 @@ def create_warehouse(payload: WarehouseCreate, request: Request,
     try:
         db.flush()
         record_audit(db, company_id=user.company_id, user_id=user.id, action="criar",
-                     resource="deposito", resource_id=str(item.id), details=payload.model_dump(),
+                     resource="warehouse", resource_id=str(item.id), details=payload.model_dump(),
                      ip_address=request.client.host if request.client else None)
         db.commit()
         db.refresh(item)
         return item
     except IntegrityError:
         db.rollback()
-        raise HTTPException(status_code=409, detail="Já existe um depósito com esse código")
+        raise HTTPException(status_code=409, detail="A warehouse with this code already exists.")
 
 @router.get("/inventory/stock", response_model=list[StockBalance])
 def stock_balance(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
