@@ -44,8 +44,8 @@ Content-Type: application/json
 ```json
 {
   "codigo": "COT-2026-001",
-  "titulo": "Cotação de materiais",
-  "descricao": "Aquisição para reposição",
+  "titulo": "Materials quotation",
+  "descricao": "Procurement for replenishment",
   "parceiro": "Fornecedor Alfa",
   "valor": "1250.00",
   "data_emissao": "2026-12-01",
