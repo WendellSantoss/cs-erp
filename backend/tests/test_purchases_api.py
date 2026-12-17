@@ -94,7 +94,7 @@ def test_purchase_request_and_order_are_company_scoped_and_transactional():
             "items": [{"product_id": product_id, "description": "Material", "quantity": "5", "unit_price": "8.50"}],
         })
         assert order.status_code == 201, order.text
-        assert order.json()["total"] == "42.50"
+        assert Decimal(str(order.json()["total"])) == Decimal("42.50")
         assert order.json()["status"] == "rascunho"
 
         listed = client.get("/api/v1/purchases/orders", headers=headers)
