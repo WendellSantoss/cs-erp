@@ -133,3 +133,30 @@ def mark_all_notifications_read(user:User=Depends(get_current_user),db:Session=D
   {ERPNotification.read:True},synchronize_session=False)
  db.commit()
  return {"atualizadas":count,"nao_lidas":0}
+
+@router.get("/audit", summary="Consultar histórico de auditoria da empresa")
+def audit_history(
+    action: str | None = Query(default=None, max_length=100),
+    resource: str | None = Query(default=None, max_length=100),
+    date_from: date | None = None,
+    date_to: date | None = None,
+    limit: int = Query(default=100, ge=1, le=500),
+    offset: int = Query(default=0, ge=0),
+    user: User = Depends(require_roles("administrador")),
+    db: Session = Depends(get_db),
+):
+    if date_from and date_to and date_from > date_to:
+        raise HTTPException(status_code=422, detail="Período de auditoria inválido")
+    query = db.query(AuditLog).filter(AuditLog.company_id == user.company_id)
+    if action:
+        query = query.filter(AuditLog.action == action)
+    if resource:
+        query = query.filter(AuditLog.resource == resource)
+    if date_from:
+        query = query.filter(func.date(AuditLog.created_at) >= date_from)
+    if date_to:
+        query = query.filter(func.date(AuditLog.created_at) <= date_to)
+    rows = query.order_by(AuditLog.created_at.desc(), AuditLog.id.desc()).offset(offset).limit(limit).all()
+    return [{"id": row.id, "usuario_id": row.user_id, "acao": row.action, "recurso": row.resource,
+             "recurso_id": row.resource_id, "detalhes": row.details, "ip": row.ip_address,
+             "criado_em": row.created_at} for row in rows]
