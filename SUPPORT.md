@@ -1,31 +1,31 @@
-# Suporte e dúvidas
+# suporte e dúvidas
 
-Este documento explica como buscar ajuda para utilizar, configurar ou desenvolver o CS-ERP.
+este documento explica como buscar ajuda para utilizar, configurar ou desenvolver o cs-erp.
 
-## Antes de solicitar suporte
+## antes de solicitar suporte
 
-1. Consulte o [README](README.md) e a documentação em `documentacao/`.
-2. Verifique se o problema ocorre na versão mais recente da ramificação `main`.
-3. Consulte as [chamados existentes](https://github.com/WendellSantoss/cs-erp/chamados) para evitar duplicidade.
-4. Reúna mensagens de erro, etapas para reproduzir e o comportamento esperado.
+1. consulte o [readme](readme.md) e a documentação em `documentacao/`.
+2. verifique se o problema ocorre na versão mais recente da ramificação `main`.
+3. consulte as [chamados existentes](https://github.com/WendellSantoss/cs-erp/chamados) para evitar duplicidade.
+4. reúna mensagens de erro, etapas para reproduzir e o comportamento esperado.
 
-## Como pedir ajuda
+## como pedir ajuda
 
-Abra uma chamado no repositório e informe:
+abra uma chamado no repositório e informe:
 - contexto e objetivo;
-- ambiente (sistema operacional, versões de Python, Node.js e banco);
+- ambiente (sistema operacional, versões de python, node.js e banco);
 - passos para reproduzir;
 - resultado esperado e resultado observado;
 - logs relevantes, removendo dados pessoais, tokens, senhas e outros segredos.
 
-## Relato de falhas
+## relato de falhas
 
-Use o modelo de [relato de defeito](.github/ISSUE_TEMPLATE/relatar-defeito.md), quando disponível.
+use o modelo de [relato de defeito](.github/issue_template/relatar-defeito.md), quando disponível.
 
-## Segurança
+## segurança
 
-Não publique vulnerabilidades exploráveis, credenciais ou dados de clientes em chamados públicas. Siga a política descrita em [SECURITY.md](SECURITY.md).
+não publique vulnerabilidades exploráveis, credenciais ou dados de clientes em chamados públicas. siga a política descrita em [security.md](security.md).
 
-## Escopo do suporte
+## escopo do suporte
 
-O CS-ERP está em desenvolvimento ativo. Não há garantia de disponibilidade, suporte comercial ou compatibilidade de produção. Solicitações são avaliadas conforme prioridade, impacto e capacidade de manutenção.
+o cs-erp está em desenvolvimento ativo. não há garantia de disponibilidade, suporte comercial ou compatibilidade de produção. solicitações são avaliadas conforme prioridade, impacto e capacidade de manutenção.

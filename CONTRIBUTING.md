@@ -1,12 +1,12 @@
-# Guia completo de contribuição — CS-ERP
+# guia completo de contribuição — cs-erp
 
-Obrigado por considerar uma contribuição para o CS-ERP. Este documento apresenta o fluxo recomendado para propor correções, funcionalidades, testes, documentação e melhorias de infraestrutura.
+obrigado por considerar uma contribuição para o cs-erp. este documento apresenta o fluxo recomendado para propor correções, funcionalidades, testes, documentação e melhorias de infraestrutura.
 
-O projeto está em desenvolvimento ativo. Antes de iniciar uma implementação, confira o estado atual do código e das chamados: diretórios e documentos de planejamento não garantem que uma funcionalidade esteja pronta.
+o projeto está em desenvolvimento ativo. antes de iniciar uma implementação, confira o estado atual do código e das chamados: diretórios e documentos de planejamento não garantem que uma funcionalidade esteja pronta.
 
-## 1. Formas de contribuir
+## 1. formas de contribuir
 
-Você pode colaborar de diferentes maneiras:
+você pode colaborar de diferentes maneiras:
 
 - corrigindo defeitos reproduzíveis;
 - implementando funcionalidades aprovadas;
@@ -19,26 +19,26 @@ Você pode colaborar de diferentes maneiras:
 - melhorando automações de desenvolvimento;
 - relatando problemas com informações suficientes para reprodução.
 
-Contribuições pequenas e bem delimitadas são mais fáceis de revisar e integrar.
+contribuições pequenas e bem delimitadas são mais fáceis de revisar e integrar.
 
-## 2. Antes de começar
+## 2. antes de começar
 
-1. Leia o [README](README.md) para compreender o escopo e o estado do sistema.
-2. Consulte [ARCHITECTURE.md](ARCHITECTURE.md) e a documentação relacionada ao módulo.
-3. Pesquise chamados abertas e solicitação de integraçãos existentes.
-4. Verifique se a mudança proposta está alinhada ao roadmap.
-5. Para mudanças amplas, abra uma chamado de discussão antes de implementar.
-6. Não utilize dados reais de clientes, credenciais ou informações confidenciais em exemplos.
+1. leia o [readme](readme.md) para compreender o escopo e o estado do sistema.
+2. consulte [architecture.md](architecture.md) e a documentação relacionada ao módulo.
+3. pesquise chamados abertas e solicitação de integraçãos existentes.
+4. verifique se a mudança proposta está alinhada ao roadmap.
+5. para mudanças amplas, abra uma chamado de discussão antes de implementar.
+6. não utilize dados reais de clientes, credenciais ou informações confidenciais em exemplos.
 
-Se não souber onde uma mudança deve ficar, descreva o problema na chamado e peça orientação antes de criar uma nova estrutura.
+se não souber onde uma mudança deve ficar, descreva o problema na chamado e peça orientação antes de criar uma nova estrutura.
 
-## 3. Preparação do ambiente
+## 3. preparação do ambiente
 
-### Requisitos gerais
+### requisitos gerais
 
-Consulte o README e os arquivos de configuração para confirmar as versões exigidas. Em geral, o projeto utiliza Python, Node.js, PostgreSQL e ferramentas opcionais de contêiner.
+consulte o readme e os arquivos de configuração para confirmar as versões exigidas. em geral, o projeto utiliza python, node.js, postgresql e ferramentas opcionais de contêiner.
 
-### Obter o código
+### obter o código
 
 ```bash
 git clone https://github.com/WendellSantoss/cs-erp.git
@@ -47,52 +47,52 @@ git switch main
 git pull origin main
 ```
 
-### Servidor
+### servidor
 
 ```bash
 python -m venv .venv
 ```
 
-Ativação no Linux ou macOS:
+ativação no linux ou macos:
 
 ```bash
 source .venv/bin/activate
 ```
 
-Ativação no Windows PowerShell:
+ativação no windows powershell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-Instale as dependências conforme o arquivo de configuração do projeto:
+instale as dependências conforme o arquivo de configuração do projeto:
 
 ```bash
 pip install -e ".[dev]"
 ```
 
-### Interface
+### interface
 
 ```bash
 cd frontend
 npm install
 ```
 
-Utilize os comandos declarados em `frontend/package.json`. Não presuma que um comando existe sem verificar o arquivo.
+utilize os comandos declarados em `frontend/package.json`. não presuma que um comando existe sem verificar o arquivo.
 
-### Variáveis de ambiente
+### variáveis de ambiente
 
-Crie seu arquivo local a partir do exemplo, quando disponível:
+crie seu arquivo local a partir do exemplo, quando disponível:
 
 ```bash
 cp .env.example .env
 ```
 
-No Windows, copie o arquivo pelo Explorer ou PowerShell. Preencha apenas valores locais e fictícios. Nunca compartilhe seu `.env`.
+no windows, copie o arquivo pelo explorer ou powershell. preencha apenas valores locais e fictícios. nunca compartilhe seu `.env`.
 
-## 4. Criar uma ramificação
+## 4. criar uma ramificação
 
-Não desenvolva diretamente em `main`. Atualize a ramificação principal e crie uma ramificação específica:
+não desenvolva diretamente em `main`. atualize a ramificação principal e crie uma ramificação específica:
 
 ```bash
 git switch main
@@ -100,25 +100,25 @@ git pull origin main
 git switch -c feature/nome-curto
 ```
 
-Prefixos recomendados:
+prefixos recomendados:
 
-| Prefixo | Uso |
+| prefixo | uso |
 |---|---|
-| `feature/` | Nova funcionalidade |
-| `fix/` | Correção de defeito |
-| `docs/` | Documentação |
-| `test/` | Testes |
-| `refactor/` | Reorganização sem mudança intencional de comportamento |
-| `security/` | Correção ou melhoria de segurança |
-| `accessibility/` | Acessibilidade |
-| `build/` | Dependências e construção |
-| `ci/` | Integração contínua |
+| `feature/` | nova funcionalidade |
+| `fix/` | correção de defeito |
+| `docs/` | documentação |
+| `test/` | testes |
+| `refactor/` | reorganização sem mudança intencional de comportamento |
+| `security/` | correção ou melhoria de segurança |
+| `accessibility/` | acessibilidade |
+| `build/` | dependências e construção |
+| `ci/` | integração contínua |
 
-Use nomes curtos, em minúsculas e separados por hífen.
+use nomes curtos, em minúsculas e separados por hífen.
 
-## 5. Planejamento da alteração
+## 5. planejamento da alteração
 
-Antes de codificar, escreva:
+antes de codificar, escreva:
 - problema que será resolvido;
 - comportamento atual;
 - comportamento esperado;
@@ -129,53 +129,53 @@ Antes de codificar, escreva:
 - critérios objetivos de aceite;
 - testes que demonstrarão a conclusão.
 
-Para uma funcionalidade, prefira critérios verificáveis. Exemplo: “um usuário sem permissão de estoque recebe resposta de acesso negado ao tentar consultar movimentações”, em vez de “melhorar permissões”.
+para uma funcionalidade, prefira critérios verificáveis. exemplo: “um usuário sem permissão de estoque recebe resposta de acesso negado ao tentar consultar movimentações”, em vez de “melhorar permissões”.
 
-## 6. Organização e padrões de código
+## 6. organização e padrões de código
 
-### Servidor
+### servidor
 
-- Mantenha rotas, esquemas, serviços e persistência em responsabilidades distintas.
-- Valide dados recebidos pela API.
-- Centralize regras de negócio no local apropriado, evitando duplicação.
-- Utilize transações para operações que precisam ser atômicas.
-- Prefira consultas parametrizadas e recursos do ORM.
-- Trate erros de forma consistente.
-- Não exponha stack traces, segredos ou detalhes internos em respostas públicas.
-- Verifique autorização no servidor em todas as operações protegidas.
-- Preserve o isolamento por empresa e filial.
+- mantenha rotas, esquemas, serviços e persistência em responsabilidades distintas.
+- valide dados recebidos pela api.
+- centralize regras de negócio no local apropriado, evitando duplicação.
+- utilize transações para operações que precisam ser atômicas.
+- prefira consultas parametrizadas e recursos do orm.
+- trate erros de forma consistente.
+- não exponha stack traces, segredos ou detalhes internos em respostas públicas.
+- verifique autorização no servidor em todas as operações protegidas.
+- preserve o isolamento por empresa e filial.
 
-### Interface
+### interface
 
-- Prefira componentes pequenos e reutilizáveis.
-- Separe estado de interface de regras de domínio.
-- Mantenha tipos explícitos e evite `any` sem justificativa.
-- Trate carregamento, erro, sucesso e ausência de resultados.
-- Associe rótulos a campos e mensagens de validação.
-- Garanta navegação por teclado e foco visível.
-- Evite duplicar chamadas e regras de validação sem necessidade.
-- Não coloque segredos ou credenciais no bundle do navegador.
+- prefira componentes pequenos e reutilizáveis.
+- separe estado de interface de regras de domínio.
+- mantenha tipos explícitos e evite `any` sem justificativa.
+- trate carregamento, erro, sucesso e ausência de resultados.
+- associe rótulos a campos e mensagens de validação.
+- garanta navegação por teclado e foco visível.
+- evite duplicar chamadas e regras de validação sem necessidade.
+- não coloque segredos ou credenciais no bundle do navegador.
 
-### Banco de dados
+### banco de dados
 
-- Crie migrações versionadas para alterações estruturais.
-- Revise índices, chaves estrangeiras e restrições.
-- Considere volume de dados e consultas frequentes.
-- Evite migrações destrutivas sem plano de transição.
-- Documente mudanças incompatíveis.
-- Teste atualização e, quando necessário, reversão em banco descartável.
+- crie migrações versionadas para alterações estruturais.
+- revise índices, chaves estrangeiras e restrições.
+- considere volume de dados e consultas frequentes.
+- evite migrações destrutivas sem plano de transição.
+- documente mudanças incompatíveis.
+- teste atualização e, quando necessário, reversão em banco descartável.
 
-### Documentação
+### documentação
 
-- Escreva em português claro.
-- Atualize os documentos afetados pela mudança.
-- Inclua exemplos executáveis e indique pré-requisitos.
-- Identifique claramente o que é implementado, planejado ou experimental.
-- Não registre dados secretos ou informações pessoais.
+- escreva em português claro.
+- atualize os documentos afetados pela mudança.
+- inclua exemplos executáveis e indique pré-requisitos.
+- identifique claramente o que é implementado, planejado ou experimental.
+- não registre dados secretos ou informações pessoais.
 
-## 7. Segurança e isolamento empresarial
+## 7. segurança e isolamento empresarial
 
-Toda contribuição que envolva dados protegidos deve avaliar:
+toda contribuição que envolva dados protegidos deve avaliar:
 - autenticação da identidade;
 - autorização para a ação específica;
 - escopo de empresa e filial;
@@ -184,22 +184,22 @@ Toda contribuição que envolva dados protegidos deve avaliar:
 - registros de auditoria;
 - dados incluídos em logs e mensagens de erro.
 
-Não confie em identificadores enviados pelo navegador como prova de autorização. O backend deve determinar o escopo permitido com base na identidade autenticada e nas regras do sistema.
+não confie em identificadores enviados pelo navegador como prova de autorização. o backend deve determinar o escopo permitido com base na identidade autenticada e nas regras do sistema.
 
-Para vulnerabilidades, não abra chamado pública com detalhes exploráveis. Siga [SECURITY.md](SECURITY.md).
+para vulnerabilidades, não abra chamado pública com detalhes exploráveis. siga [security.md](security.md).
 
-## 8. Testes obrigatórios conforme o escopo
+## 8. testes obrigatórios conforme o escopo
 
-Escolha os testes adequados à mudança.
+escolha os testes adequados à mudança.
 
-### Servidor
+### servidor
 
 ```bash
 pytest
 ruff check backend
 ```
 
-### Interface
+### interface
 
 ```bash
 cd frontend
@@ -207,9 +207,9 @@ npm test
 npm run build
 ```
 
-Os comandos disponíveis podem variar conforme os arquivos de configuração. Verifique scripts e dependências antes de executar. Se um comando não estiver configurado, informe isso na solicitação de integração em vez de declarar que passou.
+os comandos disponíveis podem variar conforme os arquivos de configuração. verifique scripts e dependências antes de executar. se um comando não estiver configurado, informe isso na solicitação de integração em vez de declarar que passou.
 
-### Cenários que merecem atenção
+### cenários que merecem atenção
 
 - entrada válida e inválida;
 - usuário autenticado e não autenticado;
@@ -223,9 +223,9 @@ Os comandos disponíveis podem variar conforme os arquivos de configuração. Ve
 - estados vazios e mensagens de erro;
 - navegação por teclado e leitor de tela, quando aplicável.
 
-## 9. Padrão de commits
+## 9. padrão de commits
 
-Prefira mensagens curtas, em português, com tipo e escopo:
+prefira mensagens curtas, em português, com tipo e escopo:
 
 ```text
 feat(estoque): adicionar consulta de movimentações
@@ -235,19 +235,19 @@ docs(api): explicar respostas de erro
 refactor(usuarios): separar regra de autenticação
 ```
 
-Cada envio de alteração deve representar uma alteração coerente. Evite mensagens vagas como “ajustes”, “mais coisas” ou “final”.
+cada envio de alteração deve representar uma alteração coerente. evite mensagens vagas como “ajustes”, “mais coisas” ou “final”.
 
-## 10. Abrir uma solicitação de integração
+## 10. abrir uma solicitação de integração
 
-Antes de abrir a PR:
-1. Atualize sua ramificação com a versão atual de `main`.
-2. Revise o diff completo.
-3. Remova arquivos temporários, logs e segredos.
-4. Execute testes relevantes.
-5. Confirme que a documentação está atualizada.
-6. Verifique se não há alterações sem relação com a proposta.
+antes de abrir a pr:
+1. atualize sua ramificação com a versão atual de `main`.
+2. revise o diff completo.
+3. remova arquivos temporários, logs e segredos.
+4. execute testes relevantes.
+5. confirme que a documentação está atualizada.
+6. verifique se não há alterações sem relação com a proposta.
 
-### Modelo de descrição
+### modelo de descrição
 
 ```markdown
 ## Objetivo
@@ -275,11 +275,11 @@ Explique o problema e o resultado esperado.
 - Referencie a chamado, quando existir.
 ```
 
-Uma solicitação de integração não deve afirmar que testes passaram se eles não foram executados. Inclua registros resumidos ou evidências quando isso facilitar a revisão, sem expor informações sensíveis.
+uma solicitação de integração não deve afirmar que testes passaram se eles não foram executados. inclua registros resumidos ou evidências quando isso facilitar a revisão, sem expor informações sensíveis.
 
-## 11. Processo de revisão
+## 11. processo de revisão
 
-Revisores podem avaliar:
+revisores podem avaliar:
 - aderência aos requisitos;
 - clareza e simplicidade da solução;
 - compatibilidade com arquitetura;
@@ -289,11 +289,11 @@ Revisores podem avaliar:
 - impacto no banco e em integrações;
 - documentação e operação.
 
-Solicitações de alteração devem ser respondidas ponto a ponto. Se discordar, apresente justificativa técnica e alternativa. Não force a integração de mudanças que ainda tenham bloqueadores relevantes.
+solicitações de alteração devem ser respondidas ponto a ponto. se discordar, apresente justificativa técnica e alternativa. não force a integração de mudanças que ainda tenham bloqueadores relevantes.
 
-## 12. Critérios de aceite
+## 12. critérios de aceite
 
-Uma contribuição pode ser considerada pronta para integração quando:
+uma contribuição pode ser considerada pronta para integração quando:
 - atende ao objetivo e aos critérios de aceite;
 - não contém segredos ou dados reais;
 - respeita padrões e limites arquiteturais;
@@ -303,32 +303,32 @@ Uma contribuição pode ser considerada pronta para integração quando:
 - teve os pontos de revisão resolvidos;
 - possui verificações automatizadas compatíveis com o escopo.
 
-A aprovação de uma PR não significa que todo o produto esteja pronto para produção.
+a aprovação de uma pr não significa que todo o produto esteja pronto para produção.
 
-## 13. Alterações que exigem atenção especial
+## 13. alterações que exigem atenção especial
 
-Discuta previamente mudanças que:
+discuta previamente mudanças que:
 - alterem autenticação, autorização ou sessões;
 - modifiquem isolamento entre empresas;
 - removam ou renomeiem campos persistidos;
-- alterem contratos públicos da API;
+- alterem contratos públicos da api;
 - adicionem dependências importantes;
 - modifiquem pipelines de publicação;
 - envolvam dados pessoais ou financeiros;
 - alterem estratégia de backup ou recuperação.
 
-Mudanças incompatíveis devem descrever migração, impacto e plano de retorno.
+mudanças incompatíveis devem descrever migração, impacto e plano de retorno.
 
-## 14. Conduta e comunicação
+## 14. conduta e comunicação
 
-Todas as pessoas devem seguir o [Código de Conduta](CODE_OF_CONDUCT.md). Mantenha discussões respeitosas, técnicas e objetivas. Não publique informações confidenciais em chamados ou solicitação de integraçãos.
+todas as pessoas devem seguir o [código de conduta](code_of_conduct.md). mantenha discussões respeitosas, técnicas e objetivas. não publique informações confidenciais em chamados ou solicitação de integraçãos.
 
-## 15. Reconhecimento e autoria
+## 15. reconhecimento e autoria
 
-Preserve avisos de direitos autorais e licenças de dependências. Não copie código ou documentação de terceiros sem verificar a licença e atribuir a origem quando necessário. Não inclua conteúdo cujo direito de uso não esteja claro.
+preserve avisos de direitos autorais e licenças de dependências. não copie código ou documentação de terceiros sem verificar a licença e atribuir a origem quando necessário. não inclua conteúdo cujo direito de uso não esteja claro.
 
-## 16. Dúvidas e suporte
+## 16. dúvidas e suporte
 
-Consulte o README e os documentos do diretório `documentacao/`. Para dúvidas gerais, utilize os canais de suporte indicados em [SUPPORT.md](SUPPORT.md). Para propor uma melhoria, abra uma chamado com contexto suficiente.
+consulte o readme e os documentos do diretório `documentacao/`. para dúvidas gerais, utilize os canais de suporte indicados em [support.md](support.md). para propor uma melhoria, abra uma chamado com contexto suficiente.
 
-Obrigado por ajudar a tornar o CS-ERP mais confiável, acessível e fácil de manter.
+obrigado por ajudar a tornar o cs-erp mais confiável, acessível e fácil de manter.

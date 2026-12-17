@@ -1,65 +1,65 @@
-# Controles de acesso e isolamento empresarial
+# controles de acesso e isolamento empresarial
 
-## Objetivo
+## objetivo
 
-Definir critérios para implementar e revisar autorização no CS-ERP. Este documento é uma referência de projeto; não afirma que todas as permissões descritas já estejam implementadas.
+definir critérios para implementar e revisar autorização no cs-erp. este documento é uma referência de projeto; não afirma que todas as permissões descritas já estejam implementadas.
 
-## Princípios
-- Negar por padrão quando não houver permissão explícita.
-- Autenticação identifica o usuário; autorização decide o que ele pode fazer.
-- O backend é a autoridade final de acesso.
-- O escopo empresarial vem da identidade autenticada e do contexto validado no servidor.
-- Ocultar uma ação no frontend nunca substitui a verificação na API.
-- Ações privilegiadas e alterações sensíveis devem ser auditáveis.
+## princípios
+- negar por padrão quando não houver permissão explícita.
+- autenticação identifica o usuário; autorização decide o que ele pode fazer.
+- o backend é a autoridade final de acesso.
+- o escopo empresarial vem da identidade autenticada e do contexto validado no servidor.
+- ocultar uma ação no frontend nunca substitui a verificação na api.
+- ações privilegiadas e alterações sensíveis devem ser auditáveis.
 
-## Dimensões de autorização
+## dimensões de autorização
 
-| Dimensão | Pergunta de controle |
+| dimensão | pergunta de controle |
 |---|---|
-| Identidade | Quem está realizando a operação? |
-| Empresa | A qual empresa o usuário pertence? |
-| Filial | A operação está limitada às filiais autorizadas? |
-| Papel | Qual conjunto de responsabilidades foi atribuído? |
-| Recurso | O usuário pode acessar este tipo de dado? |
-| Ação | Pode consultar, criar, alterar, aprovar ou excluir? |
-| Contexto | O estado atual permite a operação? |
+| identidade | quem está realizando a operação? |
+| empresa | a qual empresa o usuário pertence? |
+| filial | a operação está limitada às filiais autorizadas? |
+| papel | qual conjunto de responsabilidades foi atribuído? |
+| recurso | o usuário pode acessar este tipo de dado? |
+| ação | pode consultar, criar, alterar, aprovar ou excluir? |
+| contexto | o estado atual permite a operação? |
 
-## Matriz funcional de referência
+## matriz funcional de referência
 
-Os papéis são ilustrativos e precisam ser confirmados com as regras do negócio.
+os papéis são ilustrativos e precisam ser confirmados com as regras do negócio.
 
-| Ação | Administrador | Gestor do módulo | Operador | Consulta |
+| ação | administrador | gestor do módulo | operador | consulta |
 |---|---|---|---|---|
-| Consultar dados autorizados | Sim | Sim | Conforme módulo | Sim |
-| Criar registros | Sim | Sim | Conforme função | Não |
-| Alterar registros | Sim | Conforme módulo | Conforme função | Não |
-| Aprovar operação | Conforme política | Conforme alçada | Não por padrão | Não |
-| Gerenciar usuários | Conforme política | Não por padrão | Não | Não |
-| Alterar configurações | Sim | Não por padrão | Não | Não |
-| Consultar auditoria | Conforme política | Conforme escopo | Não por padrão | Não |
+| consultar dados autorizados | sim | sim | conforme módulo | sim |
+| criar registros | sim | sim | conforme função | não |
+| alterar registros | sim | conforme módulo | conforme função | não |
+| aprovar operação | conforme política | conforme alçada | não por padrão | não |
+| gerenciar usuários | conforme política | não por padrão | não | não |
+| alterar configurações | sim | não por padrão | não | não |
+| consultar auditoria | conforme política | conforme escopo | não por padrão | não |
 
-## Verificações por endpoint
-1. Exigir autenticação quando o recurso não for público.
-2. Obter empresa e usuário do contexto autenticado.
-3. Validar papel e permissão para a ação.
-4. Consultar o recurso já limitado ao escopo autorizado.
-5. Validar filial, estado e regras do domínio.
-6. Executar alterações em transação quando necessário.
-7. Registrar auditoria para operações relevantes.
-8. Retornar erro sem revelar dados de outro escopo.
+## verificações por endpoint
+1. exigir autenticação quando o recurso não for público.
+2. obter empresa e usuário do contexto autenticado.
+3. validar papel e permissão para a ação.
+4. consultar o recurso já limitado ao escopo autorizado.
+5. validar filial, estado e regras do domínio.
+6. executar alterações em transação quando necessário.
+7. registrar auditoria para operações relevantes.
+8. retornar erro sem revelar dados de outro escopo.
 
-## Testes de isolamento
+## testes de isolamento
 
-Cada módulo com dados empresariais deve cobrir:
-- Usuário da empresa A consulta recurso da empresa A.
-- Usuário da empresa A tenta consultar recurso da empresa B.
-- Usuário da empresa A tenta alterar recurso da empresa B.
-- Usuário sem papel necessário tenta executar ação restrita.
-- Identificador de empresa enviado no corpo não substitui o contexto autenticado.
-- Associação de filial de outra empresa é rejeitada.
+cada módulo com dados empresariais deve cobrir:
+- usuário da empresa a consulta recurso da empresa a.
+- usuário da empresa a tenta consultar recurso da empresa b.
+- usuário da empresa a tenta alterar recurso da empresa b.
+- usuário sem papel necessário tenta executar ação restrita.
+- identificador de empresa enviado no corpo não substitui o contexto autenticado.
+- associação de filial de outra empresa é rejeitada.
 
-Os testes devem utilizar empresas e usuários fictícios e verificar o código HTTP e a ausência de vazamento no corpo da resposta.
+os testes devem utilizar empresas e usuários fictícios e verificar o código http e a ausência de vazamento no corpo da resposta.
 
-## Revisão periódica
+## revisão periódica
 
-Revise permissões quando houver novo papel, módulo, endpoint, integração ou mudança de estrutura empresarial. Remova permissões não utilizadas e documente exceções com justificativa e responsável.
+revise permissões quando houver novo papel, módulo, endpoint, integração ou mudança de estrutura empresarial. remova permissões não utilizadas e documente exceções com justificativa e responsável.

@@ -1,14 +1,14 @@
-# Código de Conduta da Comunidade CS-ERP
+# código de conduta da comunidade cs-erp
 
-## 1. Nosso compromisso
+## 1. nosso compromisso
 
-O CS-ERP busca construir uma comunidade técnica colaborativa, respeitosa e segura. A qualidade do projeto depende tanto das decisões de engenharia quanto da forma como as pessoas compartilham conhecimento, discordam, revisam código e resolvem problemas.
+o cs-erp busca construir uma comunidade técnica colaborativa, respeitosa e segura. a qualidade do projeto depende tanto das decisões de engenharia quanto da forma como as pessoas compartilham conhecimento, discordam, revisam código e resolvem problemas.
 
-Este Código de Conduta se aplica a mantenedores, colaboradores, revisores, participantes de discussões e pessoas que interajam em nome do projeto. A participação implica compromisso com os princípios descritos neste documento.
+este código de conduta se aplica a mantenedores, colaboradores, revisores, participantes de discussões e pessoas que interajam em nome do projeto. a participação implica compromisso com os princípios descritos neste documento.
 
-## 2. Princípios da comunidade
+## 2. princípios da comunidade
 
-Esperamos que todas as pessoas:
+esperamos que todas as pessoas:
 
 - ajam com respeito, honestidade e boa-fé;
 - acolham pessoas com diferentes experiências e níveis de conhecimento;
@@ -21,15 +21,15 @@ Esperamos que todas as pessoas:
 - contribuam para que dúvidas possam ser feitas sem constrangimento;
 - reconheçam erros e colaborem para corrigi-los.
 
-## 3. Comportamentos esperados
+## 3. comportamentos esperados
 
-### 3.1 Comunicação respeitosa
+### 3.1 comunicação respeitosa
 
-Use linguagem clara e cordial. Evite ironias dirigidas a pessoas, insultos, humilhações, ameaças ou comentários depreciativos. Discordâncias são legítimas e fazem parte do desenvolvimento, mas devem permanecer no campo técnico e profissional.
+use linguagem clara e cordial. evite ironias dirigidas a pessoas, insultos, humilhações, ameaças ou comentários depreciativos. discordâncias são legítimas e fazem parte do desenvolvimento, mas devem permanecer no campo técnico e profissional.
 
-### 3.2 Revisões construtivas
+### 3.2 revisões construtivas
 
-Ao revisar código ou documentação:
+ao revisar código ou documentação:
 - explique o motivo de cada solicitação;
 - diferencie defeitos obrigatórios de sugestões opcionais;
 - indique riscos e possíveis alternativas;
@@ -37,19 +37,19 @@ Ao revisar código ou documentação:
 - reconheça soluções bem executadas;
 - não exija mudanças sem relação com o escopo da contribuição.
 
-Quem recebe uma revisão deve procurar entender o problema, pedir esclarecimentos quando necessário e responder aos pontos de forma objetiva.
+quem recebe uma revisão deve procurar entender o problema, pedir esclarecimentos quando necessário e responder aos pontos de forma objetiva.
 
-### 3.3 Inclusão e colaboração
+### 3.3 inclusão e colaboração
 
-Não presuma o conhecimento prévio de quem participa. Compartilhe contexto, links e exemplos quando isso ajudar. Não monopolize decisões ou conversas e não desestimule contribuições por falta de experiência.
+não presuma o conhecimento prévio de quem participa. compartilhe contexto, links e exemplos quando isso ajudar. não monopolize decisões ou conversas e não desestimule contribuições por falta de experiência.
 
-### 3.4 Privacidade e segurança
+### 3.4 privacidade e segurança
 
-Não publique dados pessoais, credenciais, tokens, informações empresariais confidenciais ou conteúdo privado sem autorização. Relatos de vulnerabilidade devem seguir o processo privado de [SECURITY.md](SECURITY.md).
+não publique dados pessoais, credenciais, tokens, informações empresariais confidenciais ou conteúdo privado sem autorização. relatos de vulnerabilidade devem seguir o processo privado de [security.md](security.md).
 
-## 4. Comportamentos inaceitáveis
+## 4. comportamentos inaceitáveis
 
-Não serão tolerados:
+não serão tolerados:
 
 - assédio, perseguição ou intimidação;
 - discriminação ou discurso de ódio;
@@ -62,11 +62,11 @@ Não serão tolerados:
 - retaliação contra quem relatar uma preocupação de boa-fé;
 - uso dos canais do projeto para spam, fraude ou atividades ilegais.
 
-Discordâncias firmes, críticas fundamentadas e apontamentos técnicos não constituem, por si só, violações deste código.
+discordâncias firmes, críticas fundamentadas e apontamentos técnicos não constituem, por si só, violações deste código.
 
-## 5. Escopo de aplicação
+## 5. escopo de aplicação
 
-Este código se aplica aos espaços oficiais do CS-ERP, incluindo:
+este código se aplica aos espaços oficiais do cs-erp, incluindo:
 
 - repositório e arquivos versionados;
 - issues, pull requests e revisões;
@@ -75,11 +75,11 @@ Este código se aplica aos espaços oficiais do CS-ERP, incluindo:
 - reuniões ou canais utilizados oficialmente para colaboração;
 - interações em que uma pessoa represente o projeto.
 
-A conduta fora desses espaços poderá ser considerada quando houver relação direta com a segurança ou o bem-estar da comunidade do projeto.
+a conduta fora desses espaços poderá ser considerada quando houver relação direta com a segurança ou o bem-estar da comunidade do projeto.
 
-## 6. Responsabilidades de manutenção
+## 6. responsabilidades de manutenção
 
-Mantenedores devem:
+mantenedores devem:
 - explicar expectativas de participação;
 - tratar relatos com seriedade e discrição;
 - evitar conflitos de interesse na análise;
@@ -89,22 +89,22 @@ Mantenedores devem:
 - comunicar regras e alterações relevantes;
 - não retaliar contra relatos feitos de boa-fé.
 
-A aplicação deste código não deve ser usada para silenciar críticas técnicas legítimas ou divergências respeitosas.
+a aplicação deste código não deve ser usada para silenciar críticas técnicas legítimas ou divergências respeitosas.
 
-## 7. Como relatar uma violação
+## 7. como relatar uma violação
 
-Quando possível e seguro, registre a ocorrência por um canal privado de contato disponibilizado pelo mantenedor do projeto. Informe:
+quando possível e seguro, registre a ocorrência por um canal privado de contato disponibilizado pelo mantenedor do projeto. informe:
 1. o espaço em que ocorreu;
 2. uma descrição objetiva do comportamento;
 3. o contexto necessário para compreender o fato;
 4. links ou evidências relevantes, se disponíveis;
 5. se existe risco imediato ou necessidade de proteção.
 
-Evite publicar dados pessoais ou reproduzir conteúdo ofensivo em uma chamado público. Se o relato envolver vulnerabilidade técnica, utilize exclusivamente o processo de segurança.
+evite publicar dados pessoais ou reproduzir conteúdo ofensivo em uma chamado público. se o relato envolver vulnerabilidade técnica, utilize exclusivamente o processo de segurança.
 
-## 8. Tratamento e medidas
+## 8. tratamento e medidas
 
-Os mantenedores avaliarão o contexto, a gravidade, a recorrência e o impacto da situação. Conforme o caso, poderão adotar:
+os mantenedores avaliarão o contexto, a gravidade, a recorrência e o impacto da situação. conforme o caso, poderão adotar:
 - orientação privada;
 - solicitação para interromper determinado comportamento;
 - remoção ou edição de conteúdo inadequado;
@@ -113,32 +113,32 @@ Os mantenedores avaliarão o contexto, a gravidade, a recorrência e o impacto d
 - bloqueio de participação em espaços do projeto;
 - outras medidas razoáveis para proteger a comunidade.
 
-As medidas devem ser proporcionais. Quando possível, a pessoa envolvida será informada sobre a decisão e poderá apresentar esclarecimentos por canal apropriado.
+as medidas devem ser proporcionais. quando possível, a pessoa envolvida será informada sobre a decisão e poderá apresentar esclarecimentos por canal apropriado.
 
-## 9. Confidencialidade e proteção contra retaliação
+## 9. confidencialidade e proteção contra retaliação
 
-Relatos devem ser tratados com discrição e compartilhados somente com quem precisa participar da análise. A confidencialidade não pode ser garantida de forma absoluta em todas as situações, especialmente quando houver obrigação legal ou necessidade de proteção.
+relatos devem ser tratados com discrição e compartilhados somente com quem precisa participar da análise. a confidencialidade não pode ser garantida de forma absoluta em todas as situações, especialmente quando houver obrigação legal ou necessidade de proteção.
 
-Retaliação contra quem relata uma preocupação de boa-fé ou colabora com uma apuração constitui violação adicional deste código.
+retaliação contra quem relata uma preocupação de boa-fé ou colabora com uma apuração constitui violação adicional deste código.
 
-## 10. Relação com outras políticas
+## 10. relação com outras políticas
 
-Este documento complementa:
-- [Como contribuir](CONTRIBUTING.md), para o fluxo técnico de colaboração;
-- [Política de Segurança](SECURITY.md), para vulnerabilidades e incidentes;
-- [Acessibilidade](ACCESSIBILITY.md), para barreiras de uso e inclusão;
-- [Suporte](SUPPORT.md), para dúvidas e solicitações.
+este documento complementa:
+- [como contribuir](contributing.md), para o fluxo técnico de colaboração;
+- [política de segurança](security.md), para vulnerabilidades e incidentes;
+- [acessibilidade](accessibility.md), para barreiras de uso e inclusão;
+- [suporte](support.md), para dúvidas e solicitações.
 
-Em caso de conflito, requisitos legais e medidas necessárias à proteção de pessoas e dados devem ser respeitados.
+em caso de conflito, requisitos legais e medidas necessárias à proteção de pessoas e dados devem ser respeitados.
 
-## 11. Melhorias e revisão
+## 11. melhorias e revisão
 
-Sugestões para melhorar este código podem ser apresentadas por chamado ou solicitação de integração. Alterações devem explicar a motivação, o impacto esperado e a forma de aplicação.
+sugestões para melhorar este código podem ser apresentadas por chamado ou solicitação de integração. alterações devem explicar a motivação, o impacto esperado e a forma de aplicação.
 
-Este documento será revisto conforme a comunidade e os canais de colaboração evoluírem. A existência desta política não representa certificação externa nem substitui obrigações legais aplicáveis.
+este documento será revisto conforme a comunidade e os canais de colaboração evoluírem. a existência desta política não representa certificação externa nem substitui obrigações legais aplicáveis.
 
 ---
 
-**Projeto:** [WendellSantoss/cs-erp](https://github.com/WendellSantoss/cs-erp)  
-**Documento:** Código de Conduta  
-**Idioma:** Português
+**projeto:** [wendellsantoss/cs-erp](https://github.com/WendellSantoss/cs-erp)  
+**documento:** código de conduta  
+**idioma:** português

@@ -1,9 +1,9 @@
-# Arquitetura do CS-ERP
+# arquitetura do cs-erp
 
-## Estilo arquitetural
-O sistema começa como um **monólito modular**. Backend e frontend são aplicações separadas; os domínios de negócio permanecem em módulos com limites explícitos. Isso reduz a complexidade operacional inicial e permite evoluir módulos isoladamente quando houver necessidade comprovada.
+## estilo arquitetural
+o sistema começa como um **monólito modular**. backend e frontend são aplicações separadas; os domínios de negócio permanecem em módulos com limites explícitos. isso reduz a complexidade operacional inicial e permite evoluir módulos isoladamente quando houver necessidade comprovada.
 
-## Visão de alto nível
+## visão de alto nível
 ```mermaid
 flowchart TD
     U[Usuário] --> WEB[Frontend React]
@@ -20,22 +20,22 @@ flowchart TD
     DOM --> DB[(PostgreSQL)]
 ```
 
-## Camadas do backend
-- **API:** contratos HTTP, autenticação, autorização e serialização.
-- **Aplicação:** orquestra casos de uso e transações.
-- **Domínio:** entidades, políticas e regras de negócio.
-- **Infraestrutura:** persistência, integrações e serviços externos.
-- **Compartilhado:** auditoria, identificadores, paginação e utilitários.
+## camadas do backend
+- **api:** contratos http, autenticação, autorização e serialização.
+- **aplicação:** orquestra casos de uso e transações.
+- **domínio:** entidades, políticas e regras de negócio.
+- **infraestrutura:** persistência, integrações e serviços externos.
+- **compartilhado:** auditoria, identificadores, paginação e utilitários.
 
-## Regras
-- Um módulo não acessa diretamente tabelas internas de outro módulo.
-- Integrações passam por serviços públicos ou eventos internos documentados.
-- A camada HTTP não contém regras complexas de negócio.
-- Operações financeiras e de estoque são transacionais e auditáveis.
-- Toda consulta respeita empresa e unidade autorizadas.
+## regras
+- um módulo não acessa diretamente tabelas internas de outro módulo.
+- integrações passam por serviços públicos ou eventos internos documentados.
+- a camada http não contém regras complexas de negócio.
+- operações financeiras e de estoque são transacionais e auditáveis.
+- toda consulta respeita empresa e unidade autorizadas.
 
-## Frontend
-A interface é organizada por funcionalidades. Cada domínio possui suas telas, componentes e tipos; elementos genéricos ficam em `components/`. O backend é a autoridade de permissões.
+## frontend
+a interface é organizada por funcionalidades. cada domínio possui suas telas, componentes e tipos; elementos genéricos ficam em `components/`. o backend é a autoridade de permissões.
 
-## Evolução
-A separação em serviços independentes só será considerada quando escala, autonomia de equipes ou disponibilidade justificarem o custo adicional.
+## evolução
+a separação em serviços independentes só será considerada quando escala, autonomia de equipes ou disponibilidade justificarem o custo adicional.

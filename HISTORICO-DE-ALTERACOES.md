@@ -1,21 +1,21 @@
-# Histórico de alterações
+# histórico de alterações
 
-As mudanças relevantes do CS-ERP são registradas neste arquivo.
+as mudanças relevantes do cs-erp são registradas neste arquivo.
 
-O projeto ainda está em desenvolvimento. As versões anteriores a 1.0.0 podem conter alterações incompatíveis e funcionalidades incompletas.
+o projeto ainda está em desenvolvimento. as versões anteriores a 1.0.0 podem conter alterações incompatíveis e funcionalidades incompletas.
 
-## [Não lançado]
+## [não lançado]
 
-- Preparação da publicação automatizada de imagens Docker no GitHub Container Registry.
-- Preparação da geração de Releases a partir de tags versionadas.
-- Inclusão de imagens de execução para backend e frontend.
+- preparação da publicação automatizada de imagens docker no github container registry.
+- preparação da geração de releases a partir de tags versionadas.
+- inclusão de imagens de execução para backend e frontend.
 
-## [0.3.0] - Em desenvolvimento
+## [0.3.0] - em desenvolvimento
 
-- Inclusão da Central Operacional e da camada inicial de cadastros e documentos.
-- Expansão da API e da interface administrativa.
+- inclusão da central operacional e da camada inicial de cadastros e documentos.
+- expansão da api e da interface administrativa.
 
-## [0.2.0] - Base funcional
+## [0.2.0] - base funcional
 
-- Autenticação, estrutura de empresas e usuários.
-- Primeira camada de cadastros empresariais e estoque.
+- autenticação, estrutura de empresas e usuários.
+- primeira camada de cadastros empresariais e estoque.
