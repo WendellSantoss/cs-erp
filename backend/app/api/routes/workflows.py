@@ -24,6 +24,7 @@ WORKFLOWS: dict[str, dict[str, tuple[str, str, tuple[str, ...]]]] = {
         "cotacoes": ("document", "cotacao", ("administrador", "compras")),
         "pedidos": ("document", "pedido_compra", ("administrador", "compras")),
         "recebimentos": ("document", "recebimento", ("administrador", "compras", "estoque")),
+        "devolucoes": ("document", "devolucao_compra", ("administrador", "compras", "estoque")),
         "fornecedores": ("record", "fornecedores", ("administrador", "compras")),
         "condicoes_pagamento": ("record", "condicoes_pagamento", ("administrador", "compras")),
     },
@@ -51,6 +52,15 @@ WORKFLOWS: dict[str, dict[str, tuple[str, str, tuple[str, ...]]]] = {
         "veiculos": ("record", "veiculos", ("administrador", "logistica")),
         "acompanhamentos": ("record", "acompanhamentos", ("administrador", "logistica")),
     },
+    "logistica": {
+        "rotas": ("record", "rotas", ("administrador", "logistica")),
+        "entregas": ("record", "entregas", ("administrador", "logistica")),
+        "veiculos": ("record", "veiculos", ("administrador", "logistica")),
+        "acompanhamentos": ("record", "acompanhamentos", ("administrador", "logistica")),
+        "ordem_entrega": ("document", "ordem_entrega", ("administrador", "logistica")),
+        "ocorrencia_entrega": ("document", "ocorrencia_entrega", ("administrador", "logistica")),
+        "comprovante_entrega": ("document", "comprovante_entrega", ("administrador", "logistica")),
+    },
     "agricultura": {
         "propriedades": ("record", "propriedades", ("administrador", "agricultura")),
         "safras": ("record", "safras", ("administrador", "agricultura")),
@@ -62,6 +72,7 @@ WORKFLOWS: dict[str, dict[str, tuple[str, str, tuple[str, ...]]]] = {
         "planejamento_safra": ("document", "planejamento_safra", ("administrador", "agricultura")),
         "aplicacao_insumo": ("document", "aplicacao_insumo", ("administrador", "agricultura")),
         "colheita": ("document", "colheita", ("administrador", "agricultura")),
+        "atividade_campo": ("document", "atividade_campo", ("administrador", "agricultura")),
     },
     "industria": {
         "ordens_producao": ("document", "ordem_producao", ("administrador", "industria")),
