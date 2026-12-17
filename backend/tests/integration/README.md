@@ -1,11 +1,11 @@
 # integration
 
-Testes de integração entre API, banco e infraestrutura de teste.
+testes de integração entre api, banco e infraestrutura de teste.
 
-## Orientações
+## orientações
 
-- Mantenha aqui arquivos relacionados a esta responsabilidade.
-- Documente decisões e alterações relevantes.
-- Não versione segredos nem dados reais de clientes.
-- Inclua testes e documentação quando houver implementação.
-- Esta pasta, por si só, não significa que a funcionalidade esteja concluída.
+- mantenha aqui arquivos relacionados a esta responsabilidade.
+- documente decisões e alterações relevantes.
+- não versione segredos nem dados reais de clientes.
+- inclua testes e documentação quando houver implementação.
+- esta pasta, por si só, não significa que a funcionalidade esteja concluída.
