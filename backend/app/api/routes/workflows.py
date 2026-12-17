@@ -75,6 +75,9 @@ class WorkflowCreate(BaseModel):
     data_vencimento: date | None = None
     dados: dict[str, Any] = Field(default_factory=dict)
 
+class WorkflowStatus(BaseModel):
+    situacao: str = Field(min_length=2, max_length=24)
+
 class WorkflowResult(BaseModel):
     recurso: str
     id: int
@@ -237,6 +240,39 @@ def cancel_stock_reservation(record_id: int, request: Request,
     )
     db.commit()
     return {"id": item.id, "situacao": item.status}
+
+@router.patch("/{module}/{operation}/{record_id}/situacao")
+def update_record_status(module: str, operation: str, record_id: int, payload: WorkflowStatus,
+                         request: Request, user: User = Depends(get_current_user),
+                         db: Session = Depends(get_db)):
+    resource, kind, allowed_roles = _definition(module, operation)
+    _authorize(user, allowed_roles)
+    if resource != "record":
+        raise HTTPException(status_code=409, detail="A situação deste documento deve ser alterada pela API de documentos")
+    transitions = {
+        "ativo": {"em_andamento", "inativo", "cancelado"},
+        "em_andamento": {"pausado", "concluido", "cancelado"},
+        "pausado": {"em_andamento", "cancelado"},
+        "inativo": {"ativo"},
+    }
+    item = db.query(ERPRecord).filter_by(
+        id=record_id, company_id=user.company_id, module=module, entity=kind
+    ).with_for_update().first()
+    if item is None:
+        raise HTTPException(status_code=404, detail="Registro operacional não encontrado")
+    if payload.situacao not in transitions.get(item.status, set()):
+        raise HTTPException(status_code=409, detail="Transição de situação não permitida")
+    previous = item.status
+    item.status = payload.situacao
+    record_audit(
+        db, company_id=user.company_id, user_id=user.id, action="alterar_situacao",
+        resource=f"{module}.{operation}", resource_id=str(item.id),
+        details={"de": previous, "para": item.status},
+        ip_address=request.client.host if request.client else None,
+    )
+    db.commit()
+    db.refresh(item)
+    return _result(resource, item, module, operation)
 
 @router.get("/indicadores-resumo")
 def workflow_summary(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
