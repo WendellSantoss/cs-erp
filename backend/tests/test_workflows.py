@@ -43,10 +43,13 @@ def test_domain_workflows_create_records_and_documents_with_company_scope():
                 password_hash=hash_password("Senha-segura-123!"), is_superuser=True)
     outsider = User(company_id=other.id, name="Outro administrador", email="outro@workflow.test",
                     password_hash=hash_password("Senha-segura-123!"), is_superuser=True)
-    db.add_all([user, outsider])
+    restricted = User(company_id=company.id, name="Usuário sem perfil", email="restrito@workflow.test",
+                      password_hash=hash_password("Senha-segura-123!"), is_superuser=False)
+    db.add_all([user, outsider, restricted])
     db.commit()
     user_id, company_id = user.id, company.id
     outsider_id, outsider_company_id = outsider.id, other.id
+    restricted_id = restricted.id
     db.close()
 
     client, headers = _client_for(user_id, company_id)
@@ -62,6 +65,16 @@ def test_domain_workflows_create_records_and_documents_with_company_scope():
         listed = client.get("/api/v1/workflows/compras/requisicoes", headers=headers)
         assert listed.status_code == 200
         assert [item["codigo"] for item in listed.json()] == ["REQ-100"]
+
+        moved = client.patch("/api/v1/workflows/compras/requisicoes/1/situacao",
+                             headers=headers, json={"situacao": "em_andamento"})
+        assert moved.status_code == 200, moved.text
+        completed = client.patch("/api/v1/workflows/compras/requisicoes/1/situacao",
+                                 headers=headers, json={"situacao": "concluido"})
+        assert completed.status_code == 200, completed.text
+        invalid_transition = client.patch("/api/v1/workflows/compras/requisicoes/1/situacao",
+                                          headers=headers, json={"situacao": "ativo"})
+        assert invalid_transition.status_code == 409
 
         quotation = client.post("/api/v1/workflows/compras/cotacoes", headers=headers, json={
             "codigo": "COT-100", "titulo": "Cotação de equipamentos",
@@ -93,6 +106,13 @@ def test_domain_workflows_create_records_and_documents_with_company_scope():
         isolated = other_client.get("/api/v1/workflows/compras/requisicoes", headers=other_headers)
         assert isolated.status_code == 200
         assert isolated.json() == []
+
+        restricted_client, restricted_headers = _client_for(restricted_id, company_id)
+        forbidden = restricted_client.post("/api/v1/workflows/pessoas/funcionarios",
+                                           headers=restricted_headers, json={
+            "codigo": "FUN-001", "titulo": "Funcionário sem permissão",
+        })
+        assert forbidden.status_code == 403
     finally:
         app.dependency_overrides.clear()
         Base.metadata.drop_all(engine)
