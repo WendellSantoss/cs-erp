@@ -5,6 +5,7 @@ from decimal import Decimal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -263,3 +264,45 @@ def create_purchase_order(
     except IntegrityError:
         db.rollback()
         raise HTTPException(status_code=409, detail="Já existe um pedido com esse número")
+
+
+@router.get("/summary", summary="Consolidar indicadores do módulo de compras")
+def purchases_summary(
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Retorna contagens por situação e valor contratado da empresa autenticada."""
+    request_rows = (
+        db.query(PurchaseRequest.status, func.count(PurchaseRequest.id))
+        .filter(PurchaseRequest.company_id == user.company_id)
+        .group_by(PurchaseRequest.status)
+        .all()
+    )
+    order_rows = (
+        db.query(
+            PurchaseOrder.status,
+            func.count(PurchaseOrder.id),
+            func.coalesce(func.sum(PurchaseOrder.total), 0),
+        )
+        .filter(PurchaseOrder.company_id == user.company_id)
+        .group_by(PurchaseOrder.status)
+        .all()
+    )
+    requests_by_status = {status: count for status, count in request_rows}
+    orders_by_status = {
+        status: {"quantidade": count, "valor_total": str(amount)}
+        for status, count, amount in order_rows
+    }
+    total_orders = sum(count for _, count, _ in order_rows)
+    total_value = sum((amount for _, _, amount in order_rows), Decimal("0"))
+    return {
+        "requisicoes": {
+            "total": sum(requests_by_status.values()),
+            "por_situacao": requests_by_status,
+        },
+        "pedidos": {
+            "total": total_orders,
+            "valor_total": str(total_value),
+            "por_situacao": orders_by_status,
+        },
+    }
