@@ -338,6 +338,10 @@ Acompanhe o andamento nas [issues do repositório](https://github.com/WendellSan
 | [Módulos](documentacao/MODULOS.md) | Escopo funcional |
 | [Banco de dados](documentacao/BANCO-DE-DADOS.md) | Persistência e migrações |
 | [Segurança](documentacao/SEGURANCA.md) | Controles e pendências |
+| [Política de segurança](SECURITY.md) | Relato privado e divulgação responsável |
+| [Controles de acesso](documentacao/CONTROLES-DE-ACESSO.md) | Matriz de referência e isolamento empresarial |
+| [Resposta a incidentes](documentacao/RESPOSTA-A-INCIDENTES.md) | Identificação, contenção e recuperação |
+| [Implantação segura](documentacao/IMPLANTACAO-SEGURA.md) | Checklist de preparação e aprovação |
 | [Operação](documentacao/OPERACAO-E-MONITORAMENTO.md) | Saúde e diagnóstico |
 | [Padrões de API](documentacao/PADROES-DE-API.md) | Contratos HTTP |
 | [Backup](documentacao/ROTINA-DE-BACKUP.md) | Proteção e restauração |
