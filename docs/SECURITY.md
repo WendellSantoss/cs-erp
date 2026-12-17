@@ -1,19 +1,25 @@
 # Segurança
 
-## Requisitos
-- Autenticação com senhas armazenadas por hash forte.
-- Autorização no backend por papel, permissão, empresa e unidade.
-- Princípio do menor privilégio.
-- Proteção CSRF quando houver autenticação por cookies.
-- CORS restritivo por ambiente.
-- Validação de entrada e consultas parametrizadas.
-- Limitação de tentativas de autenticação e rate limiting.
-- Segredos por variáveis de ambiente ou gerenciador de segredos.
-- Logs sem senhas, tokens ou dados financeiros sensíveis.
-- Auditoria de operações críticas.
+## Controles implementados
+- Senhas armazenadas com Argon2id.
+- Tokens JWT assinados e com expiração configurável.
+- Verificação de usuário e empresa ativos em cada requisição autenticada.
+- Autorização inicial por papéis no backend.
+- Escopo de usuários e filiais limitado à empresa autenticada.
+- Associação de filial validada dentro da empresa do usuário.
+- Auditoria de login e operações de criação.
+- Segredo configurável por variável de ambiente; produção rejeita a chave de desenvolvimento.
+
+## Requisitos ainda pendentes
+- Refresh token rotativo e revogação efetiva de sessões.
+- MFA, recuperação de senha e bloqueio após tentativas falhas.
+- Rate limiting, monitoramento e permissões granulares por recurso.
+- Política de retenção, consulta e exportação da auditoria.
+- Testes de integração PostgreSQL e revisão independente de segurança.
+- Gestão de segredos e configuração CORS por ambiente.
 
 ## Multiempresa
-O escopo empresarial deve ser derivado da identidade autenticada. Não confiar em `company_id` enviado livremente pelo cliente. Testes devem verificar tentativas de acesso cruzado entre empresas.
+O escopo empresarial é derivado da identidade autenticada. As rotas de usuários e filiais filtram os dados pelo identificador da empresa do usuário autenticado. O identificador enviado pelo cliente não substitui esse contexto. Os testes cobrem tentativa de consultar usuários de outra empresa e tentativa de forçar a criação de filial em organização diferente.
 
-## Estado atual
-Esta etapa fornece apenas estrutura técnica. Autenticação, autorização, auditoria operacional, proteção de dados e hardening ainda precisam ser implementados e testados antes de qualquer uso real.
+## Operação
+Nunca utilize os valores locais de .env.example em produção. Gere uma chave aleatória forte, proteja as credenciais do banco e publique a API somente após completar os controles pendentes e validar a implantação.
