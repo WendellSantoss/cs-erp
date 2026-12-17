@@ -1,63 +1,63 @@
-# Checklist de implantação segura
+# checklist de implantação segura
 
-Este checklist deve ser preenchido para cada ambiente. A presença dos itens neste documento não significa que foram executados ou aprovados.
+este checklist deve ser preenchido para cada ambiente. a presença dos itens neste documento não significa que foram executados ou aprovados.
 
-## Preparação da mudança
-- [ ] Definir responsável técnico e aprovador.
-- [ ] Confirmar versão, tag e commit do artefato.
-- [ ] Revisar alterações e dependências.
-- [ ] Executar testes automatizados relevantes.
-- [ ] Validar migrações em cópia isolada do banco.
-- [ ] Gerar backup e confirmar possibilidade de restauração.
-- [ ] Definir plano de rollback e critérios de interrupção.
+## preparação da mudança
+- [ ] definir responsável técnico e aprovador.
+- [ ] confirmar versão, tag e commit do artefato.
+- [ ] revisar alterações e dependências.
+- [ ] executar testes automatizados relevantes.
+- [ ] validar migrações em cópia isolada do banco.
+- [ ] gerar backup e confirmar possibilidade de restauração.
+- [ ] definir plano de rollback e critérios de interrupção.
 
-## Segredos e identidade
-- [ ] Gerar SECRET_KEY forte e exclusiva para o ambiente.
-- [ ] Guardar segredos fora do Git e restringir seu acesso.
-- [ ] Remover credenciais de exemplo.
-- [ ] Revisar usuários, papéis e contas de serviço.
-- [ ] Definir processo de rotação em caso de exposição.
-- [ ] Verificar que contas administrativas usam autenticação apropriada.
+## segredos e identidade
+- [ ] gerar secret_key forte e exclusiva para o ambiente.
+- [ ] guardar segredos fora do git e restringir seu acesso.
+- [ ] remover credenciais de exemplo.
+- [ ] revisar usuários, papéis e contas de serviço.
+- [ ] definir processo de rotação em caso de exposição.
+- [ ] verificar que contas administrativas usam autenticação apropriada.
 
-## Rede e aplicação
-- [ ] Expor somente portas necessárias.
-- [ ] Habilitar HTTPS no ponto de entrada.
-- [ ] Restringir CORS às origens autorizadas.
-- [ ] Não expor diretamente o banco à internet.
-- [ ] Configurar limites de requisição no proxy ou gateway.
-- [ ] Definir cabeçalhos de segurança no proxy.
-- [ ] Desabilitar ferramentas de depuração em produção.
-- [ ] Verificar logs para evitar dados sensíveis.
+## rede e aplicação
+- [ ] expor somente portas necessárias.
+- [ ] habilitar https no ponto de entrada.
+- [ ] restringir cors às origens autorizadas.
+- [ ] não expor diretamente o banco à internet.
+- [ ] configurar limites de requisição no proxy ou gateway.
+- [ ] definir cabeçalhos de segurança no proxy.
+- [ ] desabilitar ferramentas de depuração em produção.
+- [ ] verificar logs para evitar dados sensíveis.
 
-## Banco de dados
-- [ ] Criar usuário de aplicação com privilégios mínimos.
-- [ ] Separar credenciais por ambiente.
-- [ ] Validar conectividade e regras de firewall.
-- [ ] Aplicar migrações de forma controlada.
-- [ ] Configurar backup automatizado e retenção.
-- [ ] Executar restauração de teste.
-- [ ] Monitorar espaço, conexões e desempenho.
+## banco de dados
+- [ ] criar usuário de aplicação com privilégios mínimos.
+- [ ] separar credenciais por ambiente.
+- [ ] validar conectividade e regras de firewall.
+- [ ] aplicar migrações de forma controlada.
+- [ ] configurar backup automatizado e retenção.
+- [ ] executar restauração de teste.
+- [ ] monitorar espaço, conexões e desempenho.
 
-## Observabilidade e continuidade
-- [ ] Monitorar /api/v1/health.
-- [ ] Monitorar /api/v1/ready.
-- [ ] Definir alertas para erros e indisponibilidade.
-- [ ] Definir retenção e proteção dos logs.
-- [ ] Documentar contatos e escalonamento.
-- [ ] Definir RPO e RTO com os responsáveis pelo negócio.
-- [ ] Testar procedimento de recuperação.
+## observabilidade e continuidade
+- [ ] monitorar /api/v1/health.
+- [ ] monitorar /api/v1/ready.
+- [ ] definir alertas para erros e indisponibilidade.
+- [ ] definir retenção e proteção dos logs.
+- [ ] documentar contatos e escalonamento.
+- [ ] definir rpo e rto com os responsáveis pelo negócio.
+- [ ] testar procedimento de recuperação.
 
-## Aprovação
+## aprovação
 
-| Campo | Registro |
+| campo | registro |
 |---|---|
-| Ambiente | |
-| Versão/commit | |
-| Responsável técnico | |
-| Data e hora | |
-| Backup validado | |
-| Testes executados | |
-| Pendências aceitas | |
-| Aprovador | |
+| ambiente | |
+| versão/commit | |
+| responsável técnico | |
+| data e hora | |
+| backup validado | |
+| testes executados | |
+| pendências aceitas | |
+| aprovador | |
 
-**Importante:** o estado atual do CS-ERP ainda é de desenvolvimento. Este checklist não significa que o sistema esteja pronto para produção; funcionalidades pendentes e riscos devem ser resolvidos antes de uma implantação real.
+**importante:** o estado atual do cs-erp ainda é de desenvolvimento. este checklist não significa que o sistema esteja pronto para produção; funcionalidades pendentes e riscos devem ser resolvidos antes de uma implantação real.
