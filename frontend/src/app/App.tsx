@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Activity, Boxes, Building2, ChartNoAxesCombined, Factory, Leaf, LogOut, Menu, Plus, Search, ShoppingCart, Users, Wallet, X, BriefcaseBusiness } from "lucide-react";
 import ERPWorkspace from "../features/ERPWorkspace";
-import { api, setToken, type Empresa, type Unidade, type Usuario } from "../services/api";
+import { api, setToken, type Empresa, type Filial, type Usuario } from "../services/api";
 type Tela = "inicio" | "usuarios" | "filiais" | "modulos" | "gestao";
 const modulos = [
  {nome:"Financeiro",descricao:"Contas a pagar e receber, caixa, bancos e fluxo de caixa.",icon:Wallet},
@@ -19,12 +19,12 @@ function Login({onLogin}:{onLogin:(email:string,password:string)=>Promise<void>}
 export default function App(){
  const [autenticado,setAutenticado]=useState(Boolean(sessionStorage.getItem("cs_erp_token")));
  const [usuario,setUsuario]=useState<Usuario|null>(null);const [empresa,setEmpresa]=useState<Empresa|null>(null);
- const [tela,setTela]=useState<Tela>("inicio");const [usuarios,setUsuarios]=useState<Usuario[]>([]);const [filiais,setUnidades]=useState<Unidade[]>([]);
+ const [tela,setTela]=useState<Tela>("inicio");const [usuarios,setUsuarios]=useState<Usuario[]>([]);const [filiais,setUnidades]=useState<Filial[]>([]);
  const [erro,setErro]=useState("");const [carregando,setCarregando]=useState(false);const [menu,setMenu]=useState(false);const [busca,setBusca]=useState("");const [form,setForm]=useState(false);
  async function login(email:string,password:string){const r=await api<{access_token:string}>("/auth/login",{method:"POST",body:JSON.stringify({email,password})});setToken(r.access_token);setAutenticado(true)}
  function sair(){setToken(null);setAutenticado(false);setUsuario(null);setEmpresa(null)}
  useEffect(()=>{if(autenticado){Promise.all([api<Usuario>("/auth/me"),api<Empresa>("/companies/current")]).then(([u,e])=>{setUsuario(u);setEmpresa(e)}).catch(sair)}},[autenticado]);
- async function carregar(){setCarregando(true);setErro("");try{if(tela==="usuarios")setUsuarios(await api<Usuario[]>("/users"));if(tela==="filiais")setUnidades(await api<Unidade[]>("/branches"))}catch(e){setErro(e instanceof Error?e.message:"Erro ao carregar dados")}finally{setCarregando(false)}}
+ async function carregar(){setCarregando(true);setErro("");try{if(tela==="usuarios")setUsuarios(await api<Usuario[]>("/users"));if(tela==="filiais")setUnidades(await api<Filial[]>("/branches"))}catch(e){setErro(e instanceof Error?e.message:"Erro ao carregar dados")}finally{setCarregando(false)}}
  useEffect(()=>{if(autenticado&&usuario)void carregar()},[tela,autenticado,usuario?.id]);
  async function salvar(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const isUser=tela==="usuarios";const body=isUser?{name:f.get("nome"),email:f.get("email"),password:f.get("senha"),role:"operador"}:{name:f.get("nome"),code:f.get("codigo"),city:f.get("cidade")||null,state:f.get("estado")||null};try{await api(isUser?"/users":"/branches",{method:"POST",body:JSON.stringify(body)});setForm(false);await carregar()}catch(err){setErro(err instanceof Error?err.message:"Não foi possível salvar")}}
  if(!autenticado)return <Login onLogin={login}/>;
