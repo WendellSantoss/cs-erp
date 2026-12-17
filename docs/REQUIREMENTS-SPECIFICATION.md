@@ -1,149 +1,149 @@
-# Especificação Técnica de Requisitos do CS-ERP
+# CS-ERP Technical Requirements Specification
 
-## 1. Objetivo e convenções
+## 1. Purpose and conventions
 
-Este documento estrutura os requisitos para análise, implementação, verificação e rastreabilidade. Requisitos representam capacidades esperadas; sua documentação não comprova implementação. Cada item deve possuir identificador estável, descrição verificável, prioridade, origem, dependências, critérios de aceite e evidência de teste. Classifique o estado como implementado, parcial, planejado, bloqueado ou não avaliado.
+This document structures requirements for analysis, implementation, verification, and traceability. Requirements describe expected capabilities; documenting them does not prove implementation. Each item must have a stable identifier, verifiable description, priority, source, dependencies, acceptance criteria, and test evidence. Classify its state as implemented, partial, planned, blocked, or not assessed.
 
-## 2. Atores de referência
+## 2. Reference actors
 
-| Ator | Responsabilidade | Limite |
+| Actor | Responsibility | Boundary |
 |---|---|---|
-| Administrador da plataforma | Configuração técnica global | Operações globais necessárias |
-| Administrador empresarial | Gestão de usuários e unidades | Empresa autorizada |
-| Gestor de domínio | Acompanhamento e aprovação | Módulos e alçadas atribuídos |
-| Operador | Execução de rotinas | Ações concedidas |
-| Consulta/Auditoria | Leitura e verificação | Dados autorizados |
-| Integração técnica | Comunicação máquina a máquina | Escopos delimitados |
+| Platform administrator | Global technical configuration | Required global operations |
+| Company administrator | User and branch management | Authorized company |
+| Domain manager | Monitoring and approval | Assigned modules and approval limits |
+| Operator | Routine execution | Granted actions |
+| Viewer/Auditor | Reading and verification | Authorized data |
+| Technical integration | Machine-to-machine communication | Delimited scopes |
 
-Os perfis são conceituais e precisam ser validados com regras organizacionais.
+These roles are conceptual and must be validated against organizational rules.
 
-## 3. Requisitos funcionais
+## 3. Functional requirements
 
-### Plataforma e identidade
-- RF-PLT-001: autenticar usuários por credenciais válidas.
-- RF-PLT-002: associar usuários a contexto empresarial verificável.
-- RF-PLT-003: consultar dados da empresa corrente conforme autorização.
-- RF-PLT-004: administrar filiais dentro do escopo empresarial.
-- RF-PLT-005: gerir usuários e papéis de forma controlada.
-- RF-PLT-006: registrar eventos relevantes de autenticação e administração.
-- RF-PLT-007: impedir que parâmetros do cliente ampliem o escopo de acesso.
-- RF-PLT-008: desativar identidades sem eliminar indevidamente histórico.
+### Platform and identity
+- FR-PLT-001: authenticate users with valid credentials.
+- FR-PLT-002: associate users with a verifiable company context.
+- FR-PLT-003: query current-company data according to authorization.
+- FR-PLT-004: manage branches within the company scope.
+- FR-PLT-005: manage users and roles in a controlled manner.
+- FR-PLT-006: record relevant authentication and administrative events.
+- FR-PLT-007: prevent client-supplied parameters from expanding access scope.
+- FR-PLT-008: deactivate identities without improperly deleting history.
 
-### Cadastros
-- RF-CAD-001: manter clientes com identificadores e atributos validados.
-- RF-CAD-002: manter fornecedores e dados de relacionamento.
-- RF-CAD-003: manter produtos com unidade de medida e atributos comerciais.
-- RF-CAD-004: manter depósitos vinculados à organização.
-- RF-CAD-005: aplicar unicidade no escopo correto.
-- RF-CAD-006: impedir exclusão indevida de cadastros referenciados.
+### Master data
+- FR-MST-001: maintain customers with validated identifiers and attributes.
+- FR-MST-002: maintain suppliers and relationship data.
+- FR-MST-003: maintain products with units of measure and commercial attributes.
+- FR-MST-004: maintain warehouses associated with the organization.
+- FR-MST-005: enforce uniqueness within the correct scope.
+- FR-MST-006: prevent improper deletion of referenced records.
 
-### Estoque
-- RF-EST-001: registrar entradas, saídas e ajustes autorizados.
-- RF-EST-002: consultar saldo por produto e depósito.
-- RF-EST-003: impedir saída superior ao saldo disponível.
-- RF-EST-004: preservar histórico de movimentos.
-- RF-EST-005: validar produto, depósito, quantidade e empresa.
-- RF-EST-006: corrigir operações por movimento compensatório.
-- RF-EST-007: proteger invariantes contra requisições concorrentes.
+### Inventory
+- FR-INV-001: record authorized receipts, issues, and adjustments.
+- FR-INV-002: query balances by product and warehouse.
+- FR-INV-003: prevent issues greater than the available balance.
+- FR-INV-004: preserve movement history.
+- FR-INV-005: validate product, warehouse, quantity, and company.
+- FR-INV-006: correct operations through compensating movements.
+- FR-INV-007: protect invariants against concurrent requests.
 
-### Compras
-- RF-CMP-001: registrar solicitações de aquisição.
-- RF-CMP-002: associar cotações a fornecedores habilitados.
-- RF-CMP-003: comparar propostas por critérios documentados.
-- RF-CMP-004: controlar aprovação conforme alçada.
-- RF-CMP-005: registrar pedido e recebimento.
-- RF-CMP-006: integrar recebimento ao estoque sem duplicidade.
-- RF-CMP-007: permitir devolução referenciada à operação de origem.
+### Purchasing
+- FR-PUR-001: record procurement requests.
+- FR-PUR-002: associate quotations with eligible suppliers.
+- FR-PUR-003: compare proposals using documented criteria.
+- FR-PUR-004: control approvals according to authorization limits.
+- FR-PUR-005: record purchase orders and receipts.
+- FR-PUR-006: integrate receipts with inventory without duplication.
+- FR-PUR-007: allow returns linked to the source operation.
 
-### Vendas
-- RF-VEN-001: registrar propostas e pedidos.
-- RF-VEN-002: validar cliente e itens do pedido.
-- RF-VEN-003: verificar disponibilidade antes de reservar estoque.
-- RF-VEN-004: controlar estados e transições válidas.
-- RF-VEN-005: integrar faturamento ao financeiro mediante política.
-- RF-VEN-006: registrar cancelamentos e devoluções com rastreabilidade.
+### Sales
+- FR-SAL-001: record quotations and orders.
+- FR-SAL-002: validate customers and order items.
+- FR-SAL-003: check availability before reserving inventory.
+- FR-SAL-004: control valid states and transitions.
+- FR-SAL-005: integrate billing with finance according to policy.
+- FR-SAL-006: record cancellations and returns with traceability.
 
-### Financeiro
-- RF-FIN-001: registrar obrigações a pagar e receber.
-- RF-FIN-002: controlar vencimento, valor, situação e origem.
-- RF-FIN-003: registrar liquidação parcial ou integral.
-- RF-FIN-004: impedir duplicidade de baixa.
-- RF-FIN-005: preservar estornos e ajustes auditáveis.
-- RF-FIN-006: consultar por período, situação e centro de custo autorizado.
+### Finance
+- FR-FIN-001: record accounts payable and receivable.
+- FR-FIN-002: control due dates, amounts, status, and origin.
+- FR-FIN-003: record partial or full settlement.
+- FR-FIN-004: prevent duplicate settlement.
+- FR-FIN-005: preserve auditable reversals and adjustments.
+- FR-FIN-006: query by period, status, and authorized cost center.
 
-### Logística e relatórios
-- RF-LOG-001: organizar remessas e expedições.
-- RF-LOG-002: associar remessas a pedidos e itens de origem.
-- RF-LOG-003: registrar eventos de transporte e entrega.
-- RF-LOG-004: preservar evidências e ocorrências.
-- RF-LOG-005: impedir transições incompatíveis.
-- RF-REL-001: oferecer consultas filtráveis e paginadas.
-- RF-REL-002: apresentar período, unidade e critérios de cálculo.
-- RF-REL-003: respeitar autorização e isolamento empresarial.
-- RF-REL-004: limitar exportações e registrar operações sensíveis.
+### Logistics and reporting
+- FR-LOG-001: organize shipments and dispatches.
+- FR-LOG-002: associate shipments with source orders and items.
+- FR-LOG-003: record transportation and delivery events.
+- FR-LOG-004: preserve evidence and incidents.
+- FR-LOG-005: prevent incompatible state transitions.
+- FR-RPT-001: provide filterable and paginated queries.
+- FR-RPT-002: present period, unit, and calculation criteria.
+- FR-RPT-003: respect authorization and company isolation.
+- FR-RPT-004: limit exports and record sensitive operations.
 
-## 4. Requisitos não funcionais
+## 4. Non-functional requirements
 
-### Segurança
-- RNF-SEG-001: autenticar no servidor todo acesso privado.
-- RNF-SEG-002: negar acesso quando a permissão não puder ser comprovada.
-- RNF-SEG-003: validar escopo empresarial em operações multiempresa.
-- RNF-SEG-004: proteger segredos fora do controle de versão.
-- RNF-SEG-005: não registrar credenciais ou tokens em logs.
-- RNF-SEG-006: tratar falhas sem revelar SQL ou detalhes internos.
+### Security
+- NFR-SEC-001: authenticate every private access on the server.
+- NFR-SEC-002: deny access when permission cannot be proven.
+- NFR-SEC-003: validate company scope in multi-company operations.
+- NFR-SEC-004: protect secrets outside version control.
+- NFR-SEC-005: never log credentials or tokens.
+- NFR-SEC-006: handle failures without revealing SQL or internal details.
 
-### Integridade
-- RNF-DAD-001: aplicar restrições referenciais e de unicidade.
-- RNF-DAD-002: utilizar representação decimal para valores financeiros.
-- RNF-DAD-003: executar operações compostas em transações.
-- RNF-DAD-004: versionar mudanças por migrações.
-- RNF-DAD-005: definir retenção e descarte por categoria de dado.
+### Integrity
+- NFR-DAT-001: enforce referential and uniqueness constraints.
+- NFR-DAT-002: use decimal representation for financial values.
+- NFR-DAT-003: execute composite operations within transactions.
+- NFR-DAT-004: version changes through migrations.
+- NFR-DAT-005: define retention and disposal by data category.
 
-### Desempenho
-- RNF-DES-001: paginar listagens extensas.
-- RNF-DES-002: aplicar índices coerentes com filtros.
-- RNF-DES-003: medir latência em cenários representativos.
-- RNF-DES-004: evitar consultas N+1.
-- RNF-DES-005: estabelecer limites de payload e exportação.
+### Performance
+- NFR-PER-001: paginate large listings.
+- NFR-PER-002: apply indexes consistent with filters.
+- NFR-PER-003: measure latency in representative scenarios.
+- NFR-PER-004: avoid N+1 queries.
+- NFR-PER-005: establish payload and export limits.
 
-Metas de latência e volume devem ser estabelecidas por linha de base e cenário de carga, não por números arbitrários.
+Latency and volume targets must be established from a baseline and load scenario, not arbitrary numbers.
 
-### Manutenibilidade e acessibilidade
-- RNF-MAN-001: separar transporte, aplicação, domínio e infraestrutura.
-- RNF-MAN-002: documentar contratos e decisões relevantes.
-- RNF-MAN-003: automatizar estilo, testes e compilação.
-- RNF-MAN-004: evitar dependências cíclicas.
-- RNF-ACE-001: permitir navegação por teclado nas jornadas principais.
-- RNF-ACE-002: associar rótulos e validações aos campos.
-- RNF-ACE-003: comunicar estados sem depender somente de cor.
-- RNF-ACE-004: manter hierarquia semântica e contraste adequado.
+### Maintainability and accessibility
+- NFR-MAI-001: separate transport, application, domain, and infrastructure.
+- NFR-MAI-002: document contracts and relevant decisions.
+- NFR-MAI-003: automate style checks, tests, and builds.
+- NFR-MAI-004: avoid cyclic dependencies.
+- NFR-ACC-001: support keyboard navigation in primary journeys.
+- NFR-ACC-002: associate labels and validation with fields.
+- NFR-ACC-003: communicate states without relying on color alone.
+- NFR-ACC-004: maintain semantic hierarchy and adequate contrast.
 
-## 5. Regras transversais
+## 5. Cross-cutting rules
 
-1. Operações empresariais não podem confiar somente no identificador de empresa recebido do navegador.
-2. Entidades transacionais devem preservar referência à origem.
-3. Alterações de saldo devem possuir trilha de movimentos.
-4. Operações financeiras devem preservar histórico de liquidação e estorno.
-5. Transições de estado devem ser explícitas e validadas no servidor.
-6. Registros referenciados não devem ser removidos sem análise de integridade.
-7. Datas, moedas, unidades e arredondamentos devem ter semântica definida.
-8. Operações repetidas devem possuir proteção contra duplicidade quando houver risco de reenvio.
+1. Business operations must not rely solely on a company identifier received from the browser.
+2. Transactional entities must preserve a reference to their origin.
+3. Balance changes must have a movement trail.
+4. Financial operations must preserve settlement and reversal history.
+5. State transitions must be explicit and validated on the server.
+6. Referenced records must not be removed without integrity analysis.
+7. Dates, currencies, units, and rounding must have defined semantics.
+8. Repeated operations must be protected against duplication when retries are possible.
 
-## 6. Critérios de aceite e rastreabilidade
+## 6. Acceptance criteria and traceability
 
-Cada história deve possuir critérios observáveis no formato dado/quando/então, incluindo fluxo principal, validações, autorização, limites empresariais, erros esperados, efeitos persistidos e auditoria.
+Each story must have observable given/when/then criteria, including the main flow, validations, authorization, company boundaries, expected errors, persisted effects, and auditing.
 
-| Requisito | Artefato | Verificação mínima |
+| Requirement | Artifact | Minimum verification |
 |---|---|---|
-| Identidade | Rotas e serviços | Credenciais e expiração |
-| Isolamento | Dependências e consultas | Testes cruzados |
-| Estoque | Serviço e movimentos | Saldo e concorrência |
-| Financeiro | Serviços e modelos | Valor, baixa e estorno |
-| API | Schemas e rotas | Contrato HTTP |
-| Interface | Páginas e serviços | Interação e compilação |
+| Identity | Routes and services | Credentials and expiration |
+| Isolation | Dependencies and queries | Cross-company tests |
+| Inventory | Service and movements | Balance and concurrency |
+| Finance | Services and models | Amount, settlement, and reversal |
+| API | Schemas and routes | HTTP contract |
+| Interface | Pages and services | Interaction and build |
 
-A matriz deve ser atualizada com caminhos reais e identificadores de testes conforme cada requisito for implementado.
+The matrix must be updated with actual paths and test identifiers as each requirement is implemented.
 
-## 7. Gestão de mudanças
+## 7. Change management
 
-Mudanças devem registrar motivação, impacto, dependências, risco, compatibilidade e plano de validação. Requisitos obsoletos devem ser marcados como substituídos ou descontinuados, com referência ao sucessor.
+Changes must record motivation, impact, dependencies, risk, compatibility, and validation plan. Obsolete requirements must be marked as superseded or discontinued, with a reference to their successor.
