@@ -1,204 +1,204 @@
-# política e guia de acessibilidade — cs-erp
+# Política e guia de acessibilidade — cs-erp
 
-## 1. compromisso e abrangência
+## 1. Compromisso e abrangência
 
-o cs-erp busca oferecer uma aplicação que possa ser compreendida e utilizada por pessoas com diferentes capacidades, dispositivos, tecnologias assistivas e formas de interação.
+O cs-erp busca oferecer uma aplicação que possa ser compreendida e utilizada por pessoas com diferentes capacidades, dispositivos, tecnologias assistivas e formas de interação.
 
-a acessibilidade deve fazer parte do planejamento, design, implementação, testes e manutenção. não deve ser tratada apenas como uma etapa visual ou como uma verificação automática antes da publicação.
+A acessibilidade deve fazer parte do planejamento, design, implementação, testes e manutenção. Não deve ser tratada apenas como uma etapa visual ou como uma verificação automática antes da publicação.
 
-este documento define objetivos e critérios de trabalho. sua existência não significa que todas as páginas tenham sido auditadas nem que o sistema esteja integralmente em conformidade com wcag, emag ou qualquer certificação.
+Este documento define objetivos e critérios de trabalho. Sua existência não significa que todas as páginas tenham sido auditadas nem que o sistema esteja integralmente em conformidade com wcag, emag ou qualquer certificação.
 
-## 2. objetivos de acessibilidade
+## 2. Objetivos de acessibilidade
 
-a interface deve procurar:
+A interface deve procurar:
 
-- permitir navegação sem depender exclusivamente de mouse;
-- apresentar estrutura semântica compreensível;
-- oferecer nomes e instruções claras para controles;
-- manter foco visível e previsível;
-- comunicar erros e resultados de forma perceptível;
-- não utilizar cor, som ou movimento como único meio de transmitir informação;
-- permitir ampliação e leitura sem perda desnecessária de conteúdo;
-- respeitar preferências de interação e redução de movimento;
-- funcionar de forma consistente em diferentes tamanhos de tela;
-- reduzir esforço cognitivo em tarefas administrativas frequentes.
+- Permitir navegação sem depender exclusivamente de mouse;
+- Apresentar estrutura semântica compreensível;
+- Oferecer nomes e instruções claras para controles;
+- Manter foco visível e previsível;
+- Comunicar erros e resultados de forma perceptível;
+- Não utilizar cor, som ou movimento como único meio de transmitir informação;
+- Permitir ampliação e leitura sem perda desnecessária de conteúdo;
+- Respeitar preferências de interação e redução de movimento;
+- Funcionar de forma consistente em diferentes tamanhos de tela;
+- Reduzir esforço cognitivo em tarefas administrativas frequentes.
 
-## 3. referências e critérios
+## 3. Referências e critérios
 
-como referências para projeto e avaliação, considere:
+Como referências para projeto e avaliação, considere:
 
-- diretrizes de acessibilidade para conteúdo web (wcag), na versão aplicável;
-- documentação de acessibilidade do w3c;
-- padrões semânticos do html;
-- orientações de acessibilidade das plataformas e dos navegadores;
-- requisitos legais aplicáveis ao contexto de implantação.
+- Diretrizes de acessibilidade para conteúdo web (wcag), na versão aplicável;
+- Documentação de acessibilidade do w3c;
+- Padrões semânticos do html;
+- Orientações de acessibilidade das plataformas e dos navegadores;
+- Requisitos legais aplicáveis ao contexto de implantação.
 
-a seleção de critérios deve considerar tecnologia, público e contexto real de uso. não declare conformidade com um padrão sem realizar avaliação apropriada e documentada.
+A seleção de critérios deve considerar tecnologia, público e contexto real de uso. Não declare conformidade com um padrão sem realizar avaliação apropriada e documentada.
 
-## 4. estrutura semântica
+## 4. Estrutura semântica
 
-- utilize elementos html conforme sua finalidade;
-- organize títulos em hierarquia lógica;
-- identifique as regiões principais da página;
-- prefira botões para ações e links para navegação;
-- associe campos a rótulos programáticos;
-- agrupe controles relacionados com estruturas semânticas;
-- evite elementos interativos aninhados de maneira inválida;
-- forneça nomes acessíveis para controles cujo texto visual seja insuficiente;
-- utilize atributos aria somente quando necessário e de forma compatível com a semântica nativa.
+- Utilize elementos html conforme sua finalidade;
+- Organize títulos em hierarquia lógica;
+- Identifique as regiões principais da página;
+- Prefira botões para ações e links para navegação;
+- Associe campos a rótulos programáticos;
+- Agrupe controles relacionados com estruturas semânticas;
+- Evite elementos interativos aninhados de maneira inválida;
+- Forneça nomes acessíveis para controles cujo texto visual seja insuficiente;
+- Utilize atributos aria somente quando necessário e de forma compatível com a semântica nativa.
 
-a estrutura deve permitir que tecnologias assistivas identifiquem a organização e a finalidade dos elementos.
+A estrutura deve permitir que tecnologias assistivas identifiquem a organização e a finalidade dos elementos.
 
-## 5. teclado e foco
+## 5. Teclado e foco
 
-toda funcionalidade essencial deve poder ser operada por teclado, sem exigir movimentos precisos de ponteiro.
+Toda funcionalidade essencial deve poder ser operada por teclado, sem exigir movimentos precisos de ponteiro.
 
-critérios de revisão:
+Critérios de revisão:
 
-- a ordem de tabulação acompanha a sequência lógica do conteúdo;
-- controles interativos recebem foco de maneira previsível;
-- o indicador de foco é claramente visível;
-- não existem armadilhas de teclado;
-- menus, diálogos e componentes compostos possuem comportamento previsível;
-- ao abrir um diálogo, o foco é encaminhado adequadamente;
-- ao fechar um diálogo, o foco retorna ao contexto apropriado;
-- atalhos não conflitam com recursos do navegador ou tecnologias assistivas;
-- ações importantes não dependem exclusivamente de arrastar e soltar.
+- A ordem de tabulação acompanha a sequência lógica do conteúdo;
+- Controles interativos recebem foco de maneira previsível;
+- O indicador de foco é claramente visível;
+- Não existem armadilhas de teclado;
+- Menus, diálogos e componentes compostos possuem comportamento previsível;
+- Ao abrir um diálogo, o foco é encaminhado adequadamente;
+- Ao fechar um diálogo, o foco retorna ao contexto apropriado;
+- Atalhos não conflitam com recursos do navegador ou tecnologias assistivas;
+- Ações importantes não dependem exclusivamente de arrastar e soltar.
 
-não remova o contorno de foco sem oferecer alternativa visual equivalente.
+Não remova o contorno de foco sem oferecer alternativa visual equivalente.
 
-## 6. formulários e validação
+## 6. Formulários e validação
 
-formulários são parte central de um sistema de gestão e devem ser especialmente claros.
+Formulários são parte central de um sistema de gestão e devem ser especialmente claros.
 
-- todo campo deve possuir rótulo identificável;
-- instruções devem aparecer antes ou junto do campo relevante;
-- campos obrigatórios devem ser indicados por texto ou recurso acessível, não apenas por cor;
-- formatos esperados devem ser explicados;
-- erros devem identificar o campo e orientar como corrigi-lo;
-- mensagens de validação devem ser associadas programaticamente ao controle;
-- valores válidos devem ser preservados após erros, sempre que seguro;
-- campos com dados sensíveis devem explicar sua finalidade e tratamento;
-- confirmações devem ser utilizadas em ações irreversíveis ou de impacto significativo.
+- Todo campo deve possuir rótulo identificável;
+- Instruções devem aparecer antes ou junto do campo relevante;
+- Campos obrigatórios devem ser indicados por texto ou recurso acessível, não apenas por cor;
+- Formatos esperados devem ser explicados;
+- Erros devem identificar o campo e orientar como corrigi-lo;
+- Mensagens de validação devem ser associadas programaticamente ao controle;
+- Valores válidos devem ser preservados após erros, sempre que seguro;
+- Campos com dados sensíveis devem explicar sua finalidade e tratamento;
+- Confirmações devem ser utilizadas em ações irreversíveis ou de impacto significativo.
 
-evite apresentar somente uma mensagem genérica no topo quando for possível indicar o campo específico que precisa de correção.
+Evite apresentar somente uma mensagem genérica no topo quando for possível indicar o campo específico que precisa de correção.
 
-## 7. texto, leitura e compreensão
+## 7. Texto, leitura e compreensão
 
-- utilize linguagem direta e frases objetivas;
-- explique siglas e termos específicos quando necessário;
-- evite instruções que dependam apenas de posição, cor ou aparência;
-- mantenha contraste suficiente entre texto e fundo;
-- divida conteúdos extensos em seções compreensíveis;
-- utilize títulos descritivos e listas para organizar procedimentos;
-- dê nomes consistentes a ações equivalentes;
-- informe as consequências de operações importantes antes da confirmação.
+- Utilize linguagem direta e frases objetivas;
+- Explique siglas e termos específicos quando necessário;
+- Evite instruções que dependam apenas de posição, cor ou aparência;
+- Mantenha contraste suficiente entre texto e fundo;
+- Divida conteúdos extensos em seções compreensíveis;
+- Utilize títulos descritivos e listas para organizar procedimentos;
+- Dê nomes consistentes a ações equivalentes;
+- Informe as consequências de operações importantes antes da confirmação.
 
-a clareza é especialmente importante em operações financeiras, estoque, cadastros e processos que podem alterar dados.
+A clareza é especialmente importante em operações financeiras, estoque, cadastros e processos que podem alterar dados.
 
-## 8. cores, contraste e informação visual
+## 8. Cores, contraste e informação visual
 
-- não utilize apenas cor para indicar sucesso, erro, alerta ou estado;
-- combine cores com texto, ícones identificados ou outros sinais;
-- verifique o contraste de textos, ícones essenciais, bordas e estados de foco;
-- não utilize imagens de texto quando texto real for possível;
-- garanta que gráficos tenham título, legenda e alternativa textual adequada;
-- não dependa exclusivamente de gráficos para comunicar valores ou tendências;
-- diferencie estados de controles de forma perceptível.
+- Não utilize apenas cor para indicar sucesso, erro, alerta ou estado;
+- Combine cores com texto, ícones identificados ou outros sinais;
+- Verifique o contraste de textos, ícones essenciais, bordas e estados de foco;
+- Não utilize imagens de texto quando texto real for possível;
+- Garanta que gráficos tenham título, legenda e alternativa textual adequada;
+- Não dependa exclusivamente de gráficos para comunicar valores ou tendências;
+- Diferencie estados de controles de forma perceptível.
 
-a avaliação de contraste deve considerar texto normal, texto ampliado e componentes gráficos relevantes, conforme o critério de referência adotado.
+A avaliação de contraste deve considerar texto normal, texto ampliado e componentes gráficos relevantes, conforme o critério de referência adotado.
 
-## 9. imagens, ícones e mídia
+## 9. Imagens, ícones e mídia
 
-- imagens informativas devem possuir texto alternativo que comunique sua finalidade;
-- imagens decorativas devem ser ignoradas por tecnologias assistivas;
-- ícones que executam ações precisam de nome acessível;
-- não utilize símbolos isolados como único rótulo de uma ação importante;
-- vídeos e áudios devem considerar legendas, transcrições ou alternativas apropriadas;
-- conteúdo visual complexo, como gráficos, deve possuir explicação textual ou dados acessíveis.
+- Imagens informativas devem possuir texto alternativo que comunique sua finalidade;
+- Imagens decorativas devem ser ignoradas por tecnologias assistivas;
+- Ícones que executam ações precisam de nome acessível;
+- Não utilize símbolos isolados como único rótulo de uma ação importante;
+- Vídeos e áudios devem considerar legendas, transcrições ou alternativas apropriadas;
+- Conteúdo visual complexo, como gráficos, deve possuir explicação textual ou dados acessíveis.
 
-o texto alternativo não deve repetir informação desnecessária nem inventar detalhes que a imagem não apresenta.
+O texto alternativo não deve repetir informação desnecessária nem inventar detalhes que a imagem não apresenta.
 
-## 10. tabelas, listas e dados empresariais
+## 10. Tabelas, listas e dados empresariais
 
-tabelas devem possuir cabeçalhos identificáveis e relações claras entre linhas e colunas. não utilize tabelas apenas para organizar o layout.
+Tabelas devem possuir cabeçalhos identificáveis e relações claras entre linhas e colunas. Não utilize tabelas apenas para organizar o layout.
 
-em tabelas extensas:
+Em tabelas extensas:
 
-- mantenha títulos e cabeçalhos compreensíveis;
-- identifique a finalidade das ações por linha;
-- não dependa exclusivamente da posição para explicar o conteúdo;
-- permita navegação e leitura em telas menores;
-- ofereça alternativa de consulta quando a estrutura tabular for inadequada.
+- Mantenha títulos e cabeçalhos compreensíveis;
+- Identifique a finalidade das ações por linha;
+- Não dependa exclusivamente da posição para explicar o conteúdo;
+- Permita navegação e leitura em telas menores;
+- Ofereça alternativa de consulta quando a estrutura tabular for inadequada.
 
-listas, filtros e resultados devem comunicar quantidade, estado e contexto. paginação e filtros precisam de rótulos compreensíveis.
+Listas, filtros e resultados devem comunicar quantidade, estado e contexto. Paginação e filtros precisam de rótulos compreensíveis.
 
-## 11. movimento, tempo e notificações
+## 11. Movimento, tempo e notificações
 
-- evite animações que não acrescentem informação;
-- respeite preferências de redução de movimento quando aplicável;
-- não utilize flashes ou efeitos que possam causar desconforto;
-- não imponha limites de tempo sem necessidade operacional;
-- quando um limite for inevitável, informe sua existência e suas consequências;
-- mensagens dinâmicas importantes devem ser anunciadas de forma apropriada;
-- notificações não devem interromper continuamente as tarefas.
+- Evite animações que não acrescentem informação;
+- Respeite preferências de redução de movimento quando aplicável;
+- Não utilize flashes ou efeitos que possam causar desconforto;
+- Não imponha limites de tempo sem necessidade operacional;
+- Quando um limite for inevitável, informe sua existência e suas consequências;
+- Mensagens dinâmicas importantes devem ser anunciadas de forma apropriada;
+- Notificações não devem interromper continuamente as tarefas.
 
-## 12. responsividade e ampliação
+## 12. Responsividade e ampliação
 
-a aplicação deve ser revisada em diferentes larguras de tela e níveis de ampliação. conteúdo essencial não deve desaparecer apenas porque a tela é estreita.
+A aplicação deve ser revisada em diferentes larguras de tela e níveis de ampliação. Conteúdo essencial não deve desaparecer apenas porque a tela é estreita.
 
-verifique:
+Verifique:
 
-- leitura sem rolagem horizontal desnecessária;
-- controles com tamanho e espaçamento adequados;
-- campos e botões sem sobreposição;
-- navegação móvel consistente;
-- conteúdo disponível após ampliação;
-- diálogos operáveis em telas menores;
-- tabelas e painéis com alternativas de apresentação.
+- Leitura sem rolagem horizontal desnecessária;
+- Controles com tamanho e espaçamento adequados;
+- Campos e botões sem sobreposição;
+- Navegação móvel consistente;
+- Conteúdo disponível após ampliação;
+- Diálogos operáveis em telas menores;
+- Tabelas e painéis com alternativas de apresentação.
 
-## 13. componentes reutilizáveis
+## 13. Componentes reutilizáveis
 
-componentes compartilhados devem oferecer comportamento acessível por padrão. ao criar ou alterar um componente, documente:
+Componentes compartilhados devem oferecer comportamento acessível por padrão. Ao criar ou alterar um componente, documente:
 
-- finalidade e contexto de uso;
-- nome acessível esperado;
-- comportamento de teclado;
-- estados de foco, desabilitado, carregamento e erro;
-- relação entre rótulos e conteúdo;
-- uso de aria, quando necessário;
-- limitações conhecidas.
+- Finalidade e contexto de uso;
+- Nome acessível esperado;
+- Comportamento de teclado;
+- Estados de foco, desabilitado, carregamento e erro;
+- Relação entre rótulos e conteúdo;
+- Uso de aria, quando necessário;
+- Limitações conhecidas.
 
-mudanças em componentes compartilhados devem incluir testes representativos, pois podem afetar diversas telas.
+Mudanças em componentes compartilhados devem incluir testes representativos, pois podem afetar diversas telas.
 
-## 14. testes e validação
+## 14. Testes e validação
 
-a avaliação deve combinar verificações automatizadas e manuais.
+A avaliação deve combinar verificações automatizadas e manuais.
 
-### verificações automatizadas
+### Verificações automatizadas
 
-- análise de estrutura e atributos;
-- identificação de campos sem rótulo;
-- detecção de problemas comuns de contraste;
-- inspeção de nomes acessíveis;
-- análise de elementos interativos inválidos.
+- Análise de estrutura e atributos;
+- Identificação de campos sem rótulo;
+- Detecção de problemas comuns de contraste;
+- Inspeção de nomes acessíveis;
+- Análise de elementos interativos inválidos.
 
-### verificações manuais
+### Verificações manuais
 
-- navegar por teclado do início ao fim;
-- observar o foco em menus, formulários e diálogos;
-- testar ampliação e redimensionamento;
-- verificar mensagens de erro e sucesso;
-- revisar textos alternativos;
-- avaliar leitura de tabelas e gráficos;
-- utilizar leitores de tela quando disponíveis;
-- validar fluxos completos, não somente componentes isolados.
+- Navegar por teclado do início ao fim;
+- Observar o foco em menus, formulários e diálogos;
+- Testar ampliação e redimensionamento;
+- Verificar mensagens de erro e sucesso;
+- Revisar textos alternativos;
+- Avaliar leitura de tabelas e gráficos;
+- Utilizar leitores de tela quando disponíveis;
+- Validar fluxos completos, não somente componentes isolados.
 
-ferramentas automáticas não detectam todos os problemas e não substituem avaliações com pessoas e tecnologias assistivas.
+Ferramentas automáticas não detectam todos os problemas e não substituem avaliações com pessoas e tecnologias assistivas.
 
-## 15. checklist para pull requests
+## 15. Checklist para pull requests
 
-antes de concluir uma alteração de interface, considere:
+Antes de concluir uma alteração de interface, considere:
 
 - [ ] elementos semânticos adequados;
 - [ ] títulos e regiões organizados;
@@ -213,40 +213,40 @@ antes de concluir uma alteração de interface, considere:
 - [ ] movimento e notificações avaliados;
 - [ ] testes automatizados e manuais registrados.
 
-aplique o checklist conforme o escopo. itens não aplicáveis podem ser justificados na descrição da pull request.
+Aplique o checklist conforme o escopo. Itens não aplicáveis podem ser justificados na descrição da pull request.
 
-## 16. como relatar uma barreira
+## 16. Como relatar uma barreira
 
-ao identificar um problema de acessibilidade, abra uma issue sem incluir dados pessoais ou informações confidenciais. informe:
+Ao identificar um problema de acessibilidade, abra uma issue sem incluir dados pessoais ou informações confidenciais. Informe:
 
-1. página ou componente afetado;
-2. tarefa que estava tentando realizar;
-3. passos para reproduzir;
-4. comportamento observado;
-5. comportamento esperado;
-6. navegador, dispositivo e tecnologia assistiva, se relevantes;
-7. impacto na conclusão da tarefa.
+1. Página ou componente afetado;
+2. Tarefa que estava tentando realizar;
+3. Passos para reproduzir;
+4. Comportamento observado;
+5. Comportamento esperado;
+6. Navegador, dispositivo e tecnologia assistiva, se relevantes;
+7. Impacto na conclusão da tarefa.
 
-se o problema envolver dados sensíveis ou uma vulnerabilidade, utilize o canal privado correspondente.
+Se o problema envolver dados sensíveis ou uma vulnerabilidade, utilize o canal privado correspondente.
 
-## 17. priorização de correções
+## 17. Priorização de correções
 
-considere prioritárias as barreiras que:
+Considere prioritárias as barreiras que:
 
-- impedem acesso a funções essenciais;
-- bloqueiam autenticação ou envio de formulários;
-- impedem operação por teclado;
-- ocultam mensagens críticas;
-- provocam perda de dados ou ações involuntárias;
-- afetam amplamente componentes compartilhados.
+- Impedem acesso a funções essenciais;
+- Bloqueiam autenticação ou envio de formulários;
+- Impedem operação por teclado;
+- Ocultam mensagens críticas;
+- Provocam perda de dados ou ações involuntárias;
+- Afetam amplamente componentes compartilhados.
 
-a prioridade deve considerar severidade, quantidade de pessoas afetadas, frequência da tarefa e existência de alternativa acessível.
+A prioridade deve considerar severidade, quantidade de pessoas afetadas, frequência da tarefa e existência de alternativa acessível.
 
-## 18. estado e evolução
+## 18. Estado e evolução
 
-este guia representa critérios de desenvolvimento, não um relatório de conformidade. a situação de cada tela deve ser verificada por testes e revisões reais. problemas conhecidos devem ser registrados e acompanhados até sua resolução.
+Este guia representa critérios de desenvolvimento, não um relatório de conformidade. A situação de cada tela deve ser verificada por testes e revisões reais. Problemas conhecidos devem ser registrados e acompanhados até sua resolução.
 
-contribuições para ampliar esta política são bem-vindas. consulte [CONTRIBUTING.md](CONTRIBUTING.md) e siga o [código de conduta](CODE_OF_CONDUCT.md).
+Contribuições para ampliar esta política são bem-vindas. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e siga o [código de conduta](CODE_OF_CONDUCT.md).
 
 ---
 **projeto:** [wendellsantoss/cs-erp](https://github.com/WendellSantoss/cs-erp)  
