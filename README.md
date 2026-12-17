@@ -45,19 +45,14 @@ A interface apresenta a área de acesso e o painel administrativo responsivo.
 cs-erp/
 ├── backend/
 │   ├── app/
-│   │   ├── api/routes/          # Saúde, autenticação, plataforma e cadastros
-│   │   ├── core/                # Configuração, segurança e dependências
-│   │   ├── db/                  # Base e sessões
+│   │   ├── api/routes/
+│   │   ├── core/
+│   │   ├── db/
 │   │   └── modules/
-│   │       ├── platform/        # Empresas, filiais, usuários e auditoria
-│   │       └── business/        # Clientes, fornecedores, produtos e estoque
-│   ├── alembic/                 # Migrações versionadas
-│   ├── scripts/                 # Comandos administrativos
+│   ├── alembic/
+│   ├── scripts/
 │   └── tests/
 ├── frontend/src/
-│   ├── app/
-│   ├── services/
-│   └── styles/
 ├── database/
 ├── deploy/
 ├── docs/
@@ -72,6 +67,17 @@ cs-erp/
 5. Indústria: estruturas de produto, ordens e apontamentos de produção.
 6. Operações: equipes, ativos, manutenção e tarefas.
 7. Relatórios e indicadores com controle de acesso.
+
+## Releases e imagens Docker
+
+O projeto possui automação para construir e publicar as imagens do backend e frontend no GitHub Container Registry (GHCR), além de gerar GitHub Releases quando uma tag `v*` é enviada.
+
+- [Histórico de versões](CHANGELOG.md)
+- [Guia de Releases e Packages](docs/RELEASES-E-PACKAGES.md)
+- [Releases do projeto](https://github.com/WendellSantoss/cs-erp/releases)
+- [Packages do projeto](https://github.com/users/WendellSantoss/packages?repo_name=cs-erp)
+
+As imagens são publicadas em `ghcr.io/wendellsantoss/cs-erp-backend` e `ghcr.io/wendellsantoss/cs-erp-frontend`. Consulte o guia antes de criar uma tag. O fluxo de publicação é executado após o merge na branch principal e em tags de versão.
 
 ## Instalação e documentação
 - [Instalação e execução](docs/SETUP.md)
