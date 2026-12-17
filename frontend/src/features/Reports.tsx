@@ -14,6 +14,8 @@ const moduleLabels: Record<string, string> = {
   administracao: "Administration", financeiro: "Finance", ativos: "Assets", operacoes: "Operations"
 };
 
+const statusLabels: Record<string, string> = { aberto: "Open", pendente: "Pending", aprovado: "Approved", concluido: "Completed", cancelado: "Cancelled", rascunho: "Draft", pago: "Paid", recebido: "Received" };
+
 const formatCurrency = (value: string | number) =>
   Number(value).toLocaleString("en-US", { style: "currency", currency: "BRL" });
 
@@ -48,7 +50,7 @@ export default function ReportsPanel() {
   const documentRows = (summary?.documentos_por_modulo_situacao || []).filter(item =>
     (moduleFilter === "all" || item.modulo === moduleFilter) &&
     (statusFilter === "all" || item.situacao === statusFilter) &&
-    `${item.modulo} ${item.situacao}`.toLocaleLowerCase("en-US").includes(search.toLocaleLowerCase("en-US"))
+    `${moduleLabels[item.modulo] || item.modulo} ${statusLabels[item.situacao] || item.situacao}`.toLocaleLowerCase("en-US").includes(search.toLocaleLowerCase("en-US"))
   );
   const totalDocumentValue = (summary?.documentos_por_modulo_situacao || [])
     .reduce((total, item) => total + Number(item.valor || 0), 0);
@@ -103,7 +105,7 @@ export default function ReportsPanel() {
               </div>
             </div>
             {documentRows.length ? <div className="data-table"><table><thead><tr><th>Module</th><th>Status</th><th>Qty.</th><th>Amount</th></tr></thead><tbody>
-              {documentRows.map((item, index) => <tr key={`${item.modulo}-${item.situacao}-${index}`}><td>{moduleLabels[item.modulo] || item.modulo}</td><td>{item.situacao}</td><td>{item.quantidade}</td><td>{formatCurrency(item.valor)}</td></tr>)}
+              {documentRows.map((item, index) => <tr key={`${item.modulo}-${item.situacao}-${index}`}><td>{moduleLabels[item.modulo] || item.modulo}</td><td>{statusLabels[item.situacao] || item.situacao}</td><td>{item.quantidade}</td><td>{formatCurrency(item.valor)}</td></tr>)}
             </tbody></table></div> : <p className="empty-state">No documents match the selected filters.</p>}
           </article>
         </div>
