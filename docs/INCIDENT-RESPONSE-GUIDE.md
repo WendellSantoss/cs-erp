@@ -1,64 +1,66 @@
-# Plano de resposta a incidentes de segurança
+# Security Incident Response Plan
 
-## Objetivo
+## Purpose
 
-Orientar a resposta inicial a incidentes que afetem confidencialidade, integridade ou disponibilidade do CS-ERP. O procedimento deve ser adaptado à infraestrutura e às responsabilidades de cada implantação e não substitui obrigações legais ou avaliação especializada.
+Guide the initial response to incidents affecting CS-ERP confidentiality, integrity, or availability. The procedure must be adapted to the infrastructure and responsibilities of each deployment and does not replace legal obligations or specialist assessment.
 
-## 1. Preparação
-- Definir responsáveis técnicos e substitutos.
-- Manter inventário de aplicações, bancos, integrações e ambientes.
-- Proteger acessos administrativos com menor privilégio.
-- Manter backups isolados e testar restauração.
-- Definir canal privado de comunicação e contatos de escalonamento.
+## 1. Preparation
+- Define technical owners and backups.
+- Maintain an inventory of applications, databases, integrations, and environments.
+- Protect administrative access using least privilege.
+- Keep isolated backups and test restoration.
+- Define a private communication channel and escalation contacts.
 
-## 2. Identificação e registro
-- Registrar horário de detecção e ambiente afetado.
-- Preservar logs e evidências originais com acesso restrito.
-- Registrar sintomas, serviços envolvidos e impacto observado.
-- Não inserir segredos ou dados pessoais em tickets comuns.
-- Não apagar evidências nem reiniciar serviços sem avaliar o impacto na investigação.
+## 2. Identification and recording
+- Record detection time and affected environment.
+- Preserve original logs and evidence with restricted access.
+- Record symptoms, involved services, and observed impact.
+- Do not include secrets or personal data in regular tickets.
+- Do not delete evidence or restart services without assessing the impact on the investigation.
 
-## 3. Classificação
-Avaliar alcance, duração, possibilidade de exploração, dados afetados e impacto operacional. Classificar a gravidade e indicar um responsável pelo acompanhamento.
+## 3. Classification
 
-## 4. Contenção
-- Restringir credenciais ou integrações comprometidas.
-- Isolar componentes afetados quando necessário.
-- Bloquear acessos indevidos sem destruir evidências.
-- Avaliar a suspensão temporária de funcionalidades.
-- Não executar ações destrutivas sem confirmar escopo e autorização.
+Assess scope, duration, exploitability, affected data, and operational impact. Classify severity and assign an owner to coordinate the response.
 
-## 5. Erradicação e recuperação
-- Corrigir a causa raiz e revisar configurações relacionadas.
-- Rotacionar segredos potencialmente expostos.
-- Restaurar dados somente de backup validado.
-- Aplicar migrações e atualizações de forma controlada.
-- Executar testes de regressão, autorização e integridade.
-- Monitorar o ambiente após a retomada.
+## 4. Containment
+- Restrict compromised credentials or integrations.
+- Isolate affected components when necessary.
+- Block unauthorized access without destroying evidence.
+- Assess temporary suspension of features.
+- Do not perform destructive actions without confirming scope and authorization.
 
-## 6. Comunicação
-Comunicar fatos confirmados, impacto conhecido, medidas tomadas e próximos passos. Evitar especulação. Avaliar com responsáveis legais e de privacidade eventuais obrigações de comunicação a titulares ou autoridades.
+## 5. Eradication and recovery
+- Fix the root cause and review related configuration.
+- Rotate potentially exposed secrets.
+- Restore data only from a validated backup.
+- Apply migrations and updates in a controlled manner.
+- Run regression, authorization, and integrity tests.
+- Monitor the environment after service restoration.
 
-## 7. Pós-incidente
-- Elaborar linha do tempo.
-- Documentar causa raiz e fatores contribuintes.
-- Registrar ações corretivas com responsáveis.
-- Criar testes que impeçam recorrência.
-- Atualizar procedimentos operacionais.
+## 6. Communication
 
-## Registro mínimo
+Communicate confirmed facts, known impact, actions taken, and next steps. Avoid speculation. Consult legal and privacy owners about any obligations to notify data subjects or authorities.
 
-| Campo | Informação |
+## 7. Post-incident review
+- Prepare a timeline.
+- Document the root cause and contributing factors.
+- Record corrective actions and owners.
+- Create tests that prevent recurrence.
+- Update operational procedures.
+
+## Minimum incident record
+
+| Field | Information |
 |---|---|
-| Identificador | Código interno do incidente |
-| Detectado em | Data e hora com fuso |
-| Ambiente | Desenvolvimento, homologação ou produção |
-| Serviços afetados | Componentes envolvidos |
-| Severidade | Crítica, alta, média ou baixa |
-| Responsável | Pessoa designada |
-| Impacto confirmado | Fatos verificados |
-| Contenção | Ações e horários |
-| Recuperação | Evidências de validação |
-| Acompanhamento | Pendências e prazos |
+| Identifier | Internal incident code |
+| Detected at | Date and time with time zone |
+| Environment | Development, staging, or production |
+| Affected services | Involved components |
+| Severity | Critical, high, medium, or low |
+| Owner | Assigned person |
+| Confirmed impact | Verified facts |
+| Containment | Actions and timestamps |
+| Recovery | Validation evidence |
+| Follow-up | Open items and deadlines |
 
-Não realize testes intrusivos em sistemas de terceiros sem autorização. Não compartilhe dumps, tokens, credenciais ou dados pessoais em canais públicos.
+Do not perform intrusive tests against third-party systems without authorization. Do not share dumps, tokens, credentials, or personal data in public channels.
