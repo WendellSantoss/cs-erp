@@ -2,7 +2,7 @@ from datetime import date,datetime
 from decimal import Decimal
 from fastapi import APIRouter,Depends,HTTPException,Query,Request,Response
 from pydantic import BaseModel,ConfigDict,Field
-from sqlalchemy import func
+from sqlalchemy import func,or_
 from sqlalchemy.orm import Session
 from app.core.dependencies import get_current_user,require_roles
 from app.db.session import get_db
@@ -43,18 +43,37 @@ def check(module):
 def audit(db,u,req,action,resource,rid,details):
  record_audit(db,company_id=u.company_id,user_id=u.id,action=action,resource=resource,resource_id=str(rid),details=details,ip_address=req.client.host if req.client else None)
 @router.get("/records",response_model=list[RecordOut])
-def records(module:str=Query(...),entity:str|None=None,user:User=Depends(get_current_user),db:Session=Depends(get_db)):
+def records(module:str=Query(...),entity:str|None=None,status:str|None=None,
+            search:str|None=Query(default=None,max_length=120),
+            limit:int=Query(default=100,ge=1,le=500),offset:int=Query(default=0,ge=0),
+            user:User=Depends(get_current_user),db:Session=Depends(get_db)):
  check(module);q=db.query(ERPRecord).filter_by(company_id=user.company_id,module=module)
  if entity:q=q.filter_by(entity=entity)
- return q.order_by(ERPRecord.updated_at.desc()).limit(500).all()
+ if status:q=q.filter(ERPRecord.status==status)
+ if search:
+  term=f"%{search.strip()}%"
+  q=q.filter(or_(ERPRecord.code.ilike(term),ERPRecord.name.ilike(term),ERPRecord.description.ilike(term),ERPRecord.entity.ilike(term)))
+ return q.order_by(ERPRecord.updated_at.desc(),ERPRecord.id.desc()).offset(offset).limit(limit).all()
 @router.post("/records",response_model=RecordOut,status_code=201)
 def create_record(p:RecordIn,req:Request,user:User=Depends(require_roles("administrador","operador","estoque","compras","comercial","financeiro","agricultura","industria","rh")),db:Session=Depends(get_db)):
  check(p.module);x=ERPRecord(company_id=user.company_id,created_by=user.id,**p.model_dump());db.add(x);db.flush();audit(db,user,req,"criar",p.module+"."+p.entity,x.id,{"codigo":x.code,"nome":x.name});db.commit();db.refresh(x);return x
 @router.get("/documents",response_model=list[DocumentOut])
-def documents(module:str=Query(...),status:str|None=None,user:User=Depends(get_current_user),db:Session=Depends(get_db)):
- check(module);q=db.query(ERPDocument).filter_by(company_id=user.company_id,module=module)
- if status:q=q.filter_by(status=status)
- return q.order_by(ERPDocument.created_at.desc()).limit(500).all()
+def documents(module:str=Query(...),status:str|None=None,kind:str|None=None,
+              search:str|None=Query(default=None,max_length=120),
+              due_from:date|None=None,due_to:date|None=None,
+              limit:int=Query(default=100,ge=1,le=500),offset:int=Query(default=0,ge=0),
+              user:User=Depends(get_current_user),db:Session=Depends(get_db)):
+ check(module)
+ if due_from and due_to and due_from>due_to:raise HTTPException(422,"Período de vencimento inválido")
+ q=db.query(ERPDocument).filter_by(company_id=user.company_id,module=module)
+ if status:q=q.filter(ERPDocument.status==status)
+ if kind:q=q.filter(ERPDocument.kind==kind)
+ if due_from:q=q.filter(ERPDocument.due_date>=due_from)
+ if due_to:q=q.filter(ERPDocument.due_date<=due_to)
+ if search:
+  term=f"%{search.strip()}%"
+  q=q.filter(or_(ERPDocument.number.ilike(term),ERPDocument.title.ilike(term),ERPDocument.partner_name.ilike(term),ERPDocument.kind.ilike(term)))
+ return q.order_by(ERPDocument.created_at.desc(),ERPDocument.id.desc()).offset(offset).limit(limit).all()
 @router.post("/documents",response_model=DocumentOut,status_code=201)
 def create_document(p:DocumentIn,req:Request,user:User=Depends(require_roles("administrador","operador","compras","comercial","financeiro","agricultura","industria","rh")),db:Session=Depends(get_db)):
  check(p.module)
