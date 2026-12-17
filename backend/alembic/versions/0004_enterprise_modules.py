@@ -1,4 +1,4 @@
-"""Persistência dos módulos operacionais. Revision 0004; revises 0003_cadastros_estoque."""
+"""Operational module persistence. Revision 0004; revises 0003_cadastros_estoque."""
 from alembic import op
 import sqlalchemy as sa
 revision="0004_modulos_empresariais"
