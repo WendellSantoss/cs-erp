@@ -1,11 +1,11 @@
 # logistics
 
-Domínio planejado de logística, expedição, transporte e entregas.
+domínio planejado de logística, expedição, transporte e entregas.
 
-## Orientações
+## orientações
 
-- Mantenha aqui arquivos relacionados a esta responsabilidade.
-- Documente decisões e alterações relevantes.
-- Não versione segredos nem dados reais de clientes.
-- Inclua testes e documentação quando houver implementação.
-- Esta pasta, por si só, não significa que a funcionalidade esteja concluída.
+- mantenha aqui arquivos relacionados a esta responsabilidade.
+- documente decisões e alterações relevantes.
+- não versione segredos nem dados reais de clientes.
+- inclua testes e documentação quando houver implementação.
+- esta pasta, por si só, não significa que a funcionalidade esteja concluída.

@@ -1,26 +1,26 @@
 ---
-name: Relatar defeito
-about: Comunicar um comportamento incorreto no CS-ERP
-title: "[Defeito] "
+name: relatar defeito
+about: comunicar um comportamento incorreto no cs-erp
+title: "[defeito] "
 labels: ["bug"]
 assignees: []
 ---
 
-## Descrição
-Explique o que aconteceu.
+## descrição
+explique o que aconteceu.
 
-## Como reproduzir
+## como reproduzir
 1.
 2.
 3.
 
-## Comportamento esperado
-O que deveria acontecer?
+## comportamento esperado
+o que deveria acontecer?
 
-## Evidências
-Inclua mensagens de erro ou imagens sem expor senhas, tokens ou dados pessoais.
+## evidências
+inclua mensagens de erro ou imagens sem expor senhas, tokens ou dados pessoais.
 
-## Ambiente
-- Versão:
-- Navegador ou sistema:
-- Módulo afetado:
+## ambiente
+- versão:
+- navegador ou sistema:
+- módulo afetado:

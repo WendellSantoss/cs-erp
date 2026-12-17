@@ -1,22 +1,22 @@
-## Resumo
+## resumo
 
-Descreva objetivamente o que foi alterado e por quê.
+descreva objetivamente o que foi alterado e por quê.
 
-## Tipo de alteração
+## tipo de alteração
 
-- [ ] Correção de defeito
-- [ ] Nova funcionalidade
-- [ ] Melhoria técnica ou refatoração
-- [ ] Documentação
-- [ ] Segurança
+- [ ] correção de defeito
+- [ ] nova funcionalidade
+- [ ] melhoria técnica ou refatoração
+- [ ] documentação
+- [ ] segurança
 
-## Validação
+## validação
 
-- [ ] Testes do backend executados ou não aplicáveis
-- [ ] Testes e compilação do frontend executados ou não aplicáveis
-- [ ] Migrações revisadas ou não aplicáveis
-- [ ] Documentação atualizada ou não aplicável
+- [ ] testes do backend executados ou não aplicáveis
+- [ ] testes e compilação do frontend executados ou não aplicáveis
+- [ ] migrações revisadas ou não aplicáveis
+- [ ] documentação atualizada ou não aplicável
 
-## Impactos e observações
+## impactos e observações
 
-Descreva mudanças de configuração, banco de dados, compatibilidade ou limitações conhecidas.
+descreva mudanças de configuração, banco de dados, compatibilidade ou limitações conhecidas.

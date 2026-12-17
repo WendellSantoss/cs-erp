@@ -1,20 +1,20 @@
 ---
-name: Sugerir melhoria
-about: Propor uma funcionalidade ou evolução para o CS-ERP
-title: "[Melhoria] "
+name: sugerir melhoria
+about: propor uma funcionalidade ou evolução para o cs-erp
+title: "[melhoria] "
 labels: ["enhancement"]
 assignees: []
 ---
 
-## Problema ou necessidade
-Qual necessidade motivou a proposta?
+## problema ou necessidade
+qual necessidade motivou a proposta?
 
-## Solução sugerida
-Descreva o comportamento esperado.
+## solução sugerida
+descreva o comportamento esperado.
 
-## Benefício
-Quem será beneficiado e de que forma?
+## benefício
+quem será beneficiado e de que forma?
 
-## Critérios de aceitação
+## critérios de aceitação
 - [ ]
 - [ ]

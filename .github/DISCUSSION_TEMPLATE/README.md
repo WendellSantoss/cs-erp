@@ -1,10 +1,10 @@
-# DISCUSSION_TEMPLATE
+# discussion_template
 
-Modelos de apoio para discussões da comunidade, caso Discussions seja habilitado.
+modelos de apoio para discussões da comunidade, caso discussions seja habilitado.
 
-## Orientações
+## orientações
 
-- Mantenha aqui arquivos relacionados a esta responsabilidade.
-- Documente decisões e alterações relevantes.
-- Não versione segredos nem dados reais de clientes.
-- Esta pasta, por si só, não significa que a funcionalidade esteja concluída.
+- mantenha aqui arquivos relacionados a esta responsabilidade.
+- documente decisões e alterações relevantes.
+- não versione segredos nem dados reais de clientes.
+- esta pasta, por si só, não significa que a funcionalidade esteja concluída.
