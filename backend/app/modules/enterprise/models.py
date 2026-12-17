@@ -1,4 +1,4 @@
-"""Modelos relacionais dos oito domínios empresariais do CS-ERP."""
+"""Relational models for the eight CS-ERP enterprise domains."""
 from datetime import date, datetime
 from decimal import Decimal
 from sqlalchemy import Boolean, CheckConstraint, Date, DateTime, ForeignKey, Index, Integer, JSON, Numeric, String, Text, UniqueConstraint, func
@@ -127,7 +127,7 @@ class SalesInvoice(TenantRecord, Base):
     external_key:Mapped[str|None]=mapped_column(String(80))
     notes:Mapped[str|None]=mapped_column(Text)
 
-# LOGÍSTICA
+# LOGISTICS
 class FleetVehicle(TenantRecord, Base):
     __tablename__="fleet_vehicles"
     __table_args__=(UniqueConstraint("company_id","plate",name="uq_fleet_vehicles_plate"),)
@@ -222,7 +222,7 @@ class Harvest(TenantRecord, Base):
     quality_grade:Mapped[str|None]=mapped_column(String(40))
     notes:Mapped[str|None]=mapped_column(Text)
 
-# INDÚSTRIA
+# MANUFACTURING
 class ProductionOrder(TenantRecord, Base):
     __tablename__="production_orders"
     __table_args__=(UniqueConstraint("company_id","number",name="uq_production_orders_number"),CheckConstraint("planned_quantity>0 AND produced_quantity>=0",name="ck_production_order_quantities"))
@@ -345,7 +345,7 @@ class AssetMovement(TenantRecord, Base):
     moved_at:Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now(),nullable=False)
     reason:Mapped[str]=mapped_column(String(240),nullable=False)
 
-# ADMINISTRAÇÃO E INTEGRAÇÕES
+# ADMINISTRATION AND INTEGRATIONS
 class Permission(TenantRecord, Base):
     __tablename__="permissions"
     __table_args__=(UniqueConstraint("company_id","code",name="uq_permissions_code"),)
@@ -512,7 +512,7 @@ class DeliveryProof(TenantRecord, Base):
     longitude:Mapped[Decimal|None]=mapped_column(Numeric(10,7))
     notes:Mapped[str|None]=mapped_column(Text)
 
-# APLICAÇÕES AGRÍCOLAS
+# AGRICULTURAL APPLICATIONS
 class InputApplication(TenantRecord, Base):
     __tablename__="input_applications"
     season_id:Mapped[int]=mapped_column(ForeignKey("crop_seasons.id",ondelete="CASCADE"),index=True)
@@ -525,7 +525,7 @@ class InputApplication(TenantRecord, Base):
     responsible_id:Mapped[int|None]=mapped_column(ForeignKey("employees.id",ondelete="SET NULL"))
     __table_args__=(CheckConstraint("quantity>0",name="ck_input_application_quantity"),)
 
-# ROTEIRO E EXECUÇÃO INDUSTRIAL
+# MANUFACTURING ROUTING AND EXECUTION
 class ProductionOperation(TenantRecord, Base):
     __tablename__="production_operations"
     order_id:Mapped[int]=mapped_column(ForeignKey("production_orders.id",ondelete="CASCADE"),index=True)
@@ -539,7 +539,7 @@ class ProductionOperation(TenantRecord, Base):
     finished_at:Mapped[datetime|None]=mapped_column(DateTime(timezone=True))
     __table_args__=(UniqueConstraint("company_id","order_id","sequence_number",name="uq_production_operation_sequence"),)
 
-# DESENVOLVIMENTO E AVALIAÇÃO DE PESSOAS
+# PEOPLE DEVELOPMENT AND PERFORMANCE
 class PerformanceReview(TenantRecord, Base):
     __tablename__="performance_reviews"
     employee_id:Mapped[int]=mapped_column(ForeignKey("employees.id",ondelete="CASCADE"),index=True)
@@ -551,7 +551,7 @@ class PerformanceReview(TenantRecord, Base):
     strengths:Mapped[str|None]=mapped_column(Text)
     development_goals:Mapped[str|None]=mapped_column(Text)
 
-# PLANEJAMENTO DE MANUTENÇÃO E CICLO DE VIDA DOS ATIVOS
+# MAINTENANCE PLANNING AND ASSET LIFECYCLE
 class MaintenancePlan(TenantRecord, Base):
     __tablename__="maintenance_plans"
     __table_args__=(UniqueConstraint("company_id","code",name="uq_maintenance_plans_code"),)
