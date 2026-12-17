@@ -5,27 +5,27 @@ from sqlalchemy.orm import Session
 
 from app.db.session import get_db
 
-router = APIRouter(tags=["Saúde"])
+router = APIRouter(tags=["Health"])
 
 
-@router.get("/health", summary="Verificar disponibilidade da API")
+@router.get("/health", summary="Check API availability")
 def health_check() -> dict[str, str]:
-    """Verifica se o processo da API está ativo (liveness)."""
+    """Check whether the API process is active (liveness)."""
     return {"status": "ok", "service": "cs-erp-api"}
 
 
-@router.get("/ready", summary="Verificar prontidão da API")
+@router.get("/ready", summary="Check API readiness")
 def readiness_check(db: Session = Depends(get_db)) -> dict[str, str]:
-    """Verifica se a API consegue atender requisições que dependem do banco."""
+    """Check whether the API can serve requests that depend on the database."""
     try:
         db.execute(text("SELECT 1"))
     except SQLAlchemyError as exc:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail={
-                "status": "indisponivel",
+                "status": "unavailable",
                 "service": "cs-erp-api",
-                "dependency": "banco_de_dados",
+                "dependency": "database",
             },
         ) from exc
     return {"status": "ok", "service": "cs-erp-api", "database": "ok"}
