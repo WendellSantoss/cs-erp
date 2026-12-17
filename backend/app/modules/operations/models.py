@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date,datetime
 from decimal import Decimal
 from sqlalchemy import Boolean,Date,DateTime,ForeignKey,Index,JSON,Numeric,String,Text,func
 from sqlalchemy.orm import Mapped,mapped_column
@@ -29,7 +29,7 @@ class ERPDocument(Base):
  title:Mapped[str]=mapped_column(String(180),nullable=False)
  partner_name:Mapped[str|None]=mapped_column(String(180))
  status:Mapped[str]=mapped_column(String(24),default="rascunho",nullable=False)
- issue_date:Mapped[datetime.date|None]=mapped_column(Date)
+ issue_date:Mapped[date|None]=mapped_column(Date)
  due_date:Mapped[datetime.date|None]=mapped_column(Date)
  total:Mapped[Decimal]=mapped_column(Numeric(16,2),default=0,nullable=False)
  data:Mapped[dict]=mapped_column(JSON,default=dict,nullable=False)
