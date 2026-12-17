@@ -4,14 +4,14 @@
 - Senhas armazenadas com Argon2id.
 - Tokens JWT assinados e com expiração configurável.
 - Verificação de usuário e empresa ativos em cada requisição autenticada.
-- Autorização inicial por papéis no backend.
+- Autorização inicial por papéis no servidor.
 - Escopo de usuários e filiais limitado à empresa autenticada.
 - Associação de filial validada dentro da empresa do usuário.
 - Auditoria de login e operações de criação.
 - Segredo configurável por variável de ambiente; produção rejeita a chave de desenvolvimento.
 
 ## Requisitos ainda pendentes
-- Refresh token rotativo e revogação efetiva de sessões.
+- Token de renovação com rotação e revogação efetiva de sessões.
 - MFA, recuperação de senha e bloqueio após tentativas falhas.
 - Rate limiting, monitoramento e permissões granulares por recurso.
 - Política de retenção, consulta e exportação da auditoria.
