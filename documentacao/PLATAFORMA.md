@@ -7,15 +7,15 @@ A plataforma centraliza identidade e limites organizacionais:
 - Papéis iniciais por empresa.
 - Autenticação JWT com senha armazenada em Argon2id.
 - Auditoria inicial de logins e cadastros.
-- Isolamento por empresa no backend.
+- Isolamento por empresa no servidor.
 - Cadastros de clientes, fornecedores, produtos e depósitos.
 - Livro de movimentos de estoque com entradas, saídas e ajustes positivos.
 
 ## Inicialização
 1. Configure .env com DATABASE_URL e SECRET_KEY.
-2. Execute as migrações: alembic -c backend/alembic.ini upgrade head.
+2. Execute as migrações: alembic -c servidor/alembic.ini upgrade head.
 3. Crie a primeira empresa e administrador pelo comando documentado em SETUP.md.
-4. Inicie a API com uvicorn app.main:app --app-dir backend --reload.
+4. Inicie a API com uvicorn app.main:app --app-dir servidor --reload.
 
 Não existe cadastro público de empresas ou usuários administradores.
 
@@ -47,8 +47,8 @@ Não existe cadastro público de empresas ou usuários administradores.
 ## Controles e limitações
 - O escopo empresarial é derivado da identidade autenticada.
 - Senhas são armazenadas com Argon2id; tokens JWT possuem expiração.
-- Logout ainda não revoga token no servidor.
-- Refresh token rotativo, MFA, recuperação de senha, rate limiting, permissões granulares e consulta administrativa de auditoria ainda estão pendentes.
+- Encerramento de sessão ainda não revoga token no servidor.
+- Token de renovação com rotação, MFA, recuperação de senha, limitação de requisições, permissões granulares e consulta administrativa de auditoria ainda estão pendentes.
 - O saldo atual é calculado por consulta aos movimentos; otimização por agregação/índices e testes de concorrência precisam ser feitos antes de grandes volumes.
 - A CI usa SQLite. A integração real com PostgreSQL ainda precisa de teste específico.
 - Não utilizar em produção antes de concluir hardening e revisão de segurança.
