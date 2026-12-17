@@ -2,33 +2,37 @@
 
 Sistema ERP web modular para gestão integrada de finanças, estoque, compras, vendas, agricultura, indústria e operações.
 
-> **Estado atual:** fundação técnica do projeto. Os módulos de negócio serão implementados progressivamente, com regras, permissões, testes e migrações próprias.
+> **Estado atual:** plataforma empresarial inicial implementada. A fundação inclui API, autenticação, gestão de usuários e filiais, isolamento básico por empresa, auditoria inicial e interface administrativa. Os módulos de negócio avançados continuam em desenvolvimento.
 
 ## Prévia do sistema
 
-A interface atual apresenta o painel inicial do CS-ERP e a organização visual dos módulos previstos.
+A interface apresenta a área de acesso e o painel administrativo responsivo.
 
 ### Painel desktop
-
 ![Painel principal do CS-ERP em desktop](docs/imagens/dashboard-desktop.svg)
 
 ### Visualização mobile
-
 ![Painel principal do CS-ERP em dispositivos móveis](docs/imagens/dashboard-mobile.svg)
 
-> **Observação:** as imagens representam a interface inicial implementada no frontend. Os cartões de Financeiro, Estoque, Compras e vendas, Agricultura, Indústria e Operações identificam módulos planejados; eles ainda não representam funcionalidades de negócio concluídas.
+> As imagens ilustram o painel inicial. Os cartões de Financeiro, Estoque, Compras e vendas, Agricultura, Indústria e Operações são módulos previstos, não funcionalidades completas.
 
-## Objetivos
-- Centralizar cadastros e processos empresariais em uma única plataforma.
-- Separar os domínios de negócio em módulos independentes dentro de um monólito modular.
-- Manter rastreabilidade de alterações e operações.
-- Oferecer API documentada e interface web responsiva.
-- Garantir isolamento organizacional e controle de acesso.
+## Funcionalidades implementadas nesta etapa
+- Autenticação por e-mail e senha com hash Argon2id.
+- Tokens JWT com expiração configurável.
+- Consulta do usuário autenticado e da empresa atual.
+- Cadastro e listagem de usuários por empresa.
+- Cadastro e listagem de filiais por empresa.
+- Papéis iniciais de administrador e operador.
+- Verificação de permissões no backend.
+- Registro inicial de auditoria para login e cadastros.
+- Interface web com login, painel, usuários, filiais e catálogo de módulos.
+- Inicialização controlada da primeira empresa e administrador por comando administrativo.
 
 ## Tecnologias
 | Camada | Tecnologia |
 |---|---|
 | Backend | Python, FastAPI, SQLAlchemy 2, Pydantic |
+| Segurança | Argon2id, JWT |
 | Banco de dados | PostgreSQL |
 | Migrações | Alembic |
 | Frontend | React, TypeScript, Vite |
@@ -41,22 +45,17 @@ A interface atual apresenta o painel inicial do CS-ERP e a organização visual 
 cs-erp/
 ├── backend/
 │   ├── app/
-│   │   ├── api/              # Rotas e dependências HTTP
-│   │   ├── core/             # Configurações, segurança e permissões
-│   │   ├── db/               # Sessões e base de dados
-│   │   ├── modules/          # Domínios do ERP
-│   │   ├── shared/           # Componentes compartilhados
-│   │   └── main.py
-│   ├── alembic/              # Migrações
+│   │   ├── api/routes/       # Autenticação, plataforma e saúde
+│   │   ├── core/             # Configuração, segurança e dependências
+│   │   ├── db/               # Base e sessões
+│   │   └── modules/platform/ # Empresas, filiais, usuários, papéis e auditoria
+│   ├── alembic/              # Migrações versionadas
+│   ├── scripts/              # Comandos administrativos
 │   └── tests/
 ├── frontend/src/
-│   ├── app/                  # Inicialização e rotas
-│   ├── components/           # Componentes reutilizáveis
-│   ├── features/             # Funcionalidades por domínio
-│   ├── layouts/
-│   ├── services/
-│   ├── styles/
-│   └── types/
+│   ├── app/                  # Interface e navegação
+│   ├── services/             # Cliente HTTP e sessão
+│   └── styles/
 ├── database/
 ├── deploy/
 ├── docs/
@@ -74,24 +73,17 @@ cs-erp/
 8. **Operações:** tarefas, equipes, ativos, manutenção e indicadores.
 9. **Relatórios:** consultas, indicadores e exportações com permissões.
 
-## Executar localmente
+## Instalação
 Consulte [Instalação e execução](docs/SETUP.md).
 
 ## Documentação
 - [Arquitetura](docs/ARCHITECTURE.md)
+- [Plataforma empresarial e endpoints](docs/PLATAFORMA.md)
 - [Módulos e escopo funcional](docs/MODULES.md)
 - [Modelo de dados](docs/DATABASE.md)
 - [Segurança](docs/SECURITY.md)
 - [Plano de evolução](docs/ROADMAP.md)
 - [Contribuição](CONTRIBUTING.md)
 
-## Princípios
-- Código, documentação, commits e Pull Requests em português sempre que aplicável.
-- Domínios separados e baixo acoplamento.
-- Validação de entrada na API e regras de negócio no backend.
-- Migrações versionadas; não alterar banco manualmente.
-- Testes para regras críticas e permissões.
-- Nunca armazenar segredos no repositório.
-
-## Situação
-Este repositório está em fase inicial. Esta etapa estabelece arquitetura e infraestrutura mínima; não representa ainda um ERP funcional completo.
+## Limitações conhecidas
+Esta entrega não é um ERP completo nem está pronta para produção. A autenticação ainda não tem refresh token rotativo, revogação server-side, MFA ou recuperação de senha. Os módulos financeiro, estoque, compras, vendas, agricultura, indústria e operações ainda precisam de implementação funcional, migrações, regras de negócio, telas e testes específicos.
