@@ -16,6 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e ".[dev]"
+      - run: alembic -c backend/alembic.ini upgrade head
       - run: pytest
 
   frontend:
