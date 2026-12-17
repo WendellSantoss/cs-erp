@@ -1,28 +1,32 @@
-# Banco de dados
+# Database Guide
 
-## Tecnologia
-PostgreSQL, com SQLAlchemy e migrações versionadas pelo Alembic.
+## Technology
 
-## Domínios e tabelas atuais
-| Domínio | Tabelas | Finalidade |
+PostgreSQL, with SQLAlchemy and versioned migrations managed by Alembic.
+
+## Current domains and tables
+
+| Domain | Tables | Purpose |
 |---|---|---|
-| Plataforma | companies, branches, users, roles, user_roles | Organização, unidades e acesso |
-| Auditoria | audit_logs | Eventos administrativos e de autenticação |
-| Comercial | customers, suppliers | Cadastros de clientes e fornecedores |
-| Catálogo | products | Produtos, unidade e preços de custo/venda |
-| Estoque | warehouses, stock_movements | Depósitos e livro de movimentos |
+| Platform | companies, branches, users, roles, user_roles | Organization, branches, and access |
+| Audit | audit_logs | Administrative and authentication events |
+| Commercial | customers, suppliers | Customer and supplier records |
+| Catalog | products | Products, units, and cost/sales prices |
+| Inventory | warehouses, stock_movements | Warehouses and movement ledger |
 
-## Diretrizes
-- Chaves primárias técnicas e identificadores de negócio únicos dentro da empresa.
-- Datas armazenadas com fuso horário.
-- Valores monetários em tipos decimais explícitos; nunca usar ponto flutuante.
-- Quantidades de estoque com precisão decimal.
-- Chaves estrangeiras, índices e restrições para integridade.
-- Contexto de empresa em todos os dados operacionais multiempresa.
-- Migrações reversíveis sempre que possível.
+## Guidelines
+- Use technical primary keys and business identifiers unique within the company.
+- Store dates with time-zone awareness where applicable.
+- Use explicit decimal types for monetary values; never use floating point.
+- Store inventory quantities with decimal precision.
+- Use foreign keys, indexes, and constraints for integrity.
+- Include company context in all multi-company operational data.
+- Make migrations reversible whenever possible.
 
-## Integridade
-Movimentações de estoque e lançamentos financeiros não devem ser apagados para corrigir erros: devem ser compensados por movimentos ou estornos auditáveis. A saída de estoque é rejeitada quando excede o saldo disponível. Concorrência de movimentações, bloqueios transacionais e inventário físico serão aprofundados nas próximas etapas.
+## Integrity
 
-## Próximos domínios
-Compras, vendas, financeiro, agricultura, indústria, operações, relatórios e auditoria consultável.
+Inventory movements and financial entries must not be deleted to correct errors; they must be offset through auditable movements or reversals. Inventory issues are rejected when they exceed the available balance. Movement concurrency, transaction locking, and physical stocktaking will be expanded in later stages.
+
+## Upcoming domains
+
+Purchasing, sales, finance, agriculture, manufacturing, operations, reports, and queryable auditing.
