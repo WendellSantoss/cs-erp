@@ -609,3 +609,45 @@ body{background:var(--cs-bg);color:var(--cs-ink);font-feature-settings:"ss01" on
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
 }
+
+
+/* CS-ERP · Experiência por módulo */
+.workspace-modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:13px;margin:22px 0}
+.workspace-module{display:grid;grid-template-columns:42px minmax(0,1fr) 18px;align-items:center;gap:12px;text-align:left;min-height:104px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.workspace-module-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#edf4ff,#e2edff);color:#2d62c7;border:1px solid #dce8fb}
+.workspace-module-copy{display:grid;gap:6px;min-width:0}
+.workspace-module-copy strong{font-size:12px;line-height:1.35}
+.workspace-module-copy small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.workspace-module-arrow{color:#9aabc2;font-size:17px;align-self:start}
+.workspace-module.selected .workspace-module-icon{background:linear-gradient(145deg,#dceaff,#c9ddff);border-color:#b8d0f7;color:#174eaf}
+.module-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 25px}
+.module-kpi-grid article{display:flex;flex-direction:column;gap:8px;min-width:0;padding:17px 18px;border:1px solid #e5ebf4;border-radius:13px;background:linear-gradient(145deg,#fff,#fbfdff);box-shadow:0 3px 12px rgba(20,39,73,.035)}
+.module-kpi-grid article>span{display:flex;align-items:center;gap:7px;color:#74839a;font-size:10px;font-weight:650}
+.module-kpi-grid article>span svg{color:#477bd0}
+.module-kpi-grid article>strong{font-size:23px;letter-spacing:-.045em;color:#192d4c;overflow-wrap:anywhere}
+.module-kpi-grid article>small{font-size:10px;color:#95a1b3}
+.workspace-filters{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:1}
+.workspace-filters>label{height:39px;display:flex;align-items:center;gap:7px;padding:0 10px;border:1px solid #e1e8f1;border-radius:10px;background:#fff;color:#8290a5}
+.workspace-filters select{max-width:175px;border:0;outline:0;background:transparent;color:#50617b;font-size:11px}
+.workspace-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.workspace-toolbar .search-box{min-width:210px}
+.table-detail-trigger{display:grid;gap:4px;text-align:left;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
+.table-detail-trigger strong{color:#2457ad;font-size:12px}
+.table-detail-trigger small{font-size:10px;color:#8b98aa}
+.table-detail-trigger:hover strong{text-decoration:underline}
+.status-pill{display:inline-flex;align-items:center;white-space:nowrap;padding:5px 9px;border-radius:999px;background:#edf3fb;color:#536985;font-size:10px;font-weight:700}
+.status-pill.status-aprovado,.status-pill.status-concluido,.status-pill.status-ativo{background:#e8f7f0;color:#16805e}
+.status-pill.status-pendente,.status-pill.status-aberto,.status-pill.status-rascunho{background:#fff5e6;color:#a56a13}
+.status-pill.status-cancelado,.status-pill.status-inativo{background:#fff0f1;color:#b84c59}
+.detail-overlay{position:fixed;inset:0;z-index:80;display:flex;justify-content:flex-end;background:rgba(9,20,38,.34);backdrop-filter:blur(3px);animation:cs-fade-in .18s ease}
+.detail-drawer{width:min(470px,100%);height:100%;overflow:auto;padding:30px;background:#fff;box-shadow:-18px 0 55px rgba(13,29,55,.18);animation:cs-slide-in .22s ease}
+.detail-drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding-bottom:22px;border-bottom:1px solid #e9eef5}
+.detail-drawer-head h3{margin:8px 0 0;color:#172844;font-size:22px;letter-spacing:-.04em}
+.detail-list{display:grid;grid-template-columns:1fr;gap:7px;margin:24px 0}
+.detail-list dt{margin-top:13px;color:#8996a9;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.detail-list dd{margin:0;padding:0 0 12px;border-bottom:1px solid #eef2f7;color:#263b59;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+@keyframes cs-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes cs-slide-in{from{transform:translateX(22px);opacity:.7}to{transform:translateX(0);opacity:1}}
+@media(max-width:980px){.module-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.module-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.module-kpi-grid article{padding:13px}.module-kpi-grid article>strong{font-size:19px}.workspace-toolbar{align-items:stretch}.workspace-filters{width:100%;justify-content:stretch}.workspace-filters>label{flex:1}.workspace-filters select{max-width:none;width:100%}.workspace-filters .search-box{flex:1;min-width:0}.detail-drawer{padding:22px}}
+@media(prefers-reduced-motion:reduce){.detail-overlay,.detail-drawer{animation:none}}
