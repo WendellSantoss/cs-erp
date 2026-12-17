@@ -1,52 +1,52 @@
-# Central de Engenharia e Documentação Técnica
+# Engineering and Technical Documentation Hub
 
-## Propósito
+## Purpose
 
-Esta central reúne especificações, padrões, procedimentos e critérios de engenharia do CS-ERP. Os documentos descrevem arquitetura, implementação observada e evolução pretendida. Em caso de divergência, código, migrações, configurações e testes determinam o comportamento efetivo.
+This hub brings together CS-ERP engineering specifications, standards, procedures, and criteria. The documents describe architecture, observed implementation, and intended evolution. In case of divergence, code, migrations, configuration, and tests determine actual behavior.
 
-## Mapa documental
+## Documentation map
 
-| Documento | Conteúdo |
+| Document | Contents |
 |---|---|
-| [Arquitetura](ARQUITETURA.md) | Estilo arquitetural, camadas, domínios e dependências |
-| [Especificação de requisitos](ESPECIFICACAO-DE-REQUISITOS.md) | Requisitos funcionais, não funcionais e rastreabilidade |
-| [Módulos](MODULOS.md) | Escopo funcional e integrações |
-| [Fluxos operacionais](FLUXOS-OPERACIONAIS.md) | Contratos de compras, vendas, estoque, logística, agricultura, indústria, pessoas e administração |
-| [Interface e experiência](GUIA-DE-INTERFACE-E-EXPERIENCIA.md) | Identidade visual, componentes, responsividade, acessibilidade e movimento |
-| [Plataforma](PLATAFORMA.md) | Identidade e cadastros |
-| [Padrões de API](PADROES-DE-API.md) | Convenções HTTP, validação e erros |
-| [Modelo de dados](MODELO-DE-DADOS-E-INTEGRIDADE.md) | Persistência, transações e migrações |
-| [Controles de acesso](CONTROLES-DE-ACESSO.md) | Autorização e isolamento |
-| [Segurança](SEGURANCA.md) | Controles e limitações conhecidos |
-| [Análise de ameaças](SEGURANCA-E-AMEACAS.md) | Ativos, ameaças e mitigação |
-| [Estratégia de qualidade](ESTRATEGIA-DE-QUALIDADE.md) | Testes e critérios de aceite |
-| [Guia de testes](GUIA-DE-TESTES.md) | Execução local |
-| [Qualidade e testes](QUALIDADE-E-TESTES.md) | Pipeline e verificações |
-| [Operação e monitoramento](OPERACAO-E-MONITORAMENTO.md) | Saúde, logs e diagnóstico |
-| [Operação e continuidade](OPERACAO-E-CONTINUIDADE.md) | Backup, restauração e incidentes |
-| [Implantação segura](IMPLANTACAO-SEGURA.md) | Configuração e publicação |
-| [Backup](ROTINA-DE-BACKUP.md) | Proteção e recuperação |
-| [Resposta a incidentes](RESPOSTA-A-INCIDENTES.md) | Tratamento de eventos |
+| [Architecture](ARCHITECTURE-GUIDE.md) | Architectural style, layers, domains, and dependencies |
+| [Requirements specification](REQUIREMENTS-SPECIFICATION.md) | Functional and non-functional requirements and traceability |
+| [Modules](MODULES-GUIDE.md) | Functional scope and integrations |
+| [Operational flows](OPERATIONAL-FLOWS.md) | Purchasing, sales, inventory, logistics, agriculture, manufacturing, people, and administration contracts |
+| [User interface and experience](USER-INTERFACE-AND-EXPERIENCE-GUIDE.md) | Visual identity, components, responsiveness, accessibility, and motion |
+| [Platform](PLATFORM-GUIDE.md) | Identity and master data |
+| [API standards](API-STANDARDS-GUIDE.md) | HTTP conventions, validation, and errors |
+| [Data model](DATA-MODEL-AND-INTEGRITY-GUIDE.md) | Persistence, transactions, and migrations |
+| [Access controls](ACCESS-CONTROLS-GUIDE.md) | Authorization and isolation |
+| [Security](SECURITY-GUIDE.md) | Known controls and limitations |
+| [Threat analysis](SECURITY-AND-THREATS-GUIDE.md) | Assets, threats, and mitigation |
+| [Quality strategy](QUALITY-STRATEGY.md) | Tests and acceptance criteria |
+| [Testing guide](TESTING-GUIDE.md) | Local execution |
+| [Quality and testing](QUALITY-AND-TESTING.md) | Pipeline and checks |
+| [Operations and monitoring](OPERATIONS-AND-MONITORING-GUIDE.md) | Health, logs, and diagnostics |
+| [Operations and continuity](OPERATIONS-AND-CONTINUITY-GUIDE.md) | Backup, restoration, and incidents |
+| [Secure deployment](SECURE-DEPLOYMENT.md) | Configuration and release |
+| [Backup procedure](BACKUP-PROCEDURE-GUIDE.md) | Protection and recovery |
+| [Incident response](INCIDENT-RESPONSE-GUIDE.md) | Event handling |
 
-## Convenções de engenharia
+## Engineering conventions
 
-1. Use identificadores estáveis para requisitos, endpoints, eventos e decisões.
-2. Documente premissas, restrições, alternativas e consequências.
-3. Não apresente funcionalidades planejadas como implementadas.
-4. Não declare teste aprovado sem execução e resultado verificável.
-5. Atualize documentos quando contratos ou procedimentos mudarem.
-6. Registre riscos residuais e dependências externas.
-7. Mantenha exemplos livres de credenciais e dados reais.
+1. Use stable identifiers for requirements, endpoints, events, and decisions.
+2. Document assumptions, constraints, alternatives, and consequences.
+3. Do not present planned features as implemented.
+4. Do not report a test as passing without execution and verifiable results.
+5. Update documents when contracts or procedures change.
+6. Record residual risks and external dependencies.
+7. Keep examples free of credentials and real data.
 
-## Estados de maturidade
+## Maturity states
 
-- **Implementado:** existe código e evidência de teste compatível.
-- **Parcial:** existe implementação limitada ou lacunas conhecidas.
-- **Planejado:** existe especificação, mas não implementação suficiente.
-- **Não avaliado:** não há evidência recente para afirmar o estado.
+- **Implemented:** code and compatible test evidence exist.
+- **Partial:** limited implementation or known gaps exist.
+- **Planned:** a specification exists, but implementation is insufficient.
+- **Not assessed:** no recent evidence is available to confirm the state.
 
-A classificação deve ser aplicada por funcionalidade, não apenas por diretório ou módulo.
+Classification must be applied per capability, not merely by directory or module.
 
-## Governança
+## Governance
 
-Mudanças de arquitetura, modelo de dados, segurança, integração ou operação devem atualizar os documentos correspondentes. Alterações de impacto amplo devem registrar decisão arquitetural com contexto, alternativas, decisão, consequências e plano de validação.
+Changes to architecture, data models, security, integration, or operations must update the corresponding documents. Broad-impact changes should record an architectural decision with context, alternatives, decision, consequences, and a validation plan.
