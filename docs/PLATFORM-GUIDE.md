@@ -1,54 +1,59 @@
-# Plataforma empresarial e cadastros
+# Enterprise Platform and Master Data
 
-## Escopo implementado
-A plataforma centraliza identidade e limites organizacionais:
-- Empresas e filiais.
-- Usuários vinculados a uma empresa e, opcionalmente, a uma filial.
-- Papéis iniciais por empresa.
-- Autenticação JWT com senha armazenada em Argon2id.
-- Auditoria inicial de logins e cadastros.
-- Isolamento por empresa no backend.
-- Cadastros de clientes, fornecedores, produtos e depósitos.
-- Livro de movimentos de estoque com entradas, saídas e ajustes positivos.
+## Implemented scope
 
-## Inicialização
-1. Configure .env com DATABASE_URL e SECRET_KEY.
-2. Execute as migrações: alembic -c backend/alembic.ini upgrade head.
-3. Crie a primeira empresa e administrador pelo comando documentado em SETUP.md.
-4. Inicie a API com uvicorn app.main:app --app-dir backend --reload.
+The platform centralizes identity and organizational boundaries:
+- Companies and branches.
+- Users linked to a company and, optionally, a branch.
+- Initial roles per company.
+- JWT authentication with passwords stored using Argon2id.
+- Initial auditing of logins and master-data creation.
+- Backend company isolation.
+- Customer, supplier, product, and warehouse records.
+- Inventory movement ledger with receipts, issues, and positive adjustments.
 
-Não existe cadastro público de empresas ou usuários administradores.
+## Initialization
+
+1. Configure `.env` with `DATABASE_URL` and `SECRET_KEY`.
+2. Run migrations: `alembic -c backend/alembic.ini upgrade head`.
+3. Create the first company and administrator using the command documented in `backend/scripts/create_administrator.py`.
+4. Start the API with `uvicorn app.main:app --app-dir backend --reload`.
+
+There is no public registration for companies or administrator users.
 
 ## Endpoints
-| Método | Rota | Acesso |
+
+| Method | Route | Access |
 |---|---|---|
-| POST | /api/v1/auth/login | Público |
-| GET | /api/v1/auth/me | Autenticado |
-| POST | /api/v1/auth/logout | Autenticado (remove token no cliente) |
-| GET | /api/v1/companies/current | Autenticado |
-| GET / POST | /api/v1/branches | Autenticado / administrador |
-| GET / POST | /api/v1/users | Administrador |
-| GET / POST | /api/v1/customers | Autenticado / administrador ou comercial |
-| GET / POST | /api/v1/suppliers | Autenticado / administrador ou compras |
-| GET / POST | /api/v1/products | Autenticado / administrador ou estoque |
-| GET / POST | /api/v1/warehouses | Autenticado / administrador ou estoque |
-| GET | /api/v1/inventory/stock | Autenticado |
-| GET | /api/v1/inventory/movements | Autenticado |
-| POST | /api/v1/inventory/movements | Administrador ou estoque |
+| POST | `/api/v1/auth/login` | Public |
+| GET | `/api/v1/auth/me` | Authenticated |
+| POST | `/api/v1/auth/logout` | Authenticated (removes token on the client) |
+| GET | `/api/v1/companies/current` | Authenticated |
+| GET / POST | `/api/v1/branches` | Authenticated / administrator |
+| GET / POST | `/api/v1/users` | Administrator |
+| GET / POST | `/api/v1/customers` | Authenticated / administrator or sales |
+| GET / POST | `/api/v1/suppliers` | Authenticated / administrator or purchasing |
+| GET / POST | `/api/v1/products` | Authenticated / administrator or inventory |
+| GET / POST | `/api/v1/warehouses` | Authenticated / administrator or inventory |
+| GET | `/api/v1/inventory/stock` | Authenticated |
+| GET | `/api/v1/inventory/movements` | Authenticated |
+| POST | `/api/v1/inventory/movements` | Administrator or inventory |
 
-## Regras de estoque
-- Cada movimento pertence a uma empresa, produto e depósito.
-- Produto e depósito são verificados no escopo da empresa autenticada.
-- A quantidade deve ser positiva e o tipo é entrada, saída ou ajuste.
-- Saídas não podem ultrapassar o saldo disponível.
-- Os movimentos são mantidos como histórico; não há exclusão física pela API.
-- O saldo é calculado a partir do livro de movimentos.
+## Inventory rules
 
-## Controles e limitações
-- O escopo empresarial é derivado da identidade autenticada.
-- Senhas são armazenadas com Argon2id; tokens JWT possuem expiração.
-- Logout ainda não revoga token no servidor.
-- Refresh token rotativo, MFA, recuperação de senha, rate limiting, permissões granulares e consulta administrativa de auditoria ainda estão pendentes.
-- O saldo atual é calculado por consulta aos movimentos; otimização por agregação/índices e testes de concorrência precisam ser feitos antes de grandes volumes.
-- A CI usa SQLite. A integração real com PostgreSQL ainda precisa de teste específico.
-- Não utilizar em produção antes de concluir hardening e revisão de segurança.
+- Each movement belongs to a company, product, and warehouse.
+- Product and warehouse are checked within the authenticated company's scope.
+- Quantity must be positive and type must be receipt, issue, or adjustment.
+- Issues cannot exceed the available balance.
+- Movements are retained as history; the API does not physically delete them.
+- Balance is calculated from the movement ledger.
+
+## Controls and limitations
+
+- Company scope is derived from the authenticated identity.
+- Passwords are stored using Argon2id; JWTs have an expiration.
+- Logout does not yet revoke the token on the server.
+- Rotating refresh tokens, MFA, password recovery, rate limiting, granular permissions, and administrative audit queries remain pending.
+- Current balance is calculated by querying movements; aggregation/index optimization and concurrency tests are needed before handling large volumes.
+- CI uses SQLite. Real PostgreSQL integration still requires dedicated testing.
+- Do not use in production before completing hardening and security review.
