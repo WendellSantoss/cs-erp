@@ -682,3 +682,15 @@ body{background:var(--cs-bg);color:var(--cs-ink);font-feature-settings:"ss01" on
 .status-chart-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#66a5ed,#2d60c7);transition:width .25s ease}
 @media(max-width:760px){.module-insights-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.activity-bar-track i,.status-chart-track i{transition:none}}
+
+
+/* Relatórios: filtros de exploração */
+.reports-table-heading{display:grid;gap:13px;margin-bottom:14px}
+.reports-table-heading h4{margin:0 0 5px}
+.reports-table-heading p{font-size:11px;color:#8794a8}
+.reports-table-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reports-table-filters label{height:37px;display:flex;align-items:center;gap:6px;padding:0 9px;border:1px solid #e1e8f1;border-radius:9px;background:#fff;color:#8290a5}
+.reports-table-filters select{max-width:160px;border:0;outline:0;background:transparent;color:#50617b;font-size:10px}
+.reports-table-filters .search-box{height:37px;min-width:145px;flex:1}
+.reports-table-filters .search-box input{min-width:0;font-size:10px}
+@media(max-width:600px){.reports-table-filters{align-items:stretch}.reports-table-filters label{flex:1}.reports-table-filters select{max-width:none;width:100%}.reports-table-filters .search-box{flex-basis:100%}}
