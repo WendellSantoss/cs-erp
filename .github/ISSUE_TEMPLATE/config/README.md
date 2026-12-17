@@ -1,10 +1,10 @@
-# config
+# Issue Template Configuration
 
-Configuração e orientações dos formulários de issues.
+Configuration and guidance for issue forms.
 
-## Orientações
+## Guidelines
 
-- Mantenha aqui arquivos relacionados a esta responsabilidade.
-- Documente decisões e alterações relevantes.
-- Não versione segredos nem dados reais de clientes.
-- Esta pasta, por si só, não significa que a funcionalidade esteja concluída.
+- Keep files related to this responsibility here.
+- Document relevant decisions and changes.
+- Never commit secrets or real customer data.
+- The existence of this directory does not, by itself, mean the feature is complete.
