@@ -24,11 +24,19 @@ def upgrade() -> None:
     for table in Base.metadata.sorted_tables:
         if table.name in names:
             table.create(bind=bind, checkfirst=True)
+    # Vínculo circular gerente/departamento: adiciona após ambas as tabelas.
+    if bind.dialect.name == "postgresql":
+        op.create_foreign_key(
+            "fk_departments_manager_employee", "departments", "employees",
+            ["manager_id"], ["id"], ondelete="SET NULL"
+        )
 
 
 def downgrade() -> None:
     bind = op.get_bind()
     names = {table.name for table in ENTERPRISE_TABLES}
+    if bind.dialect.name == "postgresql":
+        op.drop_constraint("fk_departments_manager_employee", "departments", type_="foreignkey")
     # Remoção em ordem inversa para preservar as dependências.
     for table in reversed(Base.metadata.sorted_tables):
         if table.name in names:
