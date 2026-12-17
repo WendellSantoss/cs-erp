@@ -1,88 +1,88 @@
-# Estratégia de Qualidade, Verificação e Validação
+# Quality Assurance, Verification, and Validation Strategy
 
-## 1. Objetivo
+## 1. Purpose
 
-Definir garantia da qualidade para prevenção de defeitos, testes automatizados, contratos, segurança, desempenho, acessibilidade, revisão técnica e evidências de aceite. Qualidade é propriedade contínua; um pipeline aprovado não comprova adequação integral ao uso empresarial.
+Define quality assurance for defect prevention, automated testing, contracts, security, performance, accessibility, technical review, and acceptance evidence. Quality is a continuous property; a passing pipeline does not prove complete suitability for enterprise use.
 
-## 2. Dimensões de qualidade
+## 2. Quality dimensions
 
-| Dimensão | Objetivo | Evidência |
+| Dimension | Objective | Evidence |
 |---|---|---|
-| Correção funcional | Regras produzem resultados esperados | Testes de domínio |
-| Integridade | Dados preservam invariantes | Testes de banco e concorrência |
-| Segurança | Acesso e dados protegidos | Testes negativos e revisão |
-| Compatibilidade | Contratos preservados | Testes de API e build |
-| Desempenho | Cenários atendem metas | Carga e perfil |
-| Usabilidade | Fluxos compreensíveis | Avaliação de tarefas |
-| Acessibilidade | Interface operável | Testes semânticos e manuais |
-| Manutenibilidade | Evolução com risco controlado | Revisão e análise estática |
-| Operabilidade | Falhas diagnosticáveis | Logs, métricas e runbooks |
+| Functional correctness | Rules produce expected results | Domain tests |
+| Integrity | Data preserves invariants | Database and concurrency tests |
+| Security | Access and data are protected | Negative tests and review |
+| Compatibility | Contracts are preserved | API tests and build |
+| Performance | Scenarios meet targets | Load tests and profiling |
+| Usability | Workflows are understandable | Task evaluation |
+| Accessibility | Interface is operable | Semantic and manual tests |
+| Maintainability | Evolution has controlled risk | Review and static analysis |
+| Operability | Failures can be diagnosed | Logs, metrics, and runbooks |
 
-## 3. Pirâmide de testes
+## 3. Test pyramid
 
-### Unidade
-Verificar cálculos, validadores, políticas e transições de estado. Testes rápidos, isolados e cobrindo casos válidos, limites e falhas.
+### Unit tests
+Verify calculations, validators, policies, and state transitions. Tests should be fast, isolated, and cover valid cases, boundaries, and failures.
 
-### Integração
-Verificar serviços, ORM, banco, dependências e módulos. Operações transacionais devem ser testadas com banco compatível. Recursos específicos de PostgreSQL exigem PostgreSQL real em ambiente descartável.
+### Integration tests
+Verify services, ORM, database, dependencies, and modules. Transactional operations must be tested against a compatible database. PostgreSQL-specific features require a real PostgreSQL instance in a disposable environment.
 
-### API
-Validar rota, método, payload, autenticação, autorização, código HTTP, serialização, paginação e erros. Cobrir sucesso e tentativas não autorizadas.
+### API tests
+Validate route, method, payload, authentication, authorization, HTTP status, serialization, pagination, and errors. Cover both successful and unauthorized attempts.
 
-### Interface
-Validar renderização, formulários, navegação, estados de carregamento, erro, vazio e sucesso, além da integração HTTP.
+### Interface tests
+Validate rendering, forms, navigation, loading, error, empty, and success states, as well as HTTP integration.
 
-### Ponta a ponta
-Validar jornadas críticas pela interface, API e persistência. Devem ser seletivos, reproduzíveis e executados em ambiente isolado.
+### End-to-end tests
+Validate critical journeys through the interface, API, and persistence layer. They should be selective, reproducible, and run in an isolated environment.
 
-## 4. Matriz mínima por domínio
+## 4. Minimum domain test matrix
 
-| Domínio | Positivo | Negativo | Risco especial |
+| Domain | Positive case | Negative case | Special risk |
 |---|---|---|---|
-| Plataforma | Login autorizado | Credencial inválida | Sequestro de sessão |
-| Multiempresa | Consulta no próprio escopo | Acesso cruzado | Vazamento |
-| Cadastros | Criar entidade válida | Duplicidade | Integridade |
-| Estoque | Entrada e saída válidas | Saída superior ao saldo | Concorrência |
-| Financeiro | Criar e liquidar título | Baixa duplicada | Precisão monetária |
-| Compras | Pedido e recebimento | Recebimento duplicado | Duplicidade |
-| Vendas | Pedido válido | Transição inválida | Reserva |
-| Relatórios | Consulta paginada | Filtro sem autorização | Exposição e carga |
+| Platform | Authorized login | Invalid credentials | Session hijacking |
+| Multi-company | Query within own scope | Cross-company access | Data leakage |
+| Master data | Create valid entity | Duplicate record | Integrity |
+| Inventory | Valid receipt and issue | Issue greater than balance | Concurrency |
+| Finance | Create and settle entry | Duplicate settlement | Monetary precision |
+| Purchasing | Order and receipt | Duplicate receipt | Duplication |
+| Sales | Valid order | Invalid transition | Reservation |
+| Reports | Paginated query | Unauthorized filter | Exposure and load |
 
-## 5. Segurança e persistência
+## 5. Security and persistence
 
-Verificar autenticação ausente, inválida e expirada; autorização insuficiente; manipulação de identificadores; isolamento entre empresas; entradas inválidas; payloads excessivos; mensagens sem detalhes internos; proteção de segredos; limites de paginação; constraints; rollback; migrações e concorrência.
+Verify missing, invalid, and expired authentication; insufficient authorization; identifier manipulation; company isolation; invalid inputs; oversized payloads; errors without internal details; secret protection; pagination limits; constraints; rollback; migrations; and concurrency.
 
-Testes de segurança devem ocorrer somente em ambientes próprios e autorizados.
+Security tests must run only in owned and authorized environments.
 
-## 6. Qualidade estática e frontend
+## 6. Static quality and frontend
 
-Executar lint, formatação, análise de tipos e compilação configuradas no projeto. Falhas devem ser corrigidas ou justificadas com escopo restrito. Frontend deve contemplar responsividade, navegação por teclado, rótulos, contraste, validação e tratamento de falhas. Build bem-sucedido não comprova acessibilidade integral.
+Run the linting, formatting, type analysis, and compilation configured in the project. Failures must be fixed or justified with a limited scope. The frontend must cover responsiveness, keyboard navigation, labels, contrast, validation, and failure handling. A successful build does not prove full accessibility.
 
-## 7. Dados de teste
+## 7. Test data
 
-Utilizar fixtures determinísticas e fábricas de dados. Não incluir credenciais reais, dados pessoais ou dumps de produção. Cada teste deve controlar seu estado e limpar recursos temporários.
+Use deterministic fixtures and data factories. Do not include real credentials, personal data, or production dumps. Each test must control its state and clean up temporary resources.
 
-## 8. Integração contínua
+## 8. Continuous integration
 
-A CI deve executar verificações reproduzíveis para backend e frontend. A definição efetiva deve ser conferida em .github/workflows/ci.yml. Aprovação significa somente que os jobs configurados foram concluídos no commit avaliado; não equivale a carga, homologação, revisão independente ou auditoria de segurança.
+CI must run reproducible checks for the backend and frontend. The effective definition must be verified in `.github/workflows/ci.yml`. A passing result means only that the configured jobs completed for the evaluated commit; it is not equivalent to load testing, acceptance, independent review, or a security audit.
 
-## 9. Critérios para revisão
+## 9. Review criteria
 
-- Requisito e comportamento esperado identificados.
-- Implementação limitada ao escopo.
-- Testes para comportamento novo ou corrigido.
-- Migrações revisadas quando aplicável.
-- Tratamento de erro e autorização verificados.
-- Documentação atualizada.
-- Nenhum segredo ou dado sensível adicionado.
-- Comandos executados e resultados informados.
+- Requirement and expected behavior identified.
+- Implementation limited to the intended scope.
+- Tests added for new or corrected behavior.
+- Migrations reviewed when applicable.
+- Error handling and authorization verified.
+- Documentation updated.
+- No secrets or sensitive data added.
+- Executed commands and results reported.
 
-## 10. Critérios de saída e evidências
+## 10. Exit criteria and evidence
 
-A alteração está apta à integração quando critérios de aceite forem satisfeitos, testes relevantes passarem, análise estática não apresentar falhas injustificadas, revisão estiver concluída e riscos residuais estiverem documentados.
+A change is ready for integration when acceptance criteria are met, relevant tests pass, static analysis has no unjustified failures, review is complete, and residual risks are documented.
 
-Cada pull request deve informar motivação, requisitos atendidos, componentes impactados, migrações, testes executados com resultado real, evidências úteis, riscos conhecidos e plano de reversão para mudanças críticas.
+Each pull request must report motivation, requirements addressed, affected components, migrations, tests actually executed and their results, useful evidence, known risks, and a rollback plan for critical changes.
 
-## 11. Métricas
+## 11. Metrics
 
-Métricas candidatas: taxa de falhas, tempo de recuperação, defeitos reabertos, cobertura de cenários críticos, duração do pipeline, latência por endpoint e vulnerabilidades abertas. Cobertura de linhas isoladamente não é indicador absoluto. Cada métrica precisa de definição, fonte, periodicidade e responsável.
+Candidate metrics include failure rate, recovery time, reopened defects, critical-scenario coverage, pipeline duration, endpoint latency, and open vulnerabilities. Line coverage alone is not an absolute indicator. Every metric needs a definition, source, frequency, and owner.
