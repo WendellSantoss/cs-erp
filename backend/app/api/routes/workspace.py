@@ -133,3 +133,32 @@ def mark_all_notifications_read(user:User=Depends(get_current_user),db:Session=D
   {ERPNotification.read:True},synchronize_session=False)
  db.commit()
  return {"atualizadas":count,"nao_lidas":0}
+
+@router.get("/assets/dashboard", summary="Consolidar indicadores de gestão de ativos")
+def assets_dashboard(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    records = (
+        db.query(ERPRecord.status, func.count(ERPRecord.id))
+        .filter(ERPRecord.company_id == user.company_id, ERPRecord.module == "ativos")
+        .group_by(ERPRecord.status).all()
+    )
+    documents = (
+        db.query(ERPDocument.status, func.count(ERPDocument.id),
+                 func.coalesce(func.sum(ERPDocument.total), 0))
+        .filter(ERPDocument.company_id == user.company_id, ERPDocument.module == "ativos")
+        .group_by(ERPDocument.status).all()
+    )
+    by_status = {status: count for status, count in records}
+    return {
+        "ativos": {
+            "total": sum(by_status.values()),
+            "por_situacao": by_status,
+            "ativos": by_status.get("ativo", 0),
+            "inativos": sum(count for status, count in records if status != "ativo"),
+        },
+        "documentos": [
+            {"situacao": status, "quantidade": count, "valor_total": str(total)}
+            for status, count, total in documents
+        ],
+        "total_documentos": sum(count for _, count, _ in documents),
+        "valor_documentado": str(sum((total for _, _, total in documents), Decimal("0"))),
+    }
