@@ -174,7 +174,7 @@ identificadores enviados pelo navegador são parâmetros de entrada, não evidê
 
 ### observação sobre maturidade
 
-o repositório contém mecanismos de autenticação e modelos de plataforma, mas isso não deve ser interpretado como prova de que todos os controles avançados — como mfa, rotação de tokens de renovação, revogação centralizada de sessões, limitação abrangente de requisições e auditoria completa — estejam implementados. consulte [security.md](security.md) e [documentação de ameaças](documentacao/seguranca-e-ameacas.md).
+o repositório contém mecanismos de autenticação e modelos de plataforma, mas isso não deve ser interpretado como prova de que todos os controles avançados — como mfa, rotação de tokens de renovação, revogação centralizada de sessões, limitação abrangente de requisições e auditoria completa — estejam implementados. consulte [security.md](SECURITY.md) e [documentação de ameaças](documentacao/SEGURANCA-E-AMEACAS.md).
 
 ## 6. persistência e integridade dos dados
 
@@ -394,11 +394,11 @@ a interface deve manter estrutura semântica, rótulos associados a campos, foco
 
 animações são recursos de apoio. o conteúdo deve permanecer compreensível quando o movimento estiver desativado. a implementação deve respeitar `prefers-reduced-motion`, evitar flashes e deslocamentos abruptos e não introduzir dependência de movimento para completar uma tarefa.
 
-consulte [accessibility.md](accessibility.md) para os critérios detalhados.
+consulte [accessibility.md](ACCESSIBILITY.md) para os critérios detalhados.
 
 ## 14. segurança e tratamento de vulnerabilidades
 
-não publique detalhes exploráveis de vulnerabilidades em issues públicas. utilize o canal privado definido em [security.md](security.md). segredos expostos devem ser revogados ou rotacionados, e a origem da exposição precisa ser investigada.
+não publique detalhes exploráveis de vulnerabilidades em issues públicas. utilize o canal privado definido em [security.md](SECURITY.md). segredos expostos devem ser revogados ou rotacionados, e a origem da exposição precisa ser investigada.
 
 mudanças em autenticação, autorização, isolamento multiempresa, dependências, configuração e persistência exigem revisão de segurança proporcional ao risco.
 
@@ -430,27 +430,27 @@ a maturidade deve ser acompanhada por funcionalidade:
 
 | documento | descrição |
 |---|---|
-| [architecture.md](architecture.md) | arquitetura, camadas e limites dos domínios |
-| [documentacao/readme.md](documentacao/readme.md) | índice da documentação de engenharia |
-| [especificação de requisitos](documentacao/especificacao-de-requisitos.md) | requisitos funcionais e não funcionais |
-| [modelo de dados](documentacao/modelo-de-dados-e-integridade.md) | persistência e integridade |
-| [segurança e ameaças](documentacao/seguranca-e-ameacas.md) | modelo de ameaças e mitigação |
-| [qualidade](documentacao/estrategia-de-qualidade.md) | estratégia de verificação |
-| [operação](documentacao/operacao-e-continuidade.md) | continuidade e observabilidade |
-| [acessibilidade](accessibility.md) | requisitos de interface inclusiva |
-| [contribuição](contributing.md) | processo de colaboração |
-| [governança](governance.md) | processo de decisão |
-| [roadmap](roadmap.md) | evolução planejada |
-| [segurança](security.md) | comunicação privada de vulnerabilidades |
-| [suporte](support.md) | solicitações de ajuda |
+| [architecture.md](ARCHITECTURE.md) | arquitetura, camadas e limites dos domínios |
+| [documentacao/readme.md](documentacao/README.md) | índice da documentação de engenharia |
+| [especificação de requisitos](documentacao/ESPECIFICACAO-DE-REQUISITOS.md) | requisitos funcionais e não funcionais |
+| [modelo de dados](documentacao/MODELO-DE-DADOS-E-INTEGRIDADE.md) | persistência e integridade |
+| [segurança e ameaças](documentacao/SEGURANCA-E-AMEACAS.md) | modelo de ameaças e mitigação |
+| [qualidade](documentacao/ESTRATEGIA-DE-QUALIDADE.md) | estratégia de verificação |
+| [operação](documentacao/OPERACAO-E-CONTINUIDADE.md) | continuidade e observabilidade |
+| [acessibilidade](ACCESSIBILITY.md) | requisitos de interface inclusiva |
+| [contribuição](CONTRIBUTING.md) | processo de colaboração |
+| [governança](GOVERNANCE.md) | processo de decisão |
+| [roadmap](ROADMAP.md) | evolução planejada |
+| [segurança](SECURITY.md) | comunicação privada de vulnerabilidades |
+| [suporte](SUPPORT.md) | solicitações de ajuda |
 
 ## 18. links do projeto
 
 - **repositório:** https://github.com/WendellSantoss/cs-erp
 - **issues:** https://github.com/WendellSantoss/cs-erp/issues
 - **pull requests:** https://github.com/WendellSantoss/cs-erp/pulls
-- **histórico de alterações:** [changelog.md](changelog.md)
-- **plano de evolução:** [roadmap.md](roadmap.md)
+- **histórico de alterações:** [changelog.md](CHANGELOG.md)
+- **plano de evolução:** [roadmap.md](ROADMAP.md)
 
 ---
 
