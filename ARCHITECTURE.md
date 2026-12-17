@@ -1,140 +1,140 @@
-# Arquitetura de Software do CS-ERP
+# CS-ERP Software Architecture
 
-## 1. Finalidade e autoridade
+## 1. Purpose and authority
 
-Este documento estabelece a arquitetura de referência: decomposição lógica, fronteiras de domínio, responsabilidades, fluxo de execução, persistência, segurança, integração, implantação e evolução. Deve ser lido em conjunto com o código, migrações Alembic, configurações e testes. Em caso de divergência, o comportamento efetivo é determinado pelos artefatos executáveis. Uma capacidade planejada não deve ser interpretada como funcionalidade disponível.
+This document establishes the reference architecture: logical decomposition, domain boundaries, responsibilities, execution flow, persistence, security, integration, deployment, and evolution. It must be read together with the code, Alembic migrations, configuration, and tests. In case of divergence, actual behavior is determined by executable artifacts. A planned capability must not be interpreted as an available feature.
 
-## 2. Contexto do produto
+## 2. Product context
 
-O CS-ERP é concebido como plataforma integrada de gestão empresarial para centralizar cadastros, processos administrativos, movimentações operacionais e informações gerenciais. A arquitetura deve preservar consistência transacional, isolamento multiempresa, rastreabilidade e evolução incremental.
+CS-ERP is designed as an integrated enterprise management platform to centralize master data, administrative processes, operational movements, and management information. The architecture must preserve transactional consistency, multi-company isolation, traceability, and incremental evolution.
 
-## 3. Estilo arquitetural
+## 3. Architectural style
 
-A direção atual é um monólito modular, com aplicações de apresentação e servidor separadas. O backend utiliza FastAPI/Python; o frontend utiliza React, TypeScript e Vite; a persistência de referência utiliza PostgreSQL, SQLAlchemy e Alembic.
+The current direction is a modular monolith, with separate presentation and server applications. The backend uses FastAPI/Python; the frontend uses React, TypeScript, and Vite; the reference persistence layer uses PostgreSQL, SQLAlchemy, and Alembic.
 
-A escolha reduz complexidade operacional prematura e mantém operações que exigem consistência no mesmo limite transacional. Microsserviços somente devem ser considerados quando existir evidência de necessidade independente de escala, isolamento de falhas, ciclo de implantação autônomo, restrição regulatória ou autonomia organizacional. A análise deve contabilizar latência, consistência eventual, idempotência, retentativas, observabilidade, segurança entre serviços e custo operacional.
+This choice reduces premature operational complexity and keeps operations that require consistency within the same transaction boundary. Microservices should only be considered when there is evidence of a need for independent scaling, fault isolation, autonomous deployment cycles, regulatory constraints, or organizational autonomy. The analysis must account for latency, eventual consistency, idempotency, retries, observability, inter-service security, and operational cost.
 
-## 4. Visão de contexto
+## 4. Context view
 
 ```mermaid
 flowchart TB
- U[Usuário empresarial] --> B[Navegador]
- B --> F[Frontend React e TypeScript]
- F -->|HTTPS e JSON| A[API FastAPI]
- A --> S[Serviços de aplicação]
- S --> D[Domínios de negócio]
+ U[Business user] --> B[Browser]
+ B --> F[React and TypeScript frontend]
+ F -->|HTTPS and JSON| A[FastAPI API]
+ A --> S[Application services]
+ S --> D[Business domains]
  D --> O[SQLAlchemy]
  O --> DB[(PostgreSQL)]
- A --> L[Logs e auditoria]
+ A --> L[Logs and audit]
 ```
 
-O navegador não possui autoridade sobre identidade, escopo empresarial, estado financeiro ou saldo de estoque. A API valida autenticação, autorização, integridade e regras de negócio antes de executar alterações.
+The browser is not an authority for identity, company scope, financial state, or inventory balance. The API validates authentication, authorization, integrity, and business rules before performing changes.
 
-## 5. Camadas e responsabilidades
+## 5. Layers and responsibilities
 
-| Camada | Responsabilidade | Limite arquitetural |
+| Layer | Responsibility | Architectural boundary |
 |---|---|---|
-| Transporte | HTTP, schemas, autenticação e serialização | Não concentrar regra de negócio |
-| Aplicação | Orquestração de casos de uso e transações | Não expor detalhes de infraestrutura |
-| Domínio | Invariantes, estados e políticas | Independência do transporte |
-| Infraestrutura | Banco, integrações e configuração | Implementar contratos definidos |
-| Apresentação | Páginas, componentes e navegação | Não ser autoridade de acesso |
-| Compartilhada | Segurança, observabilidade e utilitários | Evitar abstrações sem consumidores |
+| Transport | HTTP, schemas, authentication, and serialization | Do not centralize business rules here |
+| Application | Use-case orchestration and transactions | Do not expose infrastructure details |
+| Domain | Invariants, states, and policies | Independent from transport |
+| Infrastructure | Database, integrations, and configuration | Implement defined contracts |
+| Presentation | Pages, components, and navigation | Not an access authority |
+| Shared | Security, observability, and utilities | Avoid abstractions without consumers |
 
-Controladores devem permanecer coesos. Regras como impedir saída de estoque superior ao saldo disponível ou associação de filial a empresa incompatível devem ser verificadas no servidor e cobertas por testes.
+Controllers should remain cohesive. Rules such as preventing inventory issues greater than the available balance or associating a branch with an incompatible company must be enforced on the server and covered by tests.
 
-## 6. Fronteiras de domínio
+## 6. Domain boundaries
 
-| Domínio | Responsabilidade | Integrações de referência |
+| Domain | Responsibility | Reference integrations |
 |---|---|---|
-| Plataforma | Empresas, filiais, usuários e papéis | Identidade e persistência |
-| Cadastros | Clientes, fornecedores e produtos | Plataforma |
-| Estoque | Depósitos, saldos e movimentos | Cadastros |
-| Compras | Solicitações, cotações, pedidos e recebimentos | Estoque e financeiro |
-| Vendas | Propostas, pedidos e atendimento | Estoque e financeiro |
-| Financeiro | Obrigações, liquidações e lançamentos | Cadastros |
-| Logística | Expedição, rotas e entregas | Vendas e estoque |
-| Pessoas | Estrutura administrativa | Plataforma |
-| Relatórios | Consultas e indicadores | Interfaces de leitura |
-| Integrações | Comunicação com provedores externos | Contratos explícitos |
+| Platform | Companies, branches, users, and roles | Identity and persistence |
+| Master data | Customers, suppliers, and products | Platform |
+| Inventory | Warehouses, balances, and movements | Master data |
+| Purchasing | Requests, quotations, orders, and receipts | Inventory and finance |
+| Sales | Proposals, orders, and customer service | Inventory and finance |
+| Finance | Liabilities, settlements, and entries | Master data |
+| Logistics | Dispatch, routes, and deliveries | Sales and inventory |
+| People | Administrative structure | Platform |
+| Reports | Queries and indicators | Read interfaces |
+| Integrations | Communication with external providers | Explicit contracts |
 
-A tabela representa organização-alvo; a presença de um domínio não comprova que seus casos de uso estejam implementados.
+The table represents the target organization; the presence of a domain does not prove that its use cases have been implemented.
 
-## 7. Regras de dependência
+## 7. Dependency rules
 
-1. Um domínio não deve alterar diretamente modelos privados de outro domínio.
-2. Consultas cruzadas devem utilizar interfaces de leitura ou serviços publicados.
-3. Operações multi domínio devem declarar o proprietário da transação e as invariantes preservadas.
-4. Dependências devem apontar para contratos estáveis e evitar ciclos.
-5. Eventos internos devem possuir nome, versão, produtor, consumidores e política de repetição.
-6. Filas e mensageria somente devem ser introduzidas quando houver requisito operacional verificável.
+1. A domain must not directly change another domain's private models.
+2. Cross-domain queries should use read interfaces or published services.
+3. Multi-domain operations must declare the transaction owner and preserved invariants.
+4. Dependencies must point to stable contracts and avoid cycles.
+5. Internal events must define a name, version, producer, consumers, and retry policy.
+6. Queues and messaging should only be introduced when there is a verifiable operational requirement.
 
-## 8. Fluxo de requisição
+## 8. Request flow
 
 ```mermaid
 sequenceDiagram
- participant C as Cliente
- participant R as Rota FastAPI
- participant A as Autorização
- participant S as Serviço
- participant D as Domínio
- participant P as Persistência
- C->>R: Requisição HTTP
- R->>A: Validar identidade e escopo
- A-->>R: Contexto autenticado
- R->>S: Invocar caso de uso
- S->>D: Validar invariantes
- S->>P: Operação transacional
- P-->>S: Resultado
- S-->>R: Resultado do caso de uso
- R-->>C: Resposta serializada
+ participant C as Client
+ participant R as FastAPI route
+ participant A as Authorization
+ participant S as Service
+ participant D as Domain
+ participant P as Persistence
+ C->>R: HTTP request
+ R->>A: Validate identity and scope
+ A-->>R: Authenticated context
+ R->>S: Invoke use case
+ S->>D: Validate invariants
+ S->>P: Transactional operation
+ P-->>S: Result
+ S-->>R: Use-case result
+ R-->>C: Serialized response
 ```
 
-O fluxo é conceitual e deve ser confirmado por endpoint.
+This flow is conceptual and must be verified for each endpoint.
 
-## 9. Persistência e consistência
+## 9. Persistence and consistency
 
-PostgreSQL é o repositório transacional de referência. SQLAlchemy mapeia entidades e consultas; Alembic controla a evolução do esquema. Mudanças estruturais devem ser entregues por migrações versionadas, revisadas e testadas em banco compatível com o ambiente-alvo.
+PostgreSQL is the reference transactional repository. SQLAlchemy maps entities and queries; Alembic controls schema evolution. Structural changes must be delivered through versioned migrations that are reviewed and tested against a database compatible with the target environment.
 
-Requisitos:
-- chaves estrangeiras e restrições de unicidade coerentes;
-- valores monetários em tipos decimais;
-- quantidades com precisão e unidade definidas;
-- datas com semântica de fuso horário;
-- transações com limites explícitos;
-- histórico preservado para movimentos financeiros e de estoque;
-- índices justificados por consultas e planos de execução.
+Requirements:
+- coherent foreign keys and uniqueness constraints;
+- monetary values stored using decimal types;
+- quantities with defined precision and units;
+- dates with explicit time-zone semantics;
+- explicit transaction boundaries;
+- preserved history for financial and inventory movements;
+- indexes justified by queries and execution plans.
 
-A leitura de saldo seguida de gravação não garante consistência sob concorrência. Operações críticas devem avaliar bloqueios, isolamento transacional, restrições e atualização atômica. Testes concorrentes devem demonstrar preservação das invariantes.
+Reading a balance and then writing it does not guarantee consistency under concurrency. Critical operations must assess locking, transaction isolation, constraints, and atomic updates. Concurrent tests must demonstrate preservation of invariants.
 
-## 10. Isolamento multiempresa
+## 10. Multi-company isolation
 
-O contexto empresarial deve derivar da identidade autenticada e de associações verificadas no servidor. Identificadores enviados pelo navegador são dados de entrada, não provas de autorização. Consultas devem limitar resultados ao escopo autorizado antes da serialização. Testes negativos entre empresas distintas são requisito de regressão.
+The company context must derive from the authenticated identity and associations verified on the server. Identifiers sent by the browser are input data, not proof of authorization. Queries must restrict results to the authorized scope before serialization. Negative tests across distinct companies are a regression requirement.
 
 ## 11. Frontend
 
-A interface deve separar páginas, componentes, serviços HTTP, tipos, estilos e estado compartilhado. A camada de serviços centraliza configuração HTTP, serialização e tratamento de erros. Tipos TypeScript não substituem validação no backend. Estados de carregamento, falha, vazio, sucesso e ausência de permissão devem ser representados explicitamente.
+The interface should separate pages, components, HTTP services, types, styles, and shared state. The service layer centralizes HTTP configuration, serialization, and error handling. TypeScript types do not replace backend validation. Loading, failure, empty, success, and permission-denied states must be represented explicitly.
 
-## 12. Segurança e observabilidade
+## 12. Security and observability
 
-A segurança deve contemplar autenticação, autorização, isolamento, validação, proteção de segredos, tratamento de erros, auditoria e atualização de dependências. Controles futuros, como MFA, revogação de sessão e rate limiting, não devem ser descritos como ativos sem evidência.
+Security must cover authentication, authorization, isolation, validation, secret protection, error handling, auditing, and dependency updates. Future controls, such as MFA, session revocation, and rate limiting, must not be described as active without evidence.
 
-Logs estruturados devem permitir correlação e diagnóstico sem registrar senhas, tokens ou dados pessoais desnecessários. Liveness indica que o processo responde; readiness verifica se dependências essenciais permitem atender tráfego.
+Structured logs should support correlation and diagnosis without recording passwords, tokens, or unnecessary personal data. Liveness indicates that the process responds; readiness checks whether essential dependencies allow it to serve traffic.
 
-## 13. Testes e implantação
+## 13. Testing and deployment
 
-A estratégia deve contemplar testes unitários, integração, API, interface, ponta a ponta, segurança, concorrência e migração. A CI comprova somente os comandos configurados, não homologação ou prontidão para produção.
+The strategy should include unit, integration, API, interface, end-to-end, security, concurrency, and migration tests. CI proves only the configured commands, not acceptance or production readiness.
 
-Ambientes devem possuir configurações e credenciais independentes. Antes de publicar, verificar migrações, HTTPS, CORS, conectividade, backup, restauração, health checks e plano de reversão.
+Environments must have independent configuration and credentials. Before release, verify migrations, HTTPS, CORS, connectivity, backup, restoration, health checks, and rollback procedures.
 
-## 14. Critérios de conclusão de módulo
+## 14. Module completion criteria
 
-Um módulo somente pode ser considerado concluído quando requisitos estiverem definidos; regras e estados documentados; modelos e migrações revisados; endpoints validados; autorização e isolamento testados; interface integrada quando aplicável; tratamento de falhas e observabilidade adequados; testes executados; documentação atualizada; e evidências disponíveis.
+A module may only be considered complete when requirements are defined; rules and states are documented; models and migrations are reviewed; endpoints are validated; authorization and isolation are tested; the interface is integrated where applicable; failure handling and observability are adequate; tests have been executed; documentation is updated; and evidence is available.
 
-## 15. Documentos relacionados
+## 15. Related documents
 
-- [Requisitos](documentacao/ESPECIFICACAO-DE-REQUISITOS.md)
-- [Modelo de dados](documentacao/MODELO-DE-DADOS-E-INTEGRIDADE.md)
-- [Segurança](documentacao/SEGURANCA-E-AMEACAS.md)
-- [Operação](documentacao/OPERACAO-E-CONTINUIDADE.md)
-- [Qualidade](documentacao/ESTRATEGIA-DE-QUALIDADE.md)
+- [Requirements specification](docs/REQUIREMENTS-SPECIFICATION.md)
+- [Data model and integrity](docs/DATA-MODEL-AND-INTEGRITY-GUIDE.md)
+- [Security and threats](docs/SECURITY-AND-THREATS-GUIDE.md)
+- [Operations and continuity](docs/OPERATIONS-AND-CONTINUITY-GUIDE.md)
+- [Quality strategy](docs/QUALITY-STRATEGY.md)
