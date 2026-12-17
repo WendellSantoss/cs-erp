@@ -13,6 +13,8 @@ Prefixo: /api/v1/workflows
 | PATCH | /{modulo}/{operacao}/{id}/situacao | Alterar situação de registros com transição validada |
 | PATCH | /estoque/reservas/{id}/cancelar | Cancelar reserva ativa |
 | GET | /indicadores-resumo | Consolidar registros, documentos e vencimentos |
+| GET | /auditoria | Consultar eventos de auditoria da empresa (administrador) |
+| GET | /relatorio-csv/{modulo} | Exportar registros e documentos em CSV com proteção contra fórmulas |
 
 Todas as rotas exigem autenticação Bearer. A autorização verifica os papéis vinculados ao usuário e o escopo da empresa.
 
@@ -97,7 +99,7 @@ Criação, alteração de situação, cancelamento de reserva e movimentações 
 
 ## Indicadores e exportação
 
-O endpoint GET /api/v1/workflows/indicadores-resumo retorna totais por módulo, situação de documentos, valores agregados e documentos vencidos. O workspace também disponibiliza exportação CSV de documentos por módulo em GET /api/v1/workspace/reports/documents.csv?module=<modulo>.
+O endpoint GET /api/v1/workflows/indicadores-resumo retorna totais por módulo, situação de documentos, valores agregados e documentos vencidos. A API disponibiliza exportação CSV consolidada de registros e documentos por módulo em GET /api/v1/workflows/relatorio-csv/{modulo}. O workspace também mantém a exportação de documentos em GET /api/v1/workspace/reports/documents.csv?module=<modulo>.
 
 ## Limites atuais
 
