@@ -172,7 +172,7 @@ def list_workflows(module: str, operation: str,
         ).order_by(ERPRecord.created_at.desc(), ERPRecord.id.desc()).offset(offset).limit(limit).all()
     return [_result(resource, item, module, operation) for item in items]
 
-@router.get("/indicadores/resumo")
+@router.get("/indicadores-resumo")
 def workflow_summary(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     records = db.query(ERPRecord.module, func.count(ERPRecord.id)).filter_by(
         company_id=user.company_id
