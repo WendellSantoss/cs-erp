@@ -1,11 +1,11 @@
-# inventory
+# Inventory
 
-Espaço para evolução do domínio de estoque; a pasta não indica implementação concluída.
+Reserved for future development of the inventory domain; this directory does not indicate completed implementation.
 
-## Orientações
+## Guidelines
 
-- Mantenha aqui arquivos relacionados a esta responsabilidade.
-- Documente decisões e alterações relevantes.
-- Não versione segredos nem dados reais de clientes.
-- Inclua testes e documentação quando houver implementação.
-- Esta pasta, por si só, não significa que a funcionalidade esteja concluída.
+- Keep files related to this responsibility here.
+- Document relevant decisions and changes.
+- Never commit secrets or real customer data.
+- Include tests and documentation when implementation is added.
+- The existence of this directory does not, by itself, mean the feature is complete.
