@@ -27,6 +27,19 @@ O **CS-ERP** é uma plataforma web modular para centralizar cadastros, operaçõ
 - [Documentação](#documentação)
 - [Licença](#licença)
 
+
+## Documentos principais
+
+- [Arquitetura](ARCHITECTURE.md)
+- [Plano de evolução](ROADMAP.md)
+- [Histórico de alterações](CHANGELOG.md)
+- [Suporte](SUPPORT.md)
+- [Governança](GOVERNANCE.md)
+- [Acessibilidade](ACCESSIBILITY.md)
+- [Como contribuir](CONTRIBUTING.md)
+- [Código de conduta](CODE_OF_CONDUCT.md)
+- [Segurança](SECURITY.md)
+
 ## Visão geral
 
 O objetivo é organizar processos empresariais em domínios independentes, mantendo identidade, autorização, auditoria e persistência compartilhadas. A estratégia inicial é um **monólito modular**, com implantação simples e limites explícitos entre os módulos, evitando a complexidade prematura de serviços distribuídos.
