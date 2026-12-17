@@ -1,56 +1,140 @@
-# Visão arquitetural
+# Arquitetura de Software do CS-ERP
 
-## Objetivo
+## 1. Finalidade e autoridade
 
-Este documento registra a visão arquitetural de alto nível do CS-ERP. A implementação evolui continuamente; detalhes concretos devem ser confirmados no código e nas configurações do repositório.
+Este documento estabelece a arquitetura de referência: decomposição lógica, fronteiras de domínio, responsabilidades, fluxo de execução, persistência, segurança, integração, implantação e evolução. Deve ser lido em conjunto com o código, migrações Alembic, configurações e testes. Em caso de divergência, o comportamento efetivo é determinado pelos artefatos executáveis. Uma capacidade planejada não deve ser interpretada como funcionalidade disponível.
 
-## Estilo arquitetural
+## 2. Contexto do produto
 
-A direção atual é um monólito modular: uma aplicação implantável, organizada em domínios e componentes com responsabilidades delimitadas. Essa abordagem busca reduzir complexidade operacional sem abandonar a separação lógica entre módulos.
+O CS-ERP é concebido como plataforma integrada de gestão empresarial para centralizar cadastros, processos administrativos, movimentações operacionais e informações gerenciais. A arquitetura deve preservar consistência transacional, isolamento multiempresa, rastreabilidade e evolução incremental.
 
-## Visão de contexto
+## 3. Estilo arquitetural
 
-```text
-Pessoa usuária
-     |
-Navegador web
-     |
-Frontend React + TypeScript
-     | HTTP / JSON
-API FastAPI
-     |
-Serviços e regras de domínio
-     |
-SQLAlchemy
-     |
-PostgreSQL
+A direção atual é um monólito modular, com aplicações de apresentação e servidor separadas. O backend utiliza FastAPI/Python; o frontend utiliza React, TypeScript e Vite; a persistência de referência utiliza PostgreSQL, SQLAlchemy e Alembic.
+
+A escolha reduz complexidade operacional prematura e mantém operações que exigem consistência no mesmo limite transacional. Microsserviços somente devem ser considerados quando existir evidência de necessidade independente de escala, isolamento de falhas, ciclo de implantação autônomo, restrição regulatória ou autonomia organizacional. A análise deve contabilizar latência, consistência eventual, idempotência, retentativas, observabilidade, segurança entre serviços e custo operacional.
+
+## 4. Visão de contexto
+
+```mermaid
+flowchart TB
+ U[Usuário empresarial] --> B[Navegador]
+ B --> F[Frontend React e TypeScript]
+ F -->|HTTPS e JSON| A[API FastAPI]
+ A --> S[Serviços de aplicação]
+ S --> D[Domínios de negócio]
+ D --> O[SQLAlchemy]
+ O --> DB[(PostgreSQL)]
+ A --> L[Logs e auditoria]
 ```
 
-## Camadas e responsabilidades
+O navegador não possui autoridade sobre identidade, escopo empresarial, estado financeiro ou saldo de estoque. A API valida autenticação, autorização, integridade e regras de negócio antes de executar alterações.
 
-| Camada | Responsabilidade |
-|---|---|
-| Interface | Páginas, componentes, formulários e navegação |
-| API | Rotas HTTP, validação de contratos e autenticação |
-| Aplicação | Coordenação dos casos de uso |
-| Domínio | Regras e invariantes empresariais |
-| Persistência | Modelos, consultas, transações e migrações |
-| Operação | Configuração, contêineres, logs e automações |
+## 5. Camadas e responsabilidades
 
-## Diretrizes
+| Camada | Responsabilidade | Limite arquitetural |
+|---|---|---|
+| Transporte | HTTP, schemas, autenticação e serialização | Não concentrar regra de negócio |
+| Aplicação | Orquestração de casos de uso e transações | Não expor detalhes de infraestrutura |
+| Domínio | Invariantes, estados e políticas | Independência do transporte |
+| Infraestrutura | Banco, integrações e configuração | Implementar contratos definidos |
+| Apresentação | Páginas, componentes e navegação | Não ser autoridade de acesso |
+| Compartilhada | Segurança, observabilidade e utilitários | Evitar abstrações sem consumidores |
 
-- Aplicar autorização no backend em todas as operações protegidas.
-- Garantir que consultas e alterações respeitem o escopo da empresa.
-- Manter regras de negócio fora de componentes visuais e controladores HTTP sempre que possível.
-- Utilizar transações para operações que precisam preservar consistência.
-- Não armazenar segredos no código-fonte.
-- Registrar decisões arquiteturais relevantes e suas consequências.
-- Cobrir regras críticas com testes automatizados.
+Controladores devem permanecer coesos. Regras como impedir saída de estoque superior ao saldo disponível ou associação de filial a empresa incompatível devem ser verificadas no servidor e cobertas por testes.
 
-## Tecnologias de referência
+## 6. Fronteiras de domínio
 
-A base documentada utiliza Python/FastAPI, SQLAlchemy, Alembic, PostgreSQL, React, TypeScript e Vite. Consulte os arquivos de dependências e configurações para as versões efetivamente adotadas.
+| Domínio | Responsabilidade | Integrações de referência |
+|---|---|---|
+| Plataforma | Empresas, filiais, usuários e papéis | Identidade e persistência |
+| Cadastros | Clientes, fornecedores e produtos | Plataforma |
+| Estoque | Depósitos, saldos e movimentos | Cadastros |
+| Compras | Solicitações, cotações, pedidos e recebimentos | Estoque e financeiro |
+| Vendas | Propostas, pedidos e atendimento | Estoque e financeiro |
+| Financeiro | Obrigações, liquidações e lançamentos | Cadastros |
+| Logística | Expedição, rotas e entregas | Vendas e estoque |
+| Pessoas | Estrutura administrativa | Plataforma |
+| Relatórios | Consultas e indicadores | Interfaces de leitura |
+| Integrações | Comunicação com provedores externos | Contratos explícitos |
 
-## Decisões e mudanças
+A tabela representa organização-alvo; a presença de um domínio não comprova que seus casos de uso estejam implementados.
 
-Mudanças arquiteturais devem ser propostas por pull request. Quando uma decisão tiver impacto amplo ou difícil reversão, registre contexto, alternativas consideradas, decisão e consequências em um documento de decisão arquitetural.
+## 7. Regras de dependência
+
+1. Um domínio não deve alterar diretamente modelos privados de outro domínio.
+2. Consultas cruzadas devem utilizar interfaces de leitura ou serviços publicados.
+3. Operações multi domínio devem declarar o proprietário da transação e as invariantes preservadas.
+4. Dependências devem apontar para contratos estáveis e evitar ciclos.
+5. Eventos internos devem possuir nome, versão, produtor, consumidores e política de repetição.
+6. Filas e mensageria somente devem ser introduzidas quando houver requisito operacional verificável.
+
+## 8. Fluxo de requisição
+
+```mermaid
+sequenceDiagram
+ participant C as Cliente
+ participant R as Rota FastAPI
+ participant A as Autorização
+ participant S as Serviço
+ participant D as Domínio
+ participant P as Persistência
+ C->>R: Requisição HTTP
+ R->>A: Validar identidade e escopo
+ A-->>R: Contexto autenticado
+ R->>S: Invocar caso de uso
+ S->>D: Validar invariantes
+ S->>P: Operação transacional
+ P-->>S: Resultado
+ S-->>R: Resultado do caso de uso
+ R-->>C: Resposta serializada
+```
+
+O fluxo é conceitual e deve ser confirmado por endpoint.
+
+## 9. Persistência e consistência
+
+PostgreSQL é o repositório transacional de referência. SQLAlchemy mapeia entidades e consultas; Alembic controla a evolução do esquema. Mudanças estruturais devem ser entregues por migrações versionadas, revisadas e testadas em banco compatível com o ambiente-alvo.
+
+Requisitos:
+- chaves estrangeiras e restrições de unicidade coerentes;
+- valores monetários em tipos decimais;
+- quantidades com precisão e unidade definidas;
+- datas com semântica de fuso horário;
+- transações com limites explícitos;
+- histórico preservado para movimentos financeiros e de estoque;
+- índices justificados por consultas e planos de execução.
+
+A leitura de saldo seguida de gravação não garante consistência sob concorrência. Operações críticas devem avaliar bloqueios, isolamento transacional, restrições e atualização atômica. Testes concorrentes devem demonstrar preservação das invariantes.
+
+## 10. Isolamento multiempresa
+
+O contexto empresarial deve derivar da identidade autenticada e de associações verificadas no servidor. Identificadores enviados pelo navegador são dados de entrada, não provas de autorização. Consultas devem limitar resultados ao escopo autorizado antes da serialização. Testes negativos entre empresas distintas são requisito de regressão.
+
+## 11. Frontend
+
+A interface deve separar páginas, componentes, serviços HTTP, tipos, estilos e estado compartilhado. A camada de serviços centraliza configuração HTTP, serialização e tratamento de erros. Tipos TypeScript não substituem validação no backend. Estados de carregamento, falha, vazio, sucesso e ausência de permissão devem ser representados explicitamente.
+
+## 12. Segurança e observabilidade
+
+A segurança deve contemplar autenticação, autorização, isolamento, validação, proteção de segredos, tratamento de erros, auditoria e atualização de dependências. Controles futuros, como MFA, revogação de sessão e rate limiting, não devem ser descritos como ativos sem evidência.
+
+Logs estruturados devem permitir correlação e diagnóstico sem registrar senhas, tokens ou dados pessoais desnecessários. Liveness indica que o processo responde; readiness verifica se dependências essenciais permitem atender tráfego.
+
+## 13. Testes e implantação
+
+A estratégia deve contemplar testes unitários, integração, API, interface, ponta a ponta, segurança, concorrência e migração. A CI comprova somente os comandos configurados, não homologação ou prontidão para produção.
+
+Ambientes devem possuir configurações e credenciais independentes. Antes de publicar, verificar migrações, HTTPS, CORS, conectividade, backup, restauração, health checks e plano de reversão.
+
+## 14. Critérios de conclusão de módulo
+
+Um módulo somente pode ser considerado concluído quando requisitos estiverem definidos; regras e estados documentados; modelos e migrações revisados; endpoints validados; autorização e isolamento testados; interface integrada quando aplicável; tratamento de falhas e observabilidade adequados; testes executados; documentação atualizada; e evidências disponíveis.
+
+## 15. Documentos relacionados
+
+- [Requisitos](documentacao/ESPECIFICACAO-DE-REQUISITOS.md)
+- [Modelo de dados](documentacao/MODELO-DE-DADOS-E-INTEGRIDADE.md)
+- [Segurança](documentacao/SEGURANCA-E-AMEACAS.md)
+- [Operação](documentacao/OPERACAO-E-CONTINUIDADE.md)
+- [Qualidade](documentacao/ESTRATEGIA-DE-QUALIDADE.md)
