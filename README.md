@@ -7,9 +7,9 @@
 
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![React](https://img.shields.io/badge/Frontend-React-61DAFB?logo=react&logoColor=20232A)](https://react.dev/)
+[![React](https://img.shields.io/badge/Interface-React-61DAFB?logo=react&logoColor=20232A)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![PostgreSQL](https://img.shields.io/badge/Banco%20de%20dados-PostgreSQL-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![License](https://img.shields.io/badge/Status-Em%20desenvolvimento-orange)](#estado-do-projeto)
 
 [Visão geral](#visão-geral) · [Arquitetura](#arquitetura-de-software) · [Módulos](#domínios-e-módulos) · [Instalação](#instalação-e-execução) · [Interface](#experiência-de-uso-e-animações) · [Qualidade](#qualidade-e-testes) · [Documentação](#documentação-técnica)
@@ -28,7 +28,7 @@ O projeto encontra-se em desenvolvimento. A documentação descreve tanto compon
 
 ### Objetivos de engenharia
 
-- Centralizar dados operacionais em uma plataforma com fronteiras de domínio explícitas.
+- Centralizar dados operacionais em uma plataforma com limites dos domínios explícitas.
 - Preservar integridade referencial e consistência transacional nas operações críticas.
 - Aplicar autenticação e autorização no servidor, com isolamento entre contextos empresariais.
 - Manter contratos de API previsíveis, versionáveis e documentados.
@@ -67,14 +67,14 @@ flowchart TD
 
 ### 3.1 Estilo arquitetural
 
-A direção arquitetural adotada é um **monólito modular**, com frontend desacoplado do backend por contratos HTTP. Essa abordagem mantém a complexidade operacional sob controle enquanto as fronteiras de domínio são consolidadas. A decomposição em microsserviços não deve ocorrer apenas por tendência tecnológica: exige justificativa por escala independente, isolamento de falhas, autonomia de implantação, requisitos regulatórios ou limites organizacionais concretos.
+A direção arquitetural adotada é um **monólito modular**, com interface desacoplada do servidor por contratos HTTP. Essa abordagem mantém a complexidade operacional sob controle enquanto as limites dos domínios são consolidadas. A decomposição em microsserviços não deve ocorrer apenas por tendência tecnológica: exige justificativa por escala independente, isolamento de falhas, autonomia de implantação, requisitos regulatórios ou limites organizacionais concretos.
 
 ### 3.2 Visão lógica
 
 ```mermaid
 flowchart TB
     U[Usuário] --> WEB[Navegador]
-    WEB --> FE[Frontend React + TypeScript]
+    WEB --> FE[Interface React + TypeScript]
     FE -->|HTTPS / JSON| API[API FastAPI]
     API --> AUTH[Autenticação e autorização]
     API --> APP[Serviços de aplicação]
@@ -170,11 +170,11 @@ A API constitui a fronteira de confiança. A interface pode ocultar ações indi
 
 ### Isolamento multiempresa
 
-Identificadores enviados pelo navegador são parâmetros de entrada, não evidência de autorização. O contexto empresarial deve ser derivado da identidade autenticada e das associações verificadas no backend. Consultas, relacionamentos e operações de escrita precisam respeitar esse escopo. Testes negativos entre organizações são indispensáveis para validar a fronteira.
+Identificadores enviados pelo navegador são parâmetros de entrada, não evidência de autorização. O contexto empresarial deve ser derivado da identidade autenticada e das associações verificadas no servidor. Consultas, relacionamentos e operações de escrita precisam respeitar esse escopo. Testes negativos entre organizações são indispensáveis para validar a fronteira.
 
 ### Observação sobre maturidade
 
-O repositório contém mecanismos de autenticação e modelos de plataforma, mas isso não deve ser interpretado como prova de que todos os controles avançados — como MFA, rotação de refresh tokens, revogação centralizada de sessões, rate limiting abrangente e auditoria completa — estejam implementados. Consulte [SECURITY.md](SECURITY.md) e [documentação de ameaças](documentacao/SEGURANCA-E-AMEACAS.md).
+O repositório contém mecanismos de autenticação e modelos de plataforma, mas isso não deve ser interpretado como prova de que todos os controles avançados — como MFA, rotação de tokens de renovação, revogação centralizada de sessões, limitação abrangente de requisições e auditoria completa — estejam implementados. Consulte [SECURITY.md](SECURITY.md) e [documentação de ameaças](documentacao/SEGURANCA-E-AMEACAS.md).
 
 ## 6. Persistência e integridade dos dados
 
@@ -191,7 +191,7 @@ A camada relacional utiliza PostgreSQL como banco de referência, SQLAlchemy par
 7. Avaliar concorrência em operações que alteram saldos.
 8. Criar índices a partir de consultas e planos de execução observados.
 9. Versionar alterações estruturais por migrações revisadas.
-10. Planejar retenção, backup e restauração.
+10. Planejar retenção, cópia de segurança e restauração.
 
 ### Consistência de estoque e financeiro
 
@@ -217,15 +217,15 @@ As animações devem ser curtas, previsíveis e não bloquear a execução de ta
 
 | Componente | Tecnologia | Finalidade |
 |---|---|---|
-| Backend | Python / FastAPI | API e serviços de aplicação |
+| Servidor | Python / FastAPI | API e serviços de aplicação |
 | Persistência | PostgreSQL | Banco de dados relacional |
 | ORM | SQLAlchemy | Mapeamento e consultas |
 | Migrações | Alembic | Evolução versionada do esquema |
-| Frontend | React | Composição de interface |
-| Linguagem do frontend | TypeScript | Tipagem estática |
-| Build e desenvolvimento | Vite | Servidor local e empacotamento |
+| Interface | React | Composição de interface |
+| Linguagem da interface | TypeScript | Tipagem estática |
+| Compilação e desenvolvimento | Vite | Servidor local e empacotamento |
 | Ícones | Lucide React | Iconografia |
-| Testes frontend | Vitest | Execução de testes |
+| Testes da interface | Vitest | Execução de testes |
 | Conteinerização | Docker / Compose | Padronização de ambiente |
 
 Versões efetivas devem ser verificadas em `pyproject.toml`, `package.json`, lockfiles e arquivos de implantação.
@@ -301,7 +301,7 @@ docker compose down
 
 **Atenção:** `docker compose down -v` remove o volume e apaga os dados persistidos. Não utilize essa opção se quiser preservar o banco.
 
-### Executar o frontend separadamente
+### Executar a interface separadamente
 
 ```bash
 cd frontend
@@ -375,14 +375,14 @@ Backend: consulte as dependências de desenvolvimento e os comandos de teste def
 
 ## 12. Observabilidade e operação
 
-A operação deve prever logs estruturados, métricas, verificações de saúde, diagnóstico de dependências, backup, restauração e resposta a incidentes. Informações sensíveis — senhas, tokens, chaves e dados pessoais desnecessários — não devem ser incluídas em logs.
+A operação deve prever logs estruturados, métricas, verificações de saúde, diagnóstico de dependências, cópia de segurança, restauração e resposta a incidentes. Informações sensíveis — senhas, tokens, chaves e dados pessoais desnecessários — não devem ser incluídas em logs.
 
 O repositório documenta rotas de saúde, incluindo `/api/v1/health` e `/api/v1/ready`; a semântica e as dependências efetivamente verificadas devem ser confirmadas no código da versão implantada.
 
 ### Continuidade
 
 - Definir RPO e RTO conforme criticidade aprovada.
-- Monitorar falhas de backup.
+- Monitorar falhas de cópia de segurança.
 - Executar testes periódicos de restauração.
 - Manter procedimento de reversão de implantação.
 - Registrar incidentes e ações corretivas.
@@ -417,7 +417,7 @@ Antes de iniciar uma mudança ampla:
 
 ## 16. Estado do projeto
 
-O CS-ERP está em desenvolvimento ativo. A interface e a API possuem funcionalidades iniciais, enquanto diversas áreas permanecem em expansão ou planejamento. Não considere o projeto pronto para produção sem homologação funcional, revisão de segurança, testes de integração, validação de desempenho, configuração operacional, política de backup e aprovação dos responsáveis.
+O CS-ERP está em desenvolvimento ativo. A interface e a API possuem funcionalidades iniciais, enquanto diversas áreas permanecem em expansão ou planejamento. Não considere o projeto pronto para produção sem homologação funcional, revisão de segurança, testes de integração, validação de desempenho, configuração operacional, política de cópia de segurança e aprovação dos responsáveis.
 
 A maturidade deve ser acompanhada por funcionalidade:
 
@@ -430,7 +430,7 @@ A maturidade deve ser acompanhada por funcionalidade:
 
 | Documento | Descrição |
 |---|---|
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Arquitetura, camadas e fronteiras de domínio |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Arquitetura, camadas e limites dos domínios |
 | [documentacao/README.md](documentacao/README.md) | Índice da documentação de engenharia |
 | [Especificação de requisitos](documentacao/ESPECIFICACAO-DE-REQUISITOS.md) | Requisitos funcionais e não funcionais |
 | [Modelo de dados](documentacao/MODELO-DE-DADOS-E-INTEGRIDADE.md) | Persistência e integridade |
