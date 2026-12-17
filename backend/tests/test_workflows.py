@@ -83,7 +83,7 @@ def test_domain_workflows_create_records_and_documents_with_company_scope():
         })
         assert invalid_dates.status_code == 422
 
-        summary = client.get("/api/v1/workflows/indicadores/resumo", headers=headers)
+        summary = client.get("/api/v1/workflows/indicadores-resumo", headers=headers)
         assert summary.status_code == 200
         assert summary.json()["registros_por_modulo"]["compras"] == 1
         assert summary.json()["documentos_por_modulo_situacao"][0]["valor"] == "1250.00"
