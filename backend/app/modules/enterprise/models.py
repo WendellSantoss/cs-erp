@@ -404,6 +404,165 @@ class IntegrationExecution(TenantRecord, Base):
     records_processed:Mapped[int]=mapped_column(Integer,default=0,nullable=False)
     error_message:Mapped[str|None]=mapped_column(Text)
 
+
+# COMPLEMENTOS DE COMPRAS
+class SupplierQuote(TenantRecord, Base):
+    __tablename__="supplier_quotes"
+    __table_args__=(UniqueConstraint("company_id","number",name="uq_supplier_quotes_number"),CheckConstraint("total>=0",name="ck_supplier_quote_total"))
+    request_id:Mapped[int|None]=mapped_column(ForeignKey("purchase_requests.id",ondelete="SET NULL"),index=True)
+    supplier_id:Mapped[int]=mapped_column(ForeignKey("suppliers.id",ondelete="RESTRICT"),index=True)
+    number:Mapped[str]=mapped_column(String(40),nullable=False)
+    status:Mapped[str]=mapped_column(String(24),default="recebida",nullable=False)
+    valid_until:Mapped[date|None]=mapped_column(Date)
+    delivery_days:Mapped[int|None]=mapped_column(Integer)
+    total:Mapped[Decimal]=mapped_column(Numeric(16,2),default=0,nullable=False)
+    payment_terms:Mapped[str|None]=mapped_column(String(160))
+    notes:Mapped[str|None]=mapped_column(Text)
+
+class SupplierQuoteItem(TenantRecord, Base):
+    __tablename__="supplier_quote_items"
+    quote_id:Mapped[int]=mapped_column(ForeignKey("supplier_quotes.id",ondelete="CASCADE"),index=True)
+    product_id:Mapped[int|None]=mapped_column(ForeignKey("products.id",ondelete="RESTRICT"))
+    description:Mapped[str]=mapped_column(String(240),nullable=False)
+    quantity:Mapped[Decimal]=mapped_column(Numeric(14,3),nullable=False)
+    unit_price:Mapped[Decimal]=mapped_column(Numeric(14,2),nullable=False)
+    __table_args__=(CheckConstraint("quantity>0 AND unit_price>=0",name="ck_supplier_quote_item_values"),)
+
+class PurchaseReturn(TenantRecord, Base):
+    __tablename__="purchase_returns"
+    __table_args__=(UniqueConstraint("company_id","number",name="uq_purchase_returns_number"),)
+    supplier_id:Mapped[int]=mapped_column(ForeignKey("suppliers.id",ondelete="RESTRICT"))
+    receipt_id:Mapped[int|None]=mapped_column(ForeignKey("goods_receipts.id",ondelete="SET NULL"))
+    number:Mapped[str]=mapped_column(String(40),nullable=False)
+    status:Mapped[str]=mapped_column(String(24),default="aberta",nullable=False)
+    returned_at:Mapped[date]=mapped_column(Date,nullable=False)
+    reason:Mapped[str]=mapped_column(String(240),nullable=False)
+
+class PurchaseReturnItem(TenantRecord, Base):
+    __tablename__="purchase_return_items"
+    return_id:Mapped[int]=mapped_column(ForeignKey("purchase_returns.id",ondelete="CASCADE"),index=True)
+    product_id:Mapped[int]=mapped_column(ForeignKey("products.id",ondelete="RESTRICT"))
+    quantity:Mapped[Decimal]=mapped_column(Numeric(14,3),nullable=False)
+    unit_cost:Mapped[Decimal]=mapped_column(Numeric(14,2),nullable=False)
+    __table_args__=(CheckConstraint("quantity>0 AND unit_cost>=0",name="ck_purchase_return_item_values"),)
+
+# COMPLEMENTOS DE VENDAS
+class SalesQuote(TenantRecord, Base):
+    __tablename__="sales_quotes"
+    __table_args__=(UniqueConstraint("company_id","number",name="uq_sales_quotes_number"),CheckConstraint("total>=0",name="ck_sales_quote_total"))
+    customer_id:Mapped[int]=mapped_column(ForeignKey("customers.id",ondelete="RESTRICT"),index=True)
+    opportunity_id:Mapped[int|None]=mapped_column(ForeignKey("sales_opportunities.id",ondelete="SET NULL"))
+    seller_id:Mapped[int|None]=mapped_column(ForeignKey("users.id",ondelete="SET NULL"))
+    number:Mapped[str]=mapped_column(String(40),nullable=False)
+    status:Mapped[str]=mapped_column(String(24),default="rascunho",nullable=False)
+    issued_at:Mapped[date]=mapped_column(Date,nullable=False)
+    valid_until:Mapped[date|None]=mapped_column(Date)
+    total:Mapped[Decimal]=mapped_column(Numeric(16,2),default=0,nullable=False)
+    notes:Mapped[str|None]=mapped_column(Text)
+
+class SalesQuoteItem(TenantRecord, Base):
+    __tablename__="sales_quote_items"
+    quote_id:Mapped[int]=mapped_column(ForeignKey("sales_quotes.id",ondelete="CASCADE"),index=True)
+    product_id:Mapped[int]=mapped_column(ForeignKey("products.id",ondelete="RESTRICT"))
+    description:Mapped[str]=mapped_column(String(240),nullable=False)
+    quantity:Mapped[Decimal]=mapped_column(Numeric(14,3),nullable=False)
+    unit_price:Mapped[Decimal]=mapped_column(Numeric(14,2),nullable=False)
+    discount:Mapped[Decimal]=mapped_column(Numeric(14,2),default=0,nullable=False)
+    __table_args__=(CheckConstraint("quantity>0 AND unit_price>=0 AND discount>=0",name="ck_sales_quote_item_values"),)
+
+class SalesReturn(TenantRecord, Base):
+    __tablename__="sales_returns"
+    __table_args__=(UniqueConstraint("company_id","number",name="uq_sales_returns_number"),)
+    sales_order_id:Mapped[int]=mapped_column(ForeignKey("sales_orders.id",ondelete="RESTRICT"),index=True)
+    customer_id:Mapped[int]=mapped_column(ForeignKey("customers.id",ondelete="RESTRICT"))
+    number:Mapped[str]=mapped_column(String(40),nullable=False)
+    status:Mapped[str]=mapped_column(String(24),default="solicitada",nullable=False)
+    returned_at:Mapped[date]=mapped_column(Date,nullable=False)
+    reason:Mapped[str]=mapped_column(String(240),nullable=False)
+
+class SalesReturnItem(TenantRecord, Base):
+    __tablename__="sales_return_items"
+    return_id:Mapped[int]=mapped_column(ForeignKey("sales_returns.id",ondelete="CASCADE"),index=True)
+    sales_order_item_id:Mapped[int]=mapped_column(ForeignKey("sales_order_items.id",ondelete="RESTRICT"))
+    product_id:Mapped[int]=mapped_column(ForeignKey("products.id",ondelete="RESTRICT"))
+    quantity:Mapped[Decimal]=mapped_column(Numeric(14,3),nullable=False)
+    unit_price:Mapped[Decimal]=mapped_column(Numeric(14,2),nullable=False)
+    __table_args__=(CheckConstraint("quantity>0 AND unit_price>=0",name="ck_sales_return_item_values"),)
+
+# ROTAS E COMPROVANTES DE ENTREGA
+class DeliveryRoute(TenantRecord, Base):
+    __tablename__="delivery_routes"
+    __table_args__=(UniqueConstraint("company_id","code",name="uq_delivery_routes_code"),)
+    vehicle_id:Mapped[int|None]=mapped_column(ForeignKey("fleet_vehicles.id",ondelete="SET NULL"))
+    driver_id:Mapped[int|None]=mapped_column(ForeignKey("employees.id",ondelete="SET NULL"))
+    code:Mapped[str]=mapped_column(String(40),nullable=False)
+    name:Mapped[str]=mapped_column(String(160),nullable=False)
+    route_date:Mapped[date]=mapped_column(Date,nullable=False)
+    status:Mapped[str]=mapped_column(String(24),default="planejada",nullable=False)
+    start_location:Mapped[str|None]=mapped_column(String(240))
+    end_location:Mapped[str|None]=mapped_column(String(240))
+
+class DeliveryProof(TenantRecord, Base):
+    __tablename__="delivery_proofs"
+    delivery_id:Mapped[int]=mapped_column(ForeignKey("deliveries.id",ondelete="CASCADE"),index=True)
+    received_by:Mapped[str]=mapped_column(String(160),nullable=False)
+    document_reference:Mapped[str|None]=mapped_column(String(100))
+    signed_at:Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now(),nullable=False)
+    latitude:Mapped[Decimal|None]=mapped_column(Numeric(10,7))
+    longitude:Mapped[Decimal|None]=mapped_column(Numeric(10,7))
+    notes:Mapped[str|None]=mapped_column(Text)
+
+# APLICAÇÕES AGRÍCOLAS
+class InputApplication(TenantRecord, Base):
+    __tablename__="input_applications"
+    season_id:Mapped[int]=mapped_column(ForeignKey("crop_seasons.id",ondelete="CASCADE"),index=True)
+    field_activity_id:Mapped[int|None]=mapped_column(ForeignKey("field_activities.id",ondelete="SET NULL"))
+    product_id:Mapped[int]=mapped_column(ForeignKey("products.id",ondelete="RESTRICT"))
+    applied_at:Mapped[date]=mapped_column(Date,nullable=False)
+    quantity:Mapped[Decimal]=mapped_column(Numeric(14,3),nullable=False)
+    unit:Mapped[str]=mapped_column(String(12),nullable=False)
+    application_method:Mapped[str|None]=mapped_column(String(100))
+    responsible_id:Mapped[int|None]=mapped_column(ForeignKey("employees.id",ondelete="SET NULL"))
+    __table_args__=(CheckConstraint("quantity>0",name="ck_input_application_quantity"),)
+
+# ROTEIRO E EXECUÇÃO INDUSTRIAL
+class ProductionOperation(TenantRecord, Base):
+    __tablename__="production_operations"
+    order_id:Mapped[int]=mapped_column(ForeignKey("production_orders.id",ondelete="CASCADE"),index=True)
+    sequence_number:Mapped[int]=mapped_column(Integer,nullable=False)
+    operation_name:Mapped[str]=mapped_column(String(140),nullable=False)
+    work_center:Mapped[str|None]=mapped_column(String(100))
+    status:Mapped[str]=mapped_column(String(24),default="pendente",nullable=False)
+    planned_minutes:Mapped[int|None]=mapped_column(Integer)
+    actual_minutes:Mapped[int|None]=mapped_column(Integer)
+    started_at:Mapped[datetime|None]=mapped_column(DateTime(timezone=True))
+    finished_at:Mapped[datetime|None]=mapped_column(DateTime(timezone=True))
+    __table_args__=(UniqueConstraint("company_id","order_id","sequence_number",name="uq_production_operation_sequence"),)
+
+# DESENVOLVIMENTO E AVALIAÇÃO DE PESSOAS
+class PerformanceReview(TenantRecord, Base):
+    __tablename__="performance_reviews"
+    employee_id:Mapped[int]=mapped_column(ForeignKey("employees.id",ondelete="CASCADE"),index=True)
+    reviewer_id:Mapped[int|None]=mapped_column(ForeignKey("employees.id",ondelete="SET NULL"))
+    period_start:Mapped[date]=mapped_column(Date,nullable=False)
+    period_end:Mapped[date]=mapped_column(Date,nullable=False)
+    score:Mapped[Decimal|None]=mapped_column(Numeric(6,2))
+    status:Mapped[str]=mapped_column(String(20),default="rascunho",nullable=False)
+    strengths:Mapped[str|None]=mapped_column(Text)
+    development_goals:Mapped[str|None]=mapped_column(Text)
+
+# PLANEJAMENTO DE MANUTENÇÃO E CICLO DE VIDA DOS ATIVOS
+class MaintenancePlan(TenantRecord, Base):
+    __tablename__="maintenance_plans"
+    __table_args__=(UniqueConstraint("company_id","code",name="uq_maintenance_plans_code"),)
+    asset_id:Mapped[int]=mapped_column(ForeignKey("assets.id",ondelete="CASCADE"),index=True)
+    code:Mapped[str]=mapped_column(String(40),nullable=False)
+    description:Mapped[str]=mapped_column(String(240),nullable=False)
+    frequency_days:Mapped[int]=mapped_column(Integer,nullable=False)
+    last_performed_at:Mapped[date|None]=mapped_column(Date)
+    next_due_at:Mapped[date|None]=mapped_column(Date)
+    active:Mapped[bool]=mapped_column(Boolean,default=True,nullable=False)
+
 ENTERPRISE_TABLES = [
     PurchaseRequest.__table__, PurchaseRequestItem.__table__, PurchaseOrder.__table__,
     PurchaseOrderItem.__table__, GoodsReceipt.__table__, GoodsReceiptItem.__table__,
@@ -415,4 +574,8 @@ ENTERPRISE_TABLES = [
     Asset.__table__, MaintenanceOrder.__table__, AssetMovement.__table__,
     Permission.__table__, RolePermission.__table__, AccessRequest.__table__, Approval.__table__,
     IntegrationConnection.__table__, IntegrationExecution.__table__,
+    SupplierQuote.__table__, SupplierQuoteItem.__table__, PurchaseReturn.__table__, PurchaseReturnItem.__table__,
+    SalesQuote.__table__, SalesQuoteItem.__table__, SalesReturn.__table__, SalesReturnItem.__table__,
+    DeliveryRoute.__table__, DeliveryProof.__table__, InputApplication.__table__, ProductionOperation.__table__,
+    PerformanceReview.__table__, MaintenancePlan.__table__,
 ]
