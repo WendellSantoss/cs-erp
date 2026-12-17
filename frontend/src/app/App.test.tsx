@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-describe("fundação do frontend", () => {
-  it("mantém a suíte de testes ativa", () => {
+describe("frontend foundation", () => {
+  it("keeps the test suite active", () => {
     expect("CS-ERP").toContain("ERP");
   });
 });
