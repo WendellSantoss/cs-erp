@@ -1,11 +1,11 @@
-# schemas
+# Schemas
 
-Contratos Pydantic de entrada e saída da API, organizados por domínio.
+Pydantic API input and output contracts, organized by domain.
 
-## Orientações
+## Guidelines
 
-- Mantenha aqui arquivos relacionados a esta responsabilidade.
-- Documente decisões e alterações relevantes.
-- Não versione segredos nem dados reais de clientes.
-- Inclua testes e documentação quando houver implementação.
-- Esta pasta, por si só, não significa que a funcionalidade esteja concluída.
+- Keep files related to this responsibility here.
+- Document relevant decisions and changes.
+- Never commit secrets or real customer data.
+- Include tests and documentation when implementation is added.
+- The existence of this directory does not, by itself, mean the feature is complete.
