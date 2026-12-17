@@ -27,7 +27,7 @@ export async function downloadCsv(path:string,filename:string):Promise<void>{
   const response=await fetch(`${API_URL}${path}`,{headers});
   if(!response.ok){
     const data=await response.json().catch(()=>({detail:"Unable to export the report"}));
-    throw new Error(data.detail??"Não foi possível exportar o relatório");
+    throw new Error(data.detail??"Unable to export the report.");
   }
   const blob=await response.blob();
   const url=URL.createObjectURL(blob);
