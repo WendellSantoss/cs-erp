@@ -21,6 +21,7 @@ export default function EstoqueCadastros(){
  const [saldos,setSaldos]=useState<Saldo[]>([]),[movimentos,setMovimentos]=useState<Movimento[]>([]);
  const [form,setForm]=useState(false),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false);
  const [error,setError]=useState(""),[notice,setNotice]=useState(""),[query,setQuery]=useState("");
+ const corresponde=(...valores:Array<string|null|undefined>)=>{const termo=query.trim().toLocaleLowerCase("pt-BR");return !termo||valores.some(valor=>String(valor??"").toLocaleLowerCase("pt-BR").includes(termo));};
 
  const carregar=useCallback(async()=>{
   setLoading(true);setError("");
