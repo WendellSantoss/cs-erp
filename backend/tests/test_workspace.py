@@ -150,3 +150,66 @@ def test_workspace_lists_support_filters_and_pagination():
     finally:
         app.dependency_overrides.clear()
         Base.metadata.drop_all(engine)
+
+
+def test_notifications_are_scoped_and_can_be_marked_as_read():
+    Base.metadata.drop_all(engine)
+    Base.metadata.create_all(engine)
+    db = TestingSession()
+    company = Company(name="Empresa notificações", slug="empresa-notificacoes")
+    other_company = Company(name="Empresa externa", slug="empresa-externa")
+    db.add_all([company, other_company])
+    db.flush()
+    user = User(company_id=company.id, name="Usuário A", email="a@notificacoes.test",
+                password_hash=hash_password("Senha-segura-123!"))
+    coworker = User(company_id=company.id, name="Usuário B", email="b@notificacoes.test",
+                    password_hash=hash_password("Senha-segura-123!"))
+    outsider = User(company_id=other_company.id, name="Usuário externo", email="fora@notificacoes.test",
+                    password_hash=hash_password("Senha-segura-123!"))
+    db.add_all([user, coworker, outsider])
+    db.flush()
+    db.add_all([
+        ERPNotification(company_id=company.id, user_id=user.id, title="Minha tarefa",
+                        message="Ação necessária", severity="warning", read=False),
+        ERPNotification(company_id=company.id, user_id=coworker.id, title="Tarefa de colega",
+                        message="Não deve aparecer", severity="info", read=False),
+        ERPNotification(company_id=company.id, user_id=None, title="Aviso geral",
+                        message="Aviso para a empresa", severity="info", read=False),
+        ERPNotification(company_id=other_company.id, user_id=outsider.id, title="Aviso externo",
+                        message="Não deve aparecer", severity="info", read=False),
+    ])
+    db.commit()
+    user_id, company_id = user.id, company.id
+    db.close()
+
+    def override_db():
+        session = TestingSession()
+        try:
+            yield session
+        finally:
+            session.close()
+
+    app.dependency_overrides[get_db] = override_db
+    client = TestClient(app)
+    headers = {"Authorization": f"Bearer {create_access_token(user_id=user_id, company_id=company_id)}"}
+    try:
+        response = client.get("/api/v1/workspace/notifications?unread_only=true", headers=headers)
+        assert response.status_code == 200, response.text
+        items = response.json()
+        assert {item["title"] for item in items} == {"Minha tarefa", "Aviso geral"}
+
+        notification_id = next(item["id"] for item in items if item["title"] == "Minha tarefa")
+        marked = client.patch(f"/api/v1/workspace/notifications/{notification_id}/read", headers=headers)
+        assert marked.status_code == 200, marked.text
+        assert marked.json()["read"] is True
+
+        read_all = client.post("/api/v1/workspace/notifications/read-all", headers=headers)
+        assert read_all.status_code == 200, read_all.text
+        assert read_all.json() == {"atualizadas": 1, "nao_lidas": 0}
+
+        remaining = client.get("/api/v1/workspace/notifications?unread_only=true", headers=headers)
+        assert remaining.status_code == 200, remaining.text
+        assert remaining.json() == []
+    finally:
+        app.dependency_overrides.clear()
+        Base.metadata.drop_all(engine)
