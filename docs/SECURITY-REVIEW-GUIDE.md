@@ -1,36 +1,32 @@
-# Checklist de revisão de segurança
+# Security Review Checklist
 
-Use esta lista em alterações que envolvam autenticação, autorização, dados empresariais ou infraestrutura.
+Use this checklist for changes involving authentication, authorization, business data, or infrastructure.
 
-## Identidade e sessão
+## Identity and session
+- [ ] Passwords are stored only with an appropriate hashing algorithm.
+- [ ] Secrets are obtained from environment variables or a secrets manager.
+- [ ] Production keys are strong and different across environments.
+- [ ] Tokens are validated for signature, expiration, and allowed algorithm.
+- [ ] Authentication responses do not reveal whether a specific account exists.
 
-- [ ] Senhas armazenadas somente com algoritmo de hash apropriado.
-- [ ] Segredos obtidos de variáveis de ambiente ou gerenciador de segredos.
-- [ ] Chaves de produção fortes e diferentes entre ambientes.
-- [ ] Tokens validados quanto a assinatura, expiração e algoritmo permitido.
-- [ ] Respostas de autenticação não revelam se uma conta específica existe.
+## Authorization and isolation
+- [ ] Every protected route requires authentication.
+- [ ] Roles are checked on the server.
+- [ ] Business queries are filtered by the user's company.
+- [ ] Client-provided identifiers cannot access another company's data.
+- [ ] Critical operations generate an audit record.
 
-## Autorização e isolamento
+## Data and transport
+- [ ] Inputs are validated using schemas.
+- [ ] Queries use an ORM or parameters, without unsafe SQL concatenation.
+- [ ] CORS contains only required origins.
+- [ ] Logs do not include passwords, tokens, or unnecessary personal data.
+- [ ] External communication uses TLS in production.
 
-- [ ] Cada rota protegida exige autenticação.
-- [ ] Papéis são verificados no servidor.
-- [ ] Consultas empresariais filtram pela empresa do usuário.
-- [ ] Identificadores fornecidos pelo cliente não permitem acesso a dados de outra empresa.
-- [ ] Operações críticas geram registro de auditoria.
+## Delivery
+- [ ] Authorization and isolation tests cover both allowed and denied cases.
+- [ ] Dependencies are reviewed and updated.
+- [ ] Migrations have been reviewed.
+- [ ] Production configuration does not use development values.
 
-## Dados e transporte
-
-- [ ] Entradas são validadas por schemas.
-- [ ] Consultas usam ORM ou parâmetros, sem concatenação insegura de SQL.
-- [ ] CORS contém somente origens necessárias.
-- [ ] Logs não incluem senhas, tokens ou dados pessoais desnecessários.
-- [ ] Comunicação externa utiliza TLS em produção.
-
-## Entrega
-
-- [ ] Testes de autorização e isolamento cobrem sucesso e negação.
-- [ ] Dependências são revisadas e atualizadas.
-- [ ] Migrações foram revisadas.
-- [ ] Configurações de produção não usam valores de desenvolvimento.
-
-Marcar um item exige evidência verificável, como teste automatizado, configuração revisada ou procedimento documentado.
+Checking an item requires verifiable evidence, such as an automated test, reviewed configuration, or documented procedure.
