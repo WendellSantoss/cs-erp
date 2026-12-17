@@ -1,144 +1,141 @@
-# Código de Conduta da Comunidade CS-ERP
+# CS-ERP Community Code of Conduct
 
-## 1. Nosso compromisso
+## 1. Our commitment
 
-O CS-ERP busca construir uma comunidade técnica colaborativa, respeitosa e segura. A qualidade do projeto depende tanto das decisões de engenharia quanto da forma como as pessoas compartilham conhecimento, discordam, revisam código e resolvem problemas.
+CS-ERP aims to build a collaborative, respectful, and safe technical community. Project quality depends both on engineering decisions and on how people share knowledge, disagree, review code, and solve problems.
 
-Este Código de Conduta se aplica a mantenedores, colaboradores, revisores, participantes de discussões e pessoas que interajam em nome do projeto. A participação implica compromisso com os princípios descritos neste documento.
+This Code of Conduct applies to maintainers, contributors, reviewers, discussion participants, and anyone interacting on behalf of the project. Participation implies a commitment to the principles described here.
 
-## 2. Princípios da comunidade
+## 2. Community principles
 
-Esperamos que todas as pessoas:
+We expect everyone to:
+- act with respect, honesty, and good faith;
+- welcome people with different experiences and levels of knowledge;
+- critique ideas, decisions, and code rather than attack people;
+- explain technical disagreements with arguments and evidence;
+- acknowledge authorship, references, and third-party contributions;
+- respect boundaries, privacy, and confidentiality;
+- accept reviews and change requests professionally;
+- keep conversations focused on the project's goals;
+- help people ask questions without embarrassment;
+- acknowledge mistakes and work together to correct them.
 
-- ajam com respeito, honestidade e boa-fé;
-- acolham pessoas com diferentes experiências e níveis de conhecimento;
-- apresentem críticas sobre ideias, decisões e código, nunca como ataques pessoais;
-- expliquem divergências técnicas com argumentos e evidências;
-- reconheçam autoria, referências e contribuições de terceiros;
-- respeitem limites, privacidade e confidencialidade;
-- aceitem revisões e solicitações de mudança com postura profissional;
-- mantenham as conversas focadas no objetivo do projeto;
-- contribuam para que dúvidas possam ser feitas sem constrangimento;
-- reconheçam erros e colaborem para corrigi-los.
+## 3. Expected behavior
 
-## 3. Comportamentos esperados
+### 3.1 Respectful communication
 
-### 3.1 Comunicação respeitosa
+Use clear and courteous language. Avoid personal sarcasm, insults, humiliation, threats, or demeaning comments. Disagreement is legitimate and part of development, but it must remain technical and professional.
 
-Use linguagem clara e cordial. Evite ironias dirigidas a pessoas, insultos, humilhações, ameaças ou comentários depreciativos. Discordâncias são legítimas e fazem parte do desenvolvimento, mas devem permanecer no campo técnico e profissional.
+### 3.2 Constructive reviews
 
-### 3.2 Revisões construtivas
+When reviewing code or documentation:
+- explain the reason for each request;
+- distinguish required fixes from optional suggestions;
+- identify risks and possible alternatives;
+- avoid vague comments such as "this is bad" without context;
+- acknowledge well-executed solutions;
+- do not demand changes unrelated to the contribution's scope.
 
-Ao revisar código ou documentação:
-- explique o motivo de cada solicitação;
-- diferencie defeitos obrigatórios de sugestões opcionais;
-- indique riscos e possíveis alternativas;
-- evite comentários vagos como “está ruim” sem contexto;
-- reconheça soluções bem executadas;
-- não exija mudanças sem relação com o escopo da contribuição.
+People receiving reviews should seek to understand the issue, ask for clarification when needed, and respond objectively.
 
-Quem recebe uma revisão deve procurar entender o problema, pedir esclarecimentos quando necessário e responder aos pontos de forma objetiva.
+### 3.3 Inclusion and collaboration
 
-### 3.3 Inclusão e colaboração
+Do not assume prior knowledge. Share context, links, and examples when helpful. Do not monopolize decisions or conversations, and do not discourage contributions because of limited experience.
 
-Não presuma o conhecimento prévio de quem participa. Compartilhe contexto, links e exemplos quando isso ajudar. Não monopolize decisões ou conversas e não desestimule contribuições por falta de experiência.
+### 3.4 Privacy and security
 
-### 3.4 Privacidade e segurança
+Do not publish personal data, credentials, tokens, confidential business information, or private content without authorization. Vulnerability reports must follow the private process in [SECURITY.md](SECURITY.md).
 
-Não publique dados pessoais, credenciais, tokens, informações empresariais confidenciais ou conteúdo privado sem autorização. Relatos de vulnerabilidade devem seguir o processo privado de [SECURITY.md](SECURITY.md).
+## 4. Unacceptable behavior
 
-## 4. Comportamentos inaceitáveis
+The following will not be tolerated:
+- harassment, stalking, or intimidation;
+- discrimination or hate speech;
+- threats, violence, or encouragement of violence;
+- persistent insults, personal attacks, or deliberate humiliation;
+- unwanted sexual contact or sexual content directed at someone without consent;
+- disclosure of private information or identification of people without authorization;
+- malicious publication of credentials, data, or private conversations;
+- deliberate sabotage of contributions or the collaborative environment;
+- retaliation against anyone reporting a concern in good faith;
+- use of project channels for spam, fraud, or illegal activities.
 
-Não serão tolerados:
+Firm disagreement, substantiated criticism, and technical findings are not, by themselves, violations of this code.
 
-- assédio, perseguição ou intimidação;
-- discriminação ou discurso de ódio;
-- ameaças, violência ou incentivo à violência;
-- insultos persistentes, ataques pessoais ou humilhação deliberada;
-- contato sexual indesejado ou conteúdo sexual dirigido a alguém sem consentimento;
-- divulgação de informações privadas ou identificação de pessoas sem autorização;
-- publicação maliciosa de credenciais, dados ou conversas privadas;
-- sabotagem deliberada de contribuições ou do ambiente colaborativo;
-- retaliação contra quem relatar uma preocupação de boa-fé;
-- uso dos canais do projeto para spam, fraude ou atividades ilegais.
+## 5. Scope
 
-Discordâncias firmes, críticas fundamentadas e apontamentos técnicos não constituem, por si só, violações deste código.
+This code applies to official CS-ERP spaces, including:
+- the repository and version-controlled files;
+- issues, pull requests, and reviews;
+- discussions and comments;
+- documentation and materials published by the project;
+- meetings or channels officially used for collaboration;
+- interactions in which a person represents the project.
 
-## 5. Escopo de aplicação
+Conduct outside these spaces may be considered when directly related to the safety or well-being of the project community.
 
-Este código se aplica aos espaços oficiais do CS-ERP, incluindo:
+## 6. Maintainer responsibilities
 
-- repositório e arquivos versionados;
-- issues, pull requests e revisões;
-- discussões e comentários;
-- documentação e materiais publicados pelo projeto;
-- reuniões ou canais utilizados oficialmente para colaboração;
-- interações em que uma pessoa represente o projeto.
+Maintainers should:
+- explain participation expectations;
+- handle reports seriously and discreetly;
+- avoid conflicts of interest during review;
+- apply proportionate and consistent measures;
+- protect the privacy of people involved;
+- document moderation decisions without exposing sensitive data;
+- communicate relevant rules and changes;
+- avoid retaliation against good-faith reports.
 
-A conduta fora desses espaços poderá ser considerada quando houver relação direta com a segurança ou o bem-estar da comunidade do projeto.
+This code must not be used to silence legitimate technical criticism or respectful disagreement.
 
-## 6. Responsabilidades de manutenção
+## 7. Reporting a violation
 
-Mantenedores devem:
-- explicar expectativas de participação;
-- tratar relatos com seriedade e discrição;
-- evitar conflitos de interesse na análise;
-- aplicar medidas proporcionais e consistentes;
-- preservar a privacidade das pessoas envolvidas;
-- documentar decisões de moderação sem expor dados sensíveis;
-- comunicar regras e alterações relevantes;
-- não retaliar contra relatos feitos de boa-fé.
+When possible and safe, report the incident through a private contact channel provided by the project maintainer. Include:
+1. the space where it occurred;
+2. an objective description of the behavior;
+3. the context needed to understand the event;
+4. relevant links or evidence, if available;
+5. whether there is immediate risk or a need for protection.
 
-A aplicação deste código não deve ser usada para silenciar críticas técnicas legítimas ou divergências respeitosas.
+Avoid publishing personal data or reproducing offensive content in a public issue. If the report concerns a technical vulnerability, use only the security process.
 
-## 7. Como relatar uma violação
+## 8. Handling and measures
 
-Quando possível e seguro, registre a ocorrência por um canal privado de contato disponibilizado pelo mantenedor do projeto. Informe:
-1. o espaço em que ocorreu;
-2. uma descrição objetiva do comportamento;
-3. o contexto necessário para compreender o fato;
-4. links ou evidências relevantes, se disponíveis;
-5. se existe risco imediato ou necessidade de proteção.
+Maintainers will assess context, severity, recurrence, and impact. Depending on the case, they may use:
+- private guidance;
+- a request to stop a specific behavior;
+- removal or editing of inappropriate content;
+- temporary participation restrictions;
+- closure of unproductive discussions;
+- suspension from project spaces;
+- other reasonable measures to protect the community.
 
-Evite publicar dados pessoais ou reproduzir conteúdo ofensivo em uma issue pública. Se o relato envolver vulnerabilidade técnica, utilize exclusivamente o processo de segurança.
+Measures should be proportionate. When possible, the person involved will be informed of the decision and may provide clarification through an appropriate channel.
 
-## 8. Tratamento e medidas
+## 9. Confidentiality and protection against retaliation
 
-Os mantenedores avaliarão o contexto, a gravidade, a recorrência e o impacto da situação. Conforme o caso, poderão adotar:
-- orientação privada;
-- solicitação para interromper determinado comportamento;
-- remoção ou edição de conteúdo inadequado;
-- restrição temporária de participação;
-- encerramento de discussões improdutivas;
-- bloqueio de participação em espaços do projeto;
-- outras medidas razoáveis para proteger a comunidade.
+Reports should be handled discreetly and shared only with people who need to participate in the review. Absolute confidentiality cannot be guaranteed in every situation, especially where legal obligations or protection needs apply.
 
-As medidas devem ser proporcionais. Quando possível, a pessoa envolvida será informada sobre a decisão e poderá apresentar esclarecimentos por canal apropriado.
+Retaliation against someone who reports a concern in good faith or cooperates with an investigation is an additional violation of this code.
 
-## 9. Confidencialidade e proteção contra retaliação
+## 10. Relationship with other policies
 
-Relatos devem ser tratados com discrição e compartilhados somente com quem precisa participar da análise. A confidencialidade não pode ser garantida de forma absoluta em todas as situações, especialmente quando houver obrigação legal ou necessidade de proteção.
+This document complements:
+- [CONTRIBUTING.md](CONTRIBUTING.md), for the technical collaboration workflow;
+- [SECURITY.md](SECURITY.md), for vulnerabilities and incidents;
+- [ACCESSIBILITY.md](ACCESSIBILITY.md), for usability barriers and inclusion;
+- [SUPPORT.md](SUPPORT.md), for questions and requests.
 
-Retaliação contra quem relata uma preocupação de boa-fé ou colabora com uma apuração constitui violação adicional deste código.
+Legal requirements and measures necessary to protect people and data must be respected in case of conflict.
 
-## 10. Relação com outras políticas
+## 11. Improvements and review
 
-Este documento complementa:
-- [Como contribuir](CONTRIBUTING.md), para o fluxo técnico de colaboração;
-- [Política de Segurança](SECURITY.md), para vulnerabilidades e incidentes;
-- [Acessibilidade](ACCESSIBILITY.md), para barreiras de uso e inclusão;
-- [Suporte](SUPPORT.md), para dúvidas e solicitações.
+Suggestions to improve this code may be submitted through an issue or pull request. Changes should explain their motivation, expected impact, and implementation approach.
 
-Em caso de conflito, requisitos legais e medidas necessárias à proteção de pessoas e dados devem ser respeitados.
-
-## 11. Melhorias e revisão
-
-Sugestões para melhorar este código podem ser apresentadas por issue ou pull request. Alterações devem explicar a motivação, o impacto esperado e a forma de aplicação.
-
-Este documento será revisto conforme a comunidade e os canais de colaboração evoluírem. A existência desta política não representa certificação externa nem substitui obrigações legais aplicáveis.
+This document will be reviewed as the community and collaboration channels evolve. Its existence does not represent external certification or replace applicable legal obligations.
 
 ---
 
-**Projeto:** [WendellSantoss/cs-erp](https://github.com/WendellSantoss/cs-erp)  
-**Documento:** Código de Conduta  
-**Idioma:** Português
+**Project:** [WendellSantoss/cs-erp](https://github.com/WendellSantoss/cs-erp)  
+**Document:** Code of Conduct  
+**Language:** English
