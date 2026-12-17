@@ -660,3 +660,25 @@ body{background:var(--cs-bg);color:var(--cs-ink);font-feature-settings:"ss01" on
 .finance-status-filter select{max-width:175px;border:0;outline:0;background:transparent;color:#50617b;font-size:11px}
 @media(max-width:850px){.stock-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-filter-tools{width:100%;justify-content:stretch}.finance-filter-tools .search-box{flex:1;min-width:180px}}
 @media(max-width:560px){.stock-list-tools{width:100%;justify-content:stretch}.stock-list-tools .search-box{flex:1;min-width:0}.finance-filter-tools .search-box{min-width:0}.finance-status-filter{flex:1}.finance-status-filter select{max-width:none;width:100%}}
+
+
+/* Dashboards analíticos por domínio */
+.module-insights-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 22px}
+.module-insight-card{min-width:0;padding:19px 20px;border:1px solid #e5ebf4;border-radius:15px;background:linear-gradient(145deg,#fff,#fbfdff);box-shadow:0 3px 12px rgba(20,39,73,.035)}
+.module-insight-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.module-insight-heading>svg{color:#3975d5}
+.module-insight-heading h4{margin:5px 0 0;color:#1c3150;font-size:14px;letter-spacing:-.02em}
+.activity-chart{height:142px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:10px;padding-top:10px}
+.activity-column{height:100%;display:grid;grid-template-rows:17px 1fr 18px;justify-items:center;gap:5px;min-width:0}
+.activity-column strong{font-size:10px;color:#526783;font-variant-numeric:tabular-nums}
+.activity-column small{font-size:9px;color:#8795a9;text-transform:capitalize}
+.activity-bar-track{width:min(22px,75%);height:100%;display:flex;align-items:flex-end;overflow:hidden;border-radius:7px 7px 3px 3px;background:#f0f4fa}
+.activity-bar-track i{display:block;width:100%;min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#65a9f4,#2c62cf);transition:height .25s ease}
+.module-insight-foot{margin:14px 0 0;padding-top:11px;border-top:1px solid #edf1f6;color:#8794a8;font-size:10px}
+.status-chart-row{display:grid;gap:7px;margin:13px 0}
+.status-chart-row>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#667791;font-size:11px}
+.status-chart-row strong{color:#263c5d;font-variant-numeric:tabular-nums}
+.status-chart-track{height:7px;overflow:hidden;border-radius:99px;background:#eff3f8}
+.status-chart-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#66a5ed,#2d60c7);transition:width .25s ease}
+@media(max-width:760px){.module-insights-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.activity-bar-track i,.status-chart-track i{transition:none}}
