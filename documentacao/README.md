@@ -11,6 +11,7 @@ Esta central reúne especificações, padrões, procedimentos e critérios de en
 | [Arquitetura](ARQUITETURA.md) | Estilo arquitetural, camadas, domínios e dependências |
 | [Especificação de requisitos](ESPECIFICACAO-DE-REQUISITOS.md) | Requisitos funcionais, não funcionais e rastreabilidade |
 | [Módulos](MODULOS.md) | Escopo funcional e integrações |
+| [Interface e experiência](GUIA-DE-INTERFACE-E-EXPERIENCIA.md) | Identidade visual, componentes, responsividade, acessibilidade e movimento |
 | [Plataforma](PLATAFORMA.md) | Identidade e cadastros |
 | [Padrões de API](PADROES-DE-API.md) | Convenções HTTP, validação e erros |
 | [Modelo de dados](MODELO-DE-DADOS-E-INTEGRIDADE.md) | Persistência, transações e migrações |
