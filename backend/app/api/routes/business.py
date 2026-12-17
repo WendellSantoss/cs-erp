@@ -133,7 +133,7 @@ def create_movement(payload: MovementCreate, request: Request,
     warehouse = db.query(Warehouse).filter(Warehouse.id == payload.warehouse_id,
                                            Warehouse.company_id == user.company_id, Warehouse.active.is_(True)).with_for_update().first()
     if product is None or warehouse is None:
-        raise HTTPException(status_code=404, detail="Produto ou depósito não encontrado nesta empresa")
+        raise HTTPException(status_code=404, detail="Product or warehouse not found in this company.")
     current = db.query(StockMovement).filter(
         StockMovement.company_id == user.company_id,
         StockMovement.product_id == product.id,
@@ -147,7 +147,7 @@ def create_movement(payload: MovementCreate, request: Request,
                     if int(row.data.get("produto_id", -1)) == product.id
                     and int(row.data.get("deposito_id", -1)) == warehouse.id), Decimal("0"))
     if payload.kind == "saida" and payload.quantity > balance - reserved:
-        raise HTTPException(status_code=409, detail="Saldo disponível insuficiente após considerar reservas")
+        raise HTTPException(status_code=409, detail="Insufficient available balance after reservations.")
     item = StockMovement(company_id=user.company_id, user_id=user.id, **payload.model_dump())
     db.add(item)
     record_audit(db, company_id=user.company_id, user_id=user.id, action=payload.kind,
