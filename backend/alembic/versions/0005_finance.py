@@ -1,4 +1,4 @@
-"""Criar contas e lançamentos financeiros.
+"""Create financial accounts and entries.
 
 Revision ID: 0005_financeiro
 Revises: 0004_modulos_empresariais
