@@ -13,20 +13,20 @@ export default function CentralNotificacoes(){
  const load=useCallback(async()=>{
   setLoading(true);setError("");
   try{setItems(await api<NotificationItem[]>(`/workspace/notifications?unread_only=${unreadOnly}&limit=100`))}
-  catch(e){setError(e instanceof Error?e.message:"No foi possível carregar as notificações")}
+  catch(e){setError(e instanceof Error?e.message:"Unable to load notifications.")}
   finally{setLoading(false)}
  },[unreadOnly]);
  useEffect(()=>{void load()},[load]);
  async function markRead(id:number){
   setBusy(id);setError("");
   try{await api(`/workspace/notifications/${id}/read`,{method:"PATCH"});setItems(current=>current.map(item=>item.id===id?{...item,read:true}:item))}
-  catch(e){setError(e instanceof Error?e.message:"No foi possível atualizar a notificação")}
+  catch(e){setError(e instanceof Error?e.message:"Unable to update the notification.")}
   finally{setBusy(null)}
  }
  async function markAll(){
   setBusy(-1);setError("");
   try{await api("/workspace/notifications/read-all",{method:"POST"});setItems(current=>unreadOnly?[]:current.map(item=>({...item,read:true})))}
-  catch(e){setError(e instanceof Error?e.message:"No foi possível marcar as notificações")}
+  catch(e){setError(e instanceof Error?e.message:"Unable to mark notifications.")}
   finally{setBusy(null)}
  }
  const unread=items.filter(item=>!item.read).length;
