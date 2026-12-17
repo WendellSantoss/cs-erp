@@ -2,7 +2,7 @@
 
 Obrigado por considerar uma contribuição para o CS-ERP. Este documento apresenta o fluxo recomendado para propor correções, funcionalidades, testes, documentação e melhorias de infraestrutura.
 
-O projeto está em desenvolvimento ativo. Antes de iniciar uma implementação, confira o estado atual do código e das issues: diretórios e documentos de planejamento não garantem que uma funcionalidade esteja pronta.
+O projeto está em desenvolvimento ativo. Antes de iniciar uma implementação, confira o estado atual do código e das chamados: diretórios e documentos de planejamento não garantem que uma funcionalidade esteja pronta.
 
 ## 1. Formas de contribuir
 
@@ -25,12 +25,12 @@ Contribuições pequenas e bem delimitadas são mais fáceis de revisar e integr
 
 1. Leia o [README](README.md) para compreender o escopo e o estado do sistema.
 2. Consulte [ARCHITECTURE.md](ARCHITECTURE.md) e a documentação relacionada ao módulo.
-3. Pesquise issues abertas e pull requests existentes.
+3. Pesquise chamados abertas e solicitação de integraçãos existentes.
 4. Verifique se a mudança proposta está alinhada ao roadmap.
-5. Para mudanças amplas, abra uma issue de discussão antes de implementar.
+5. Para mudanças amplas, abra uma chamado de discussão antes de implementar.
 6. Não utilize dados reais de clientes, credenciais ou informações confidenciais em exemplos.
 
-Se não souber onde uma mudança deve ficar, descreva o problema na issue e peça orientação antes de criar uma nova estrutura.
+Se não souber onde uma mudança deve ficar, descreva o problema na chamado e peça orientação antes de criar uma nova estrutura.
 
 ## 3. Preparação do ambiente
 
@@ -47,7 +47,7 @@ git switch main
 git pull origin main
 ```
 
-### Backend
+### Servidor
 
 ```bash
 python -m venv .venv
@@ -71,14 +71,14 @@ Instale as dependências conforme o arquivo de configuração do projeto:
 pip install -e ".[dev]"
 ```
 
-### Frontend
+### Interface
 
 ```bash
 cd frontend
 npm install
 ```
 
-Use os scripts declarados em `frontend/package.json`. Não presuma que um comando existe sem verificar o arquivo.
+Utilize os comandos declarados em `frontend/package.json`. Não presuma que um comando existe sem verificar o arquivo.
 
 ### Variáveis de ambiente
 
@@ -90,9 +90,9 @@ cp .env.example .env
 
 No Windows, copie o arquivo pelo Explorer ou PowerShell. Preencha apenas valores locais e fictícios. Nunca compartilhe seu `.env`.
 
-## 4. Criar uma branch
+## 4. Criar uma ramificação
 
-Não desenvolva diretamente em `main`. Atualize a branch principal e crie uma branch específica:
+Não desenvolva diretamente em `main`. Atualize a ramificação principal e crie uma ramificação específica:
 
 ```bash
 git switch main
@@ -133,7 +133,7 @@ Para uma funcionalidade, prefira critérios verificáveis. Exemplo: “um usuár
 
 ## 6. Organização e padrões de código
 
-### Backend
+### Servidor
 
 - Mantenha rotas, esquemas, serviços e persistência em responsabilidades distintas.
 - Valide dados recebidos pela API.
@@ -145,7 +145,7 @@ Para uma funcionalidade, prefira critérios verificáveis. Exemplo: “um usuár
 - Verifique autorização no servidor em todas as operações protegidas.
 - Preserve o isolamento por empresa e filial.
 
-### Frontend
+### Interface
 
 - Prefira componentes pequenos e reutilizáveis.
 - Separe estado de interface de regras de domínio.
@@ -186,20 +186,20 @@ Toda contribuição que envolva dados protegidos deve avaliar:
 
 Não confie em identificadores enviados pelo navegador como prova de autorização. O backend deve determinar o escopo permitido com base na identidade autenticada e nas regras do sistema.
 
-Para vulnerabilidades, não abra issue pública com detalhes exploráveis. Siga [SECURITY.md](SECURITY.md).
+Para vulnerabilidades, não abra chamado pública com detalhes exploráveis. Siga [SECURITY.md](SECURITY.md).
 
 ## 8. Testes obrigatórios conforme o escopo
 
 Escolha os testes adequados à mudança.
 
-### Backend
+### Servidor
 
 ```bash
 pytest
 ruff check backend
 ```
 
-### Frontend
+### Interface
 
 ```bash
 cd frontend
@@ -207,7 +207,7 @@ npm test
 npm run build
 ```
 
-Os comandos disponíveis podem variar conforme os arquivos de configuração. Verifique scripts e dependências antes de executar. Se um comando não estiver configurado, informe isso na pull request em vez de declarar que passou.
+Os comandos disponíveis podem variar conforme os arquivos de configuração. Verifique scripts e dependências antes de executar. Se um comando não estiver configurado, informe isso na solicitação de integração em vez de declarar que passou.
 
 ### Cenários que merecem atenção
 
@@ -235,12 +235,12 @@ docs(api): explicar respostas de erro
 refactor(usuarios): separar regra de autenticação
 ```
 
-Cada commit deve representar uma alteração coerente. Evite mensagens vagas como “ajustes”, “mais coisas” ou “final”.
+Cada envio de alteração deve representar uma alteração coerente. Evite mensagens vagas como “ajustes”, “mais coisas” ou “final”.
 
-## 10. Abrir uma pull request
+## 10. Abrir uma solicitação de integração
 
 Antes de abrir a PR:
-1. Atualize sua branch com a versão atual de `main`.
+1. Atualize sua ramificação com a versão atual de `main`.
 2. Revise o diff completo.
 3. Remova arquivos temporários, logs e segredos.
 4. Execute testes relevantes.
@@ -272,10 +272,10 @@ Explique o problema e o resultado esperado.
 - Registre o que ainda não foi coberto.
 
 ## Issue relacionada
-- Referencie a issue, quando existir.
+- Referencie a chamado, quando existir.
 ```
 
-Uma pull request não deve afirmar que testes passaram se eles não foram executados. Inclua logs resumidos ou evidências quando isso facilitar a revisão, sem expor informações sensíveis.
+Uma solicitação de integração não deve afirmar que testes passaram se eles não foram executados. Inclua registros resumidos ou evidências quando isso facilitar a revisão, sem expor informações sensíveis.
 
 ## 11. Processo de revisão
 
@@ -321,7 +321,7 @@ Mudanças incompatíveis devem descrever migração, impacto e plano de retorno.
 
 ## 14. Conduta e comunicação
 
-Todas as pessoas devem seguir o [Código de Conduta](CODE_OF_CONDUCT.md). Mantenha discussões respeitosas, técnicas e objetivas. Não publique informações confidenciais em issues ou pull requests.
+Todas as pessoas devem seguir o [Código de Conduta](CODE_OF_CONDUCT.md). Mantenha discussões respeitosas, técnicas e objetivas. Não publique informações confidenciais em chamados ou solicitação de integraçãos.
 
 ## 15. Reconhecimento e autoria
 
@@ -329,6 +329,6 @@ Preserve avisos de direitos autorais e licenças de dependências. Não copie c�
 
 ## 16. Dúvidas e suporte
 
-Consulte o README e os documentos do diretório `documentacao/`. Para dúvidas gerais, utilize os canais de suporte indicados em [SUPPORT.md](SUPPORT.md). Para propor uma melhoria, abra uma issue com contexto suficiente.
+Consulte o README e os documentos do diretório `documentacao/`. Para dúvidas gerais, utilize os canais de suporte indicados em [SUPPORT.md](SUPPORT.md). Para propor uma melhoria, abra uma chamado com contexto suficiente.
 
 Obrigado por ajudar a tornar o CS-ERP mais confiável, acessível e fácil de manter.
