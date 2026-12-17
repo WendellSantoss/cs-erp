@@ -1,4 +1,4 @@
-"""Criar tabela inicial de empresas.
+"""Create the initial companies table.
 
 Revision ID: 0001_initial_platform
 Revises:
