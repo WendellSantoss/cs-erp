@@ -1,14 +1,12 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
 from app.api.routes.health import router as health_router
+from app.api.routes.auth import router as auth_router
+from app.api.routes.platform import router as platform_router
 from app.core.config import settings
 
-app = FastAPI(
-    title=settings.app_name,
-    version="0.1.0",
-    description="API modular do sistema de gestão CS-ERP.",
-)
+app = FastAPI(title=settings.app_name, version="0.2.0",
+              description="Plataforma empresarial modular do CS-ERP.")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.allowed_origins,
@@ -17,7 +15,8 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type"],
 )
 app.include_router(health_router, prefix=settings.api_prefix)
-
+app.include_router(auth_router, prefix=settings.api_prefix)
+app.include_router(platform_router, prefix=settings.api_prefix)
 
 @app.get("/", include_in_schema=False)
 def root() -> dict[str, str]:
