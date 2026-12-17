@@ -10,6 +10,7 @@ from app.db.base import Base
 from app.db.session import get_db
 from app.main import app
 from app.modules.operations.models import ERPDocument, ERPRecord
+from app.modules.business.models import Product, StockMovement, Warehouse
 from app.modules.platform.models import Company, User
 
 engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
@@ -92,6 +93,79 @@ def test_domain_workflows_create_records_and_documents_with_company_scope():
         isolated = other_client.get("/api/v1/workflows/compras/requisicoes", headers=other_headers)
         assert isolated.status_code == 200
         assert isolated.json() == []
+    finally:
+        app.dependency_overrides.clear()
+        Base.metadata.drop_all(engine)
+
+
+
+def test_stock_reservations_and_transfers_preserve_available_balance():
+    Base.metadata.drop_all(engine)
+    Base.metadata.create_all(engine)
+    db = TestingSession()
+    company = Company(name="Empresa Estoque", slug="empresa-estoque-workflow")
+    db.add(company)
+    db.flush()
+    user = User(company_id=company.id, name="Estoque", email="estoque@workflow.test",
+                password_hash=hash_password("Senha-segura-123!"), is_superuser=True)
+    db.add(user)
+    db.flush()
+    product = Product(company_id=company.id, sku="SKU-100", name="Componente", unit="UN",
+                      sale_price=Decimal("20.00"), cost_price=Decimal("10.00"))
+    source = Warehouse(company_id=company.id, code="DEP-A", name="Depósito A")
+    target = Warehouse(company_id=company.id, code="DEP-B", name="Depósito B")
+    db.add_all([product, source, target])
+    db.flush()
+    db.add(StockMovement(company_id=company.id, user_id=user.id, product_id=product.id,
+                         warehouse_id=source.id, kind="entrada", quantity=Decimal("100.000"),
+                         reference="SALDO-INICIAL"))
+    db.commit()
+    user_id, company_id = user.id, company.id
+    product_id, source_id, target_id = product.id, source.id, target.id
+    db.close()
+
+    client, headers = _client_for(user_id, company_id)
+    try:
+        reservation = client.post("/api/v1/workflows/estoque/reservas", headers=headers, json={
+            "codigo": "RES-001", "titulo": "Reserva para pedido",
+            "dados": {"produto_id": product_id, "deposito_id": source_id, "quantidade": "30"},
+        })
+        assert reservation.status_code == 201, reservation.text
+        reservation_id = reservation.json()["id"]
+
+        balance = client.get("/api/v1/inventory/stock", headers=headers)
+        assert balance.status_code == 200
+        source_balance = next(row for row in balance.json() if row["warehouse_id"] == source_id)
+        assert source_balance["quantity"] == "100.000"
+        assert source_balance["reserved_quantity"] == "30"
+        assert source_balance["available_quantity"] == "70.000"
+
+        blocked = client.post("/api/v1/inventory/movements", headers=headers, json={
+            "product_id": product_id, "warehouse_id": source_id,
+            "kind": "saida", "quantity": "80",
+        })
+        assert blocked.status_code == 409
+
+        transfer = client.post("/api/v1/workflows/estoque/transferencias", headers=headers, json={
+            "codigo": "TRF-001", "titulo": "Transferência entre depósitos",
+            "dados": {"produto_id": product_id, "deposito_origem_id": source_id,
+                      "deposito_destino_id": target_id, "quantidade": "70"},
+        })
+        assert transfer.status_code == 201, transfer.text
+        balances = client.get("/api/v1/inventory/stock", headers=headers).json()
+        source_balance = next(row for row in balances if row["warehouse_id"] == source_id)
+        target_balance = next(row for row in balances if row["warehouse_id"] == target_id)
+        assert source_balance["available_quantity"] == "0.000"
+        assert target_balance["quantity"] == "70.000"
+
+        cancelled = client.patch(
+            f"/api/v1/workflows/estoque/reservas/{reservation_id}/cancelar", headers=headers
+        )
+        assert cancelled.status_code == 200
+        assert cancelled.json()["situacao"] == "cancelado"
+        balances = client.get("/api/v1/inventory/stock", headers=headers).json()
+        source_balance = next(row for row in balances if row["warehouse_id"] == source_id)
+        assert source_balance["available_quantity"] == "30.000"
     finally:
         app.dependency_overrides.clear()
         Base.metadata.drop_all(engine)
