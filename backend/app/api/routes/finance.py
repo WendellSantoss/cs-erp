@@ -48,6 +48,8 @@ def list_entries(entry_type: str | None = Query(default=None, pattern=r"^(pagar|
                  due_from: date | None = None, due_to: date | None = None,
                  limit: int = Query(default=100, ge=1, le=500), offset: int = Query(default=0, ge=0),
                  user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    if due_from and due_to and due_from > due_to:
+        raise HTTPException(status_code=422, detail="Período de vencimento inválido")
     query = db.query(FinancialEntry).filter_by(company_id=user.company_id)
     if entry_type:
         query = query.filter(FinancialEntry.entry_type == entry_type)
