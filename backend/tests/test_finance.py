@@ -74,6 +74,32 @@ def test_financial_workflow_is_scoped_to_company():
         repeated = client.post(f"/api/v1/finance/entries/{entry.json()['id']}/settle", headers=headers,
                                json={"settled_at": "2026-12-10"})
         assert repeated.status_code == 409
+
+        overdue = client.post(
+            "/api/v1/finance/entries",
+            headers=headers,
+            json={
+                "entry_type": "pagar", "description": "Fatura vencida",
+                "category": "fornecedores", "issue_date": "2026-12-01",
+                "due_date": "2026-12-16", "amount": "125.50",
+            },
+        )
+        upcoming = client.post(
+            "/api/v1/finance/entries",
+            headers=headers,
+            json={
+                "entry_type": "receber", "description": "Parcela futura",
+                "category": "servicos", "issue_date": "2026-12-01",
+                "due_date": "2026-12-24", "amount": "300.00",
+            },
+        )
+        assert overdue.status_code == 201
+        assert upcoming.status_code == 201
+        aging = client.get("/api/v1/finance/aging?as_of=2026-12-17", headers=headers)
+        assert aging.status_code == 200
+        buckets = {item["faixa"]: item for item in aging.json()["faixas"]}
+        assert buckets["atrasado"]["a_pagar"] == {"quantidade": 1, "valor": "125.50"}
+        assert buckets["proximos_7_dias"]["a_receber"] == {"quantidade": 1, "valor": "300.00"}
     finally:
         app.dependency_overrides.clear()
         Base.metadata.drop_all(engine)
