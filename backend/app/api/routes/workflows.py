@@ -215,8 +215,8 @@ def create_workflow(module: str, operation: str, payload: WorkflowCreate, reques
                 raise HTTPException(status_code=422, detail="Informe produto_id, depósito(s) e quantidade nos dados do fluxo")
             if not quantity.is_finite() or quantity <= 0:
                 raise HTTPException(status_code=422, detail="A quantidade deve ser maior que zero")
-            product = db.query(Product).filter_by(id=product_id, company_id=user.company_id, active=True).first()
-            source = db.query(Warehouse).filter_by(id=source_id, company_id=user.company_id, active=True).first()
+            product = db.query(Product).filter_by(id=product_id, company_id=user.company_id, active=True).with_for_update().first()
+            source = db.query(Warehouse).filter_by(id=source_id, company_id=user.company_id, active=True).with_for_update().first()
             if product is None or source is None:
                 raise HTTPException(status_code=404, detail="Produto ou depósito de origem não encontrado nesta empresa")
             movements = db.query(StockMovement).filter_by(
@@ -233,7 +233,7 @@ def create_workflow(module: str, operation: str, payload: WorkflowCreate, reques
             if quantity > balance - reserved:
                 raise HTTPException(status_code=409, detail="Saldo disponível insuficiente após considerar reservas")
             if operation == "transferencias":
-                target = db.query(Warehouse).filter_by(id=target_id, company_id=user.company_id, active=True).first()
+                target = db.query(Warehouse).filter_by(id=target_id, company_id=user.company_id, active=True).with_for_update().first()
                 if target is None or target.id == source.id:
                     raise HTTPException(status_code=422, detail="Depósito de destino inválido")
                 db.add_all([
