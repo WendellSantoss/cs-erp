@@ -1,8 +1,8 @@
-name: Integração contínua
+name: Continuous integration
 
 on:
   push:
-    branches: [main, "feature/**", "fix/**", "melhoria/**"]
+    branches: [main, "feature/**", "fix/**", "enhancement/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   backend:
-    name: Backend · PostgreSQL, migrações e testes
+    name: Backend · PostgreSQL, migrations, and tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -36,41 +36,41 @@ jobs:
     env:
       APP_ENV: test
       DATABASE_URL: postgresql+psycopg://cs_erp:cs_erp_test@localhost:5432/cs_erp_test
-      SECRET_KEY: chave-exclusiva-para-testes-automatizados-com-mais-de-32-caracteres
+      SECRET_KEY: test-only-secret-key-with-at-least-32-characters
     steps:
-      - name: Baixar código
+      - name: Check out code
         uses: actions/checkout@v4
-      - name: Preparar Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-      - name: Instalar dependências
+      - name: Install dependencies
         run: pip install -e ".[dev]"
-      - name: Validar sintaxe Python
+      - name: Validate Python syntax
         run: python -m compileall -q backend
-      - name: Aplicar migrações no PostgreSQL
+      - name: Apply PostgreSQL migrations
         run: alembic -c backend/alembic.ini upgrade head
-      - name: Executar testes
+      - name: Run tests
         run: pytest -q
 
   frontend:
-    name: Frontend · testes e compilação
+    name: Frontend · tests and build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
       run:
         working-directory: frontend
     steps:
-      - name: Baixar código
+      - name: Check out code
         uses: actions/checkout@v4
-      - name: Preparar Node.js
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Instalar dependências
+      - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Executar testes
+      - name: Run tests
         run: npm test
-      - name: Compilar aplicação
+      - name: Build application
         run: npm run build
