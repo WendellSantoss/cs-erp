@@ -157,3 +157,16 @@ def create_movement(payload: MovementCreate, request: Request,
     db.commit()
     db.refresh(item)
     return item
+
+@router.get("/contacts/summary", summary="Consolidar indicadores de clientes e fornecedores")
+def contacts_summary(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    def summarize(model):
+        rows = (
+            db.query(model.active, func.count(model.id))
+            .filter(model.company_id == user.company_id)
+            .group_by(model.active).all()
+        )
+        active = sum(count for enabled, count in rows if enabled)
+        inactive = sum(count for enabled, count in rows if not enabled)
+        return {"total": active + inactive, "ativos": active, "inativos": inactive}
+    return {"clientes": summarize(Customer), "fornecedores": summarize(Supplier)}
