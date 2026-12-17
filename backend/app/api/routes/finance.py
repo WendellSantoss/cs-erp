@@ -119,3 +119,59 @@ def financial_summary(user: User = Depends(get_current_user), db: Session = Depe
         elif status == "recebido":
             totals["recebido"] += amount
     return {key: str(value) if isinstance(value, Decimal) else value for key, value in totals.items()}
+
+
+@router.get("/aging", summary="Consultar vencimentos financeiros por faixa")
+def financial_aging(
+    as_of: date = Query(default_factory=date.today),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Consolida títulos em aberto por faixa de vencimento, isolados por empresa."""
+    from sqlalchemy import case
+
+    bucket = case(
+        (FinancialEntry.due_date < as_of, "atrasado"),
+        (FinancialEntry.due_date == as_of, "vence_hoje"),
+        (FinancialEntry.due_date <= date.fromordinal(as_of.toordinal() + 7), "proximos_7_dias"),
+        (FinancialEntry.due_date <= date.fromordinal(as_of.toordinal() + 30), "proximos_30_dias"),
+        else_="futuro",
+    ).label("faixa")
+    rows = (
+        db.query(
+            FinancialEntry.entry_type,
+            bucket,
+            func.count(FinancialEntry.id),
+            func.coalesce(func.sum(FinancialEntry.amount), 0),
+        )
+        .filter(
+            FinancialEntry.company_id == user.company_id,
+            FinancialEntry.status == "aberto",
+        )
+        .group_by(FinancialEntry.entry_type, bucket)
+        .all()
+    )
+    names = ("atrasado", "vence_hoje", "proximos_7_dias", "proximos_30_dias", "futuro")
+    result = {
+        name: {
+            "a_pagar": {"quantidade": 0, "valor": "0.00"},
+            "a_receber": {"quantidade": 0, "valor": "0.00"},
+        }
+        for name in names
+    }
+    amounts = {name: {"pagar": Decimal("0"), "receber": Decimal("0")} for name in names}
+    for entry_type, name, count, amount in rows:
+        key = "a_pagar" if entry_type == "pagar" else "a_receber"
+        result[name][key] = {"quantidade": count, "valor": str(amount)}
+        amounts[name][entry_type] = amount
+    return {
+        "data_referencia": as_of.isoformat(),
+        "faixas": [
+            {
+                "faixa": name,
+                **result[name],
+                "total": str(amounts[name]["pagar"] + amounts[name]["receber"]),
+            }
+            for name in names
+        ],
+    }
