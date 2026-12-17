@@ -260,7 +260,7 @@ class Department(TenantRecord, Base):
     __table_args__=(UniqueConstraint("company_id","code",name="uq_departments_code"),)
     code:Mapped[str]=mapped_column(String(32),nullable=False)
     name:Mapped[str]=mapped_column(String(120),nullable=False)
-    manager_id:Mapped[int|None]=mapped_column(ForeignKey("employees.id",ondelete="SET NULL"))
+    manager_id:Mapped[int|None]=mapped_column(ForeignKey("employees.id",ondelete="SET NULL",use_alter=True,name="fk_departments_manager_employee"))
     active:Mapped[bool]=mapped_column(Boolean,default=True,nullable=False)
 
 class Employee(TenantRecord, Base):
