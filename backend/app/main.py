@@ -10,7 +10,7 @@ from app.api.routes.workflows import router as workflows_router
 from app.core.config import settings
 
 app = FastAPI(title=settings.app_name, version="0.3.0",
-              description="Plataforma empresarial modular do CS-ERP.")
+              description="Modular enterprise platform for CS-ERP.")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.allowed_origins,
