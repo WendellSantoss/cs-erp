@@ -51,12 +51,6 @@ WORKFLOWS: dict[str, dict[str, tuple[str, str, tuple[str, ...]]]] = {
         "entregas": ("record", "entregas", ("administrador", "logistica")),
         "veiculos": ("record", "veiculos", ("administrador", "logistica")),
         "acompanhamentos": ("record", "acompanhamentos", ("administrador", "logistica")),
-    },
-    "logistica": {
-        "rotas": ("record", "rotas", ("administrador", "logistica")),
-        "entregas": ("record", "entregas", ("administrador", "logistica")),
-        "veiculos": ("record", "veiculos", ("administrador", "logistica")),
-        "acompanhamentos": ("record", "acompanhamentos", ("administrador", "logistica")),
         "ordem_entrega": ("document", "ordem_entrega", ("administrador", "logistica")),
         "ocorrencia_entrega": ("document", "ocorrencia_entrega", ("administrador", "logistica")),
         "comprovante_entrega": ("document", "comprovante_entrega", ("administrador", "logistica")),
