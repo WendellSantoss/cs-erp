@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.core.dependencies import get_current_user
 from app.db.session import get_db
 from app.modules.operations.models import ERPDocument, ERPRecord
+from app.modules.business.models import Product, StockMovement, Warehouse
 from app.modules.platform.models import User
 from app.modules.platform.service import record_audit
 
@@ -137,10 +138,56 @@ def create_workflow(module: str, operation: str, payload: WorkflowCreate, reques
         ).first()
         if duplicate:
             raise HTTPException(status_code=409, detail="Já existe um registro com este código")
+
+        operational_data = {"parceiro": payload.parceiro, "valor": str(payload.valor), **payload.dados}
+        if module == "estoque" and operation in {"transferencias", "reservas"}:
+            try:
+                product_id = int(payload.dados["produto_id"])
+                source_id = int(payload.dados["deposito_origem_id"] if operation == "transferencias" else payload.dados["deposito_id"])
+                quantity = Decimal(str(payload.dados["quantidade"]))
+                target_id = int(payload.dados["deposito_destino_id"]) if operation == "transferencias" else None
+            except (KeyError, TypeError, ValueError, ArithmeticError):
+                raise HTTPException(status_code=422, detail="Informe produto_id, depósito(s) e quantidade nos dados do fluxo")
+            if not quantity.is_finite() or quantity <= 0:
+                raise HTTPException(status_code=422, detail="A quantidade deve ser maior que zero")
+            product = db.query(Product).filter_by(id=product_id, company_id=user.company_id, active=True).first()
+            source = db.query(Warehouse).filter_by(id=source_id, company_id=user.company_id, active=True).first()
+            if product is None or source is None:
+                raise HTTPException(status_code=404, detail="Produto ou depósito de origem não encontrado nesta empresa")
+            movements = db.query(StockMovement).filter_by(
+                company_id=user.company_id, product_id=product_id, warehouse_id=source_id
+            ).all()
+            balance = sum((m.quantity if m.kind in ("entrada", "ajuste") else -m.quantity for m in movements), Decimal("0"))
+            reserved_rows = db.query(ERPRecord).filter_by(
+                company_id=user.company_id, module="estoque", entity="reservas", status="ativo"
+            ).all()
+            reserved = sum((Decimal(str(row.data.get("quantidade", "0")))
+                            for row in reserved_rows
+                            if int(row.data.get("produto_id", -1)) == product_id
+                            and int(row.data.get("deposito_id", -1)) == source_id), Decimal("0"))
+            if quantity > balance - reserved:
+                raise HTTPException(status_code=409, detail="Saldo disponível insuficiente após considerar reservas")
+            if operation == "transferencias":
+                target = db.query(Warehouse).filter_by(id=target_id, company_id=user.company_id, active=True).first()
+                if target is None or target.id == source.id:
+                    raise HTTPException(status_code=422, detail="Depósito de destino inválido")
+                db.add_all([
+                    StockMovement(company_id=user.company_id, user_id=user.id, product_id=product_id,
+                                  warehouse_id=source_id, kind="saida", quantity=quantity,
+                                  reference=payload.codigo, notes=f"Transferência para {target.code}"),
+                    StockMovement(company_id=user.company_id, user_id=user.id, product_id=product_id,
+                                  warehouse_id=target.id, kind="entrada", quantity=quantity,
+                                  reference=payload.codigo, notes=f"Transferência de {source.code}"),
+                ])
+                operational_data.update({"produto_id": product_id, "deposito_origem_id": source_id,
+                                         "deposito_destino_id": target.id, "quantidade": str(quantity)})
+            else:
+                operational_data.update({"produto_id": product_id, "deposito_id": source_id,
+                                         "quantidade": str(quantity)})
         item = ERPRecord(
             company_id=user.company_id, created_by=user.id, module=module, entity=kind,
             code=payload.codigo, name=payload.titulo, description=payload.descricao,
-            status="ativo", data={"parceiro": payload.parceiro, "valor": str(payload.valor), **payload.dados},
+            status="ativo", data=operational_data,
         )
 
     db.add(item)
@@ -171,6 +218,25 @@ def list_workflows(module: str, operation: str,
             company_id=user.company_id, module=module, entity=kind
         ).order_by(ERPRecord.created_at.desc(), ERPRecord.id.desc()).offset(offset).limit(limit).all()
     return [_result(resource, item, module, operation) for item in items]
+
+@router.patch("/estoque/reservas/{record_id}/cancelar")
+def cancel_stock_reservation(record_id: int, request: Request,
+                             user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    _authorize(user, ("administrador", "estoque", "comercial"))
+    item = db.query(ERPRecord).filter_by(
+        id=record_id, company_id=user.company_id, module="estoque",
+        entity="reservas", status="ativo",
+    ).with_for_update().first()
+    if item is None:
+        raise HTTPException(status_code=404, detail="Reserva ativa não encontrada")
+    item.status = "cancelado"
+    record_audit(
+        db, company_id=user.company_id, user_id=user.id, action="cancelar_reserva",
+        resource="estoque.reservas", resource_id=str(item.id),
+        details={"codigo": item.code}, ip_address=request.client.host if request.client else None,
+    )
+    db.commit()
+    return {"id": item.id, "situacao": item.status}
 
 @router.get("/indicadores-resumo")
 def workflow_summary(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
