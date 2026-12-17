@@ -4,10 +4,10 @@
 
 A API disponibiliza dois endpoints distintos:
 
-- `GET /api/v1/health`: confirma que o processo HTTP está respondendo.
-- `GET /api/v1/ready`: executa `SELECT 1` e confirma que o banco está acessível.
+- `GET /api/v1/integridade`: confirma que o processo HTTP está respondendo.
+- `GET /api/v1/prontidão`: executa `SELECT 1` e confirma que o banco está acessível.
 
-Use `/health` como verificação de vida do processo e `/ready` como verificação de prontidão para receber tráfego. Uma resposta `503` em `/ready` indica indisponibilidade da dependência de banco.
+Use `/integridade` como verificação de atividade do processo e `/prontidão` como verificação de disponibilidade para receber requisições. Uma resposta `503` em `/prontidão` indica indisponibilidade da dependência de banco.
 
 ## Sinais que devem ser acompanhados
 
@@ -19,8 +19,8 @@ Use `/health` como verificação de vida do processo e `/ready` como verificaç�
 
 ## Procedimento inicial de diagnóstico
 
-1. Consultar `/api/v1/health`.
-2. Consultar `/api/v1/ready`.
+1. Consultar `/api/v1/integridade`.
+2. Consultar `/api/v1/prontidão`.
 3. Verificar os logs da API e do banco.
 4. Conferir `DATABASE_URL` e conectividade entre os serviços.
 5. Confirmar se as migrações foram aplicadas.
