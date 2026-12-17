@@ -1,134 +1,246 @@
-# Política de Segurança — CS-ERP
+# Política de Segurança do CS-ERP
 
-A segurança do CS-ERP é um requisito contínuo de desenvolvimento, implantação e operação. Este documento explica como reportar vulnerabilidades, quais componentes estão no escopo, como serão tratados os relatos e quais práticas devem ser seguidas por quem executa ou contribui com o projeto.
+## 1. Objetivo e compromisso
 
-> **Aviso de maturidade:** o CS-ERP está em desenvolvimento ativo e ainda não passou por auditoria independente. Os controles existentes são iniciais e não representam certificação, garantia de ausência de vulnerabilidades ou autorização para uso com dados empresariais reais em produção.
+A segurança do CS-ERP deve ser considerada em todo o ciclo de vida do software: planejamento, implementação, revisão, testes, implantação e operação. Esta política descreve como comunicar vulnerabilidades, quais componentes estão no escopo, como os relatos serão avaliados e quais práticas mínimas devem ser adotadas.
 
-## 1. Como reportar uma vulnerabilidade
+> **Estado de maturidade:** o CS-ERP permanece em desenvolvimento ativo. O projeto não declara possuir auditoria independente, certificação de segurança ou prontidão para processar dados empresariais reais em produção. Os controles existentes são parciais e precisam de validação contínua.
 
-**Não abra uma issue pública para relatar uma vulnerabilidade explorável.** Utilize o recurso de comunicação privada de vulnerabilidades do GitHub na área Security do repositório, caso esteja habilitado.
+## 2. Como comunicar uma vulnerabilidade
 
-Acesse: https://github.com/WendellSantoss/cs-erp/security
+Não publique detalhes exploráveis em issues, discussões, pull requests ou comentários públicos.
 
-Se a comunicação privada não estiver disponível, consulte as informações de contato publicadas no perfil do mantenedor. Não publique detalhes técnicos sensíveis como alternativa.
+Utilize o recurso privado de relato de vulnerabilidades do GitHub, se estiver habilitado:
+https://github.com/WendellSantoss/cs-erp/security
 
-### Informações úteis no relato
-- Título curto e componente afetado.
-- Versão, tag ou commit em que o problema foi observado.
-- Pré-condições e configuração do ambiente.
-- Impacto potencial sobre confidencialidade, integridade ou disponibilidade.
-- Passos mínimos para reproduzir em ambiente próprio e autorizado.
-- Evidências sanitizadas, sem credenciais ou dados pessoais.
-- Sugestão de mitigação, se conhecida.
+Se a opção não estiver disponível, procure um canal privado de contato divulgado pelo mantenedor. Não tente contornar a indisponibilidade publicando uma prova de conceito em área pública.
 
-Não anexe dumps de banco, tokens ativos, senhas, documentos pessoais ou dados de clientes. Substitua valores reais por dados fictícios.
+### Informações recomendadas
 
-## 2. Escopo
+Um relato útil pode conter:
+- resumo do problema;
+- componente, rota ou arquivo afetado;
+- versão, tag ou commit observado;
+- ambiente e pré-condições;
+- impacto potencial em confidencialidade, integridade e disponibilidade;
+- passos mínimos para reproduzir em ambiente próprio e autorizado;
+- evidências sanitizadas;
+- mitigação sugerida, se conhecida.
 
-Os relatos podem envolver:
-- API backend, autenticação e autorização.
-- Frontend e comunicação com a API.
-- Isolamento de dados entre empresas e filiais.
-- Modelos, migrações e integridade do banco.
-- Imagens Docker, arquivos de implantação e workflows.
-- Dependências de terceiros utilizadas diretamente pelo projeto.
-- Exposição acidental de segredos ou informações sensíveis.
+Utilize dados fictícios. Remova tokens, senhas, cookies, chaves, endereços privados, dados pessoais e informações de clientes antes de anexar evidências.
 
-### Fora do escopo
-- Problemas em sistemas de terceiros sem relação demonstrável com o repositório.
-- Testes contra ambientes, contas ou dados de pessoas sem autorização.
-- Engenharia social, phishing ou acesso físico.
-- Relatos sem impacto de segurança demonstrável.
-- Achados puramente teóricos sem cenário plausível.
+## 3. Escopo técnico
 
-## 3. Tratamento dos relatos
+Podem ser reportadas vulnerabilidades relacionadas a:
 
-Os mantenedores devem buscar:
-1. Confirmar o recebimento do relato privado.
-2. Reproduzir o problema em ambiente controlado.
-3. Avaliar impacto, alcance e possibilidade de exploração.
-4. Definir correção ou mitigação proporcional.
-5. Criar testes de regressão sem dados sensíveis.
-6. Preparar versão corrigida e comunicar a resolução.
-7. Divulgar detalhes técnicos somente quando isso não aumentar o risco.
+### Aplicação e API
+- autenticação, autorização e gerenciamento de sessão;
+- validação de entrada e serialização;
+- exposição de informações em respostas;
+- controles de acesso a registros;
+- falhas de lógica de negócio;
+- execução de operações sem permissão.
 
-Não há SLA de resposta ou prazo de correção formalmente garantido neste estágio. A urgência será avaliada conforme impacto e capacidade de resposta dos mantenedores.
+### Isolamento e persistência
+- acesso entre empresas ou filiais;
+- consultas que ignoram escopo organizacional;
+- falhas de integridade referencial;
+- exposição por filtros, relatórios e exportações;
+- migrações que comprometam dados;
+- permissões excessivas no banco.
 
-## 4. Classificação de severidade
+### Interface e integrações
+- armazenamento indevido de tokens;
+- exposição de dados no navegador;
+- comunicação insegura com a API;
+- configuração inadequada de CORS;
+- integrações que confiam em dados não verificados;
+- tratamento inseguro de erros.
 
-| Nível | Exemplos gerais | Tratamento esperado |
+### Infraestrutura e cadeia de fornecimento
+- imagens de contêiner;
+- arquivos de implantação;
+- workflows e permissões de automação;
+- dependências vulneráveis;
+- exposição acidental de segredos;
+- configurações de rede e serviços.
+
+## 4. Atividades fora do escopo
+
+Não são autorizados, por esta política:
+- testes contra sistemas, contas ou dados de terceiros;
+- varreduras agressivas ou testes de carga contra serviços compartilhados;
+- engenharia social, phishing ou tentativa de acesso físico;
+- interrupção intencional de disponibilidade;
+- extração, alteração ou exclusão de dados;
+- exploração além do necessário para demonstrar o problema;
+- testes em produção sem autorização expressa do responsável pelo ambiente.
+
+Relatos de bugs sem impacto de segurança podem ser enviados como issues comuns, desde que não exponham dados sensíveis.
+
+## 5. Processo de tratamento
+
+O fluxo esperado é:
+
+1. **Recebimento:** registrar o relato e preservar sua confidencialidade.
+2. **Triagem:** confirmar se o problema está relacionado ao projeto e se há informação suficiente.
+3. **Reprodução:** avaliar o comportamento em ambiente isolado e com dados sintéticos.
+4. **Análise:** identificar causa, impacto, alcance e pré-condições.
+5. **Mitigação:** reduzir o risco enquanto a correção definitiva é preparada.
+6. **Correção:** alterar o código, configuração ou procedimento afetado.
+7. **Regressão:** adicionar testes para impedir recorrência.
+8. **Validação:** revisar a correção e os possíveis efeitos colaterais.
+9. **Comunicação:** informar a resolução e coordenar divulgação responsável.
+
+Não existe SLA formal ou prazo garantido de resposta neste estágio. A prioridade dependerá da gravidade, da capacidade de reprodução e dos recursos dos mantenedores.
+
+## 6. Avaliação de severidade
+
+A classificação deve considerar impacto, alcance, facilidade de exploração, privilégios exigidos e exposição dos dados.
+
+| Categoria | Exemplo conceitual | Prioridade indicativa |
 |---|---|---|
-| Crítico | Comprometimento amplo de dados ou controle administrativo sem autorização | Prioridade máxima e contenção |
-| Alto | Acesso indevido a dados empresariais ou ações privilegiadas | Correção prioritária e regressão |
-| Médio | Exposição limitada ou quebra relevante de controle | Correção em ciclo próximo |
-| Baixo | Falha de baixo impacto e condições restritas | Registro e priorização |
+| Crítica | Comprometimento amplo e direto de dados ou controle administrativo | Contenção imediata |
+| Alta | Acesso não autorizado a dados empresariais ou ações privilegiadas | Correção prioritária |
+| Média | Exposição ou alteração limitada, com condições adicionais | Planejar correção próxima |
+| Baixa | Impacto restrito e baixa possibilidade de abuso | Registrar e priorizar |
 
-A classificação considera impacto, alcance, pré-condições e facilidade de exploração. Esta tabela é orientação inicial e não substitui análise técnica.
+A classificação é orientativa. Um caso específico pode exigir tratamento diferente conforme o contexto.
 
-## 5. Divulgação responsável
+## 7. Divulgação coordenada
 
-- Dê aos mantenedores oportunidade razoável de investigar e corrigir antes de divulgar detalhes.
-- Não explore o problema além do necessário para demonstrar impacto.
-- Não acesse, altere, copie ou exclua dados de terceiros.
-- Não degrade a disponibilidade de serviços.
-- Não publique provas de conceito que exponham usuários ou facilitem abuso antes da mitigação.
-- Combine previamente qualquer divulgação coordenada.
+Solicita-se que quem reportar:
+- aguarde oportunidade razoável para análise e correção;
+- não divulgue identificadores, dados ou passos exploráveis antes da mitigação;
+- não explore o problema em sistemas de terceiros;
+- não publique dados obtidos durante a investigação;
+- combine previamente qualquer divulgação coordenada.
 
-Não há programa formal de recompensa por bugs anunciado neste repositório.
+O projeto não anuncia programa de recompensa por vulnerabilidades. Não há promessa de pagamento, reconhecimento ou prazo de correção.
 
-## 6. Responsabilidades de quem opera o sistema
+## 8. Controles de segurança esperados no desenvolvimento
 
-Quem implanta o CS-ERP deve:
-- Gerar segredos exclusivos e fortes por ambiente.
-- Não utilizar credenciais de exemplo em ambientes compartilhados ou de produção.
-- Manter banco de dados e serviços administrativos em redes restritas.
-- Publicar aplicações por HTTPS.
-- Limitar CORS às origens necessárias.
-- Conceder o menor privilégio possível a usuários e serviços.
-- Atualizar dependências e imagens de forma controlada.
-- Fazer backups e testar restauração periodicamente.
-- Monitorar erros, acessos administrativos e disponibilidade.
-- Remover dados de teste antes de utilizar bases reais.
-- Definir retenção, descarte e acesso a dados pessoais conforme obrigações aplicáveis.
+### Identidade e autenticação
+- Armazenar senhas com algoritmo de hash apropriado, nunca em texto puro.
+- Definir expiração e validação dos tokens.
+- Evitar registrar credenciais e tokens em logs.
+- Planejar revogação de sessão, recuperação de conta e autenticação multifator.
+- Aplicar proteção contra tentativas automatizadas de autenticação.
 
-## 7. Requisitos para contribuições
+### Autorização
+- Validar permissões no servidor em cada operação protegida.
+- Aplicar menor privilégio.
+- Não confiar em identificadores ou permissões enviados pelo navegador.
+- Testar caminhos de acesso permitido e negado.
+- Revisar rotas novas e antigas após alterações no modelo de papéis.
 
-Alterações relacionadas a segurança devem:
-- Validar entradas no servidor.
-- Verificar autorização em cada operação protegida.
-- Respeitar o escopo de empresa e filial.
-- Evitar SQL construído por concatenação de entrada externa.
-- Não registrar senhas, tokens, chaves ou dados pessoais desnecessários.
-- Adicionar testes para acesso permitido e negado.
-- Revisar impacto sobre migrações e dados existentes.
-- Documentar configurações e limitações introduzidas.
+### Isolamento empresarial
+- Derivar o escopo da identidade autenticada.
+- Aplicar o escopo nas consultas, alterações, exclusões e exportações.
+- Evitar que um identificador válido permita acessar registros de outra empresa.
+- Criar testes com mais de uma empresa e filial.
+- Avaliar tarefas em segundo plano e relatórios, não apenas endpoints de consulta.
 
-Consulte o [checklist de revisão de segurança](documentacao/REVISAO-DE-SEGURANCA.md) e o [plano de resposta a incidentes](documentacao/RESPOSTA-A-INCIDENTES.md).
+### Entrada, saída e erros
+- Validar formato, tamanho e domínio dos dados.
+- Usar consultas parametrizadas ou ORM.
+- Codificar saídas conforme o contexto.
+- Não devolver stack traces ou detalhes internos ao cliente.
+- Limitar uploads e validar tipo e conteúdo quando houver suporte a arquivos.
 
-## 8. Controles existentes e limitações conhecidas
+### Banco e infraestrutura
+- Utilizar contas de banco com privilégios mínimos.
+- Restringir acesso de rede.
+- Gerenciar segredos fora do repositório.
+- Aplicar migrações de forma controlada.
+- Criptografar tráfego em ambientes publicados.
+- Manter backups protegidos e testar sua restauração.
+- Atualizar dependências e imagens com revisão de compatibilidade.
 
-O código atual contém controles iniciais, como hash de senhas com Argon2, tokens JWT com expiração, validação do usuário e da empresa em dependências autenticadas e verificações iniciais de autorização. A cobertura e a eficácia desses controles precisam ser avaliadas continuamente.
+## 9. Logs, auditoria e privacidade
 
-Pontos pendentes ou que exigem validação adicional:
-- Revogação efetiva de tokens e gerenciamento de sessões.
-- MFA e recuperação segura de conta.
-- Limitação de tentativas e proteção contra abuso automatizado.
-- Permissões granulares e revisão sistemática de cada rota.
-- Política completa de auditoria, retenção e acesso aos registros.
-- Testes de integração PostgreSQL, concorrência e isolamento.
-- Gestão de segredos e endurecimento dos ambientes.
-- Revisão independente de segurança e testes de penetração autorizados.
+Registre eventos suficientes para investigar operações relevantes, sem transformar logs em repositório de dados pessoais ou segredos.
 
-**Limitação conhecida:** o endpoint de logout atualmente não invalida tokens JWT já emitidos no servidor; o cliente deve descartar o token. Portanto, o logout atual não deve ser tratado como revogação criptográfica ou encerramento forçado de sessão.
+Evite registrar:
+- senhas e códigos de recuperação;
+- tokens, cookies e chaves;
+- dados completos de pagamento;
+- documentos pessoais sem necessidade;
+- payloads integrais que possam conter informações confidenciais.
 
-## 9. Dados e privacidade
+Defina acesso, retenção, integridade e descarte dos registros. A auditoria também é um recurso protegido e não deve ser acessível indiscriminadamente.
 
-Não utilize dados pessoais ou empresariais reais em issues, pull requests, capturas de tela, logs de demonstração ou ambientes públicos. Utilize dados sintéticos em testes. O tratamento de dados em implantação real exige avaliação das obrigações legais e contratuais aplicáveis, incluindo a LGPD quando pertinente.
+O uso real do sistema exige avaliação das obrigações legais e contratuais aplicáveis, incluindo a LGPD quando pertinente.
 
-## 10. Histórico da política
+## 10. Orientações para operadores
 
-Esta política acompanha a evolução do projeto. Mudanças relevantes devem ser registradas no histórico de alterações. A data e o commit desta versão podem ser consultados no histórico Git.
+Antes de disponibilizar uma instância:
+- gere segredos exclusivos e fortes;
+- remova credenciais e contas de demonstração;
+- utilize HTTPS;
+- restrinja CORS;
+- restrinja rede e acesso ao banco;
+- configure backups e teste restauração;
+- atualize dependências de forma controlada;
+- defina monitoramento e alertas;
+- configure retenção de logs;
+- documente responsáveis e procedimentos de incidente;
+- valide permissões de usuários e serviços;
+- teste o isolamento com contas e empresas distintas.
+
+Não exponha consoles administrativos, bancos ou serviços internos diretamente à internet sem controles adequados.
+
+## 11. Limitações conhecidas e transparência
+
+O código atual possui controles iniciais, incluindo hash de senhas com Argon2, uso de JWT com expiração e verificações iniciais de identidade, empresa e autorização. A presença desses mecanismos não comprova cobertura completa nem elimina a necessidade de revisão.
+
+Pontos que exigem validação ou evolução:
+- revogação efetiva de tokens e gerenciamento de sessões;
+- MFA e recuperação segura de conta;
+- limitação de tentativas e proteção contra automação abusiva;
+- revisão sistemática de autorização em todas as rotas;
+- cobertura de isolamento em listagens, relatórios e tarefas;
+- auditoria, retenção e proteção dos registros;
+- testes com PostgreSQL e cenários concorrentes;
+- gestão de segredos e endurecimento de implantação;
+- análise de dependências e imagens;
+- revisão independente e testes de penetração autorizados.
+
+O comportamento de logout e de tokens deve ser conferido no código e nos testes da versão utilizada. Não presuma que descartar um token no navegador revogue uma credencial já emitida no servidor.
+
+## 12. Segurança nas contribuições
+
+Pull requests que alterem áreas sensíveis devem explicar:
+- quais ativos e dados são afetados;
+- quais permissões são necessárias;
+- como o escopo empresarial é aplicado;
+- quais cenários negativos foram testados;
+- se há mudança de configuração ou migração;
+- como a alteração será monitorada;
+- quais limitações permanecem.
+
+Consulte também [Como contribuir](CONTRIBUTING.md), [Revisão de segurança](documentacao/REVISAO-DE-SEGURANCA.md) e [Resposta a incidentes](documentacao/RESPOSTA-A-INCIDENTES.md).
+
+## 13. Incidentes e resposta
+
+Em caso de suspeita de incidente em uma instância:
+1. preserve evidências sem ampliar o acesso aos dados;
+2. identifique sistemas e contas potencialmente afetados;
+3. contenha o acesso comprometido de forma controlada;
+4. preserve logs relevantes;
+5. rotacione credenciais expostas;
+6. avalie integridade de dados e serviços;
+7. restaure a operação somente após validação;
+8. documente causa, impacto e ações preventivas.
+
+A resposta deve ser conduzida pelo responsável pelo ambiente, considerando obrigações legais, contratuais e de comunicação aplicáveis.
+
+## 14. Atualizações desta política
+
+Mudanças relevantes nesta política devem ser registradas no histórico do repositório. Consulte o histórico Git para identificar a versão e o commit correspondentes.
 
 ---
+
 **Repositório:** https://github.com/WendellSantoss/cs-erp  
-**Canal de relato:** GitHub Security Advisories / Private vulnerability reporting, se habilitado.
+**Canal de relato:** GitHub Security Advisories / relato privado, se habilitado  
+**Idioma:** Português

@@ -1,64 +1,334 @@
-# Como contribuir com o CS-ERP
+# Guia completo de contribuição — CS-ERP
 
-Obrigado pelo interesse em contribuir com o CS-ERP. Este guia descreve o fluxo esperado para propor alterações.
+Obrigado por considerar uma contribuição para o CS-ERP. Este documento apresenta o fluxo recomendado para propor correções, funcionalidades, testes, documentação e melhorias de infraestrutura.
 
-## Idioma e comunicação
+O projeto está em desenvolvimento ativo. Antes de iniciar uma implementação, confira o estado atual do código e das issues: diretórios e documentos de planejamento não garantem que uma funcionalidade esteja pronta.
 
-Utilize português nos títulos e descrições de issues, pull requests, documentação e mensagens de commit sempre que possível. Mantenha identificadores de código e nomes exigidos por ferramentas conforme as convenções técnicas.
+## 1. Formas de contribuir
 
-## Antes de começar
+Você pode colaborar de diferentes maneiras:
 
-1. Consulte as issues abertas para verificar se o assunto já está sendo tratado.
-2. Para mudanças relevantes, descreva a proposta em uma issue antes de iniciar.
-3. Não inclua credenciais, tokens, dados pessoais ou informações reais de clientes.
+- corrigindo defeitos reproduzíveis;
+- implementando funcionalidades aprovadas;
+- melhorando testes automatizados;
+- revisando segurança e isolamento empresarial;
+- corrigindo problemas de acessibilidade;
+- aprimorando documentação e exemplos;
+- identificando problemas de desempenho;
+- revisando dependências e configurações;
+- melhorando automações de desenvolvimento;
+- relatando problemas com informações suficientes para reprodução.
 
-## Fluxo de trabalho
+Contribuições pequenas e bem delimitadas são mais fáceis de revisar e integrar.
 
-1. Atualize sua branch a partir de `main`.
-2. Crie uma branch com um prefixo adequado: `feature/`, `fix/`, `docs/`, `test/` ou `refactor/`.
-3. Faça alterações pequenas, coesas e relacionadas ao objetivo.
-4. Adicione ou atualize testes quando houver mudança de comportamento.
-5. Execute as verificações disponíveis no projeto.
-6. Abra uma pull request em português, explicando contexto, solução, testes executados e limitações conhecidas.
-7. Aguarde revisão antes de integrar a alteração.
+## 2. Antes de começar
 
-## Organização do projeto
+1. Leia o [README](README.md) para compreender o escopo e o estado do sistema.
+2. Consulte [ARCHITECTURE.md](ARCHITECTURE.md) e a documentação relacionada ao módulo.
+3. Pesquise issues abertas e pull requests existentes.
+4. Verifique se a mudança proposta está alinhada ao roadmap.
+5. Para mudanças amplas, abra uma issue de discussão antes de implementar.
+6. Não utilize dados reais de clientes, credenciais ou informações confidenciais em exemplos.
 
-- `backend/`: serviços e lógica de servidor.
-- `frontend/`: interface da aplicação.
-- `banco-de-dados/`: materiais relacionados ao banco de dados.
-- `documentacao/`: documentação técnica e funcional.
-- `implantacao/`: orientações e artefatos de implantação.
-- `.github/`: automações e modelos de colaboração.
+Se não souber onde uma mudança deve ficar, descreva o problema na issue e peça orientação antes de criar uma nova estrutura.
 
-Respeite a estrutura existente e evite criar arquivos duplicados ou diretórios sem finalidade definida.
+## 3. Preparação do ambiente
 
-## Padrão de commits
+### Requisitos gerais
 
-Prefira mensagens objetivas, em português, seguindo um padrão consistente:
+Consulte o README e os arquivos de configuração para confirmar as versões exigidas. Em geral, o projeto utiliza Python, Node.js, PostgreSQL e ferramentas opcionais de contêiner.
 
-- `feat(estoque): adicionar consulta de movimentações`
-- `fix(financeiro): corrigir validação de vencimento`
-- `test(clientes): cobrir cadastro de cliente`
-- `docs(arquitetura): atualizar documentação dos módulos`
-- `refactor(usuarios): simplificar serviço de autenticação`
+### Obter o código
 
-## Critérios para pull requests
+```bash
+git clone https://github.com/WendellSantoss/cs-erp.git
+cd cs-erp
+git switch main
+git pull origin main
+```
 
-Uma pull request deve:
+### Backend
 
-- Ter objetivo e escopo claramente descritos.
-- Informar como validar a alteração.
-- Incluir testes pertinentes ou justificar sua ausência.
-- Atualizar a documentação afetada.
-- Considerar autenticação, autorização e isolamento entre empresas.
-- Evitar alterações não relacionadas.
-- Não introduzir segredos, dados reais ou dependências desnecessárias.
+```bash
+python -m venv .venv
+```
 
-## Revisão
+Ativação no Linux ou macOS:
 
-A revisão pode solicitar ajustes, testes adicionais ou esclarecimentos. Uma aprovação não substitui a execução das verificações automatizadas e não significa que funcionalidades não testadas estejam validadas.
+```bash
+source .venv/bin/activate
+```
 
-## Código de conduta
+Ativação no Windows PowerShell:
 
-Ao participar, siga o [Código de Conduta](CODE_OF_CONDUCT.md) e a [Política de Segurança](SECURITY.md).
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Instale as dependências conforme o arquivo de configuração do projeto:
+
+```bash
+pip install -e ".[dev]"
+```
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+```
+
+Use os scripts declarados em `frontend/package.json`. Não presuma que um comando existe sem verificar o arquivo.
+
+### Variáveis de ambiente
+
+Crie seu arquivo local a partir do exemplo, quando disponível:
+
+```bash
+cp .env.example .env
+```
+
+No Windows, copie o arquivo pelo Explorer ou PowerShell. Preencha apenas valores locais e fictícios. Nunca compartilhe seu `.env`.
+
+## 4. Criar uma branch
+
+Não desenvolva diretamente em `main`. Atualize a branch principal e crie uma branch específica:
+
+```bash
+git switch main
+git pull origin main
+git switch -c feature/nome-curto
+```
+
+Prefixos recomendados:
+
+| Prefixo | Uso |
+|---|---|
+| `feature/` | Nova funcionalidade |
+| `fix/` | Correção de defeito |
+| `docs/` | Documentação |
+| `test/` | Testes |
+| `refactor/` | Reorganização sem mudança intencional de comportamento |
+| `security/` | Correção ou melhoria de segurança |
+| `accessibility/` | Acessibilidade |
+| `build/` | Dependências e construção |
+| `ci/` | Integração contínua |
+
+Use nomes curtos, em minúsculas e separados por hífen.
+
+## 5. Planejamento da alteração
+
+Antes de codificar, escreva:
+- problema que será resolvido;
+- comportamento atual;
+- comportamento esperado;
+- pessoas ou módulos afetados;
+- regras de negócio envolvidas;
+- impacto em banco e integrações;
+- riscos de segurança e privacidade;
+- critérios objetivos de aceite;
+- testes que demonstrarão a conclusão.
+
+Para uma funcionalidade, prefira critérios verificáveis. Exemplo: “um usuário sem permissão de estoque recebe resposta de acesso negado ao tentar consultar movimentações”, em vez de “melhorar permissões”.
+
+## 6. Organização e padrões de código
+
+### Backend
+
+- Mantenha rotas, esquemas, serviços e persistência em responsabilidades distintas.
+- Valide dados recebidos pela API.
+- Centralize regras de negócio no local apropriado, evitando duplicação.
+- Utilize transações para operações que precisam ser atômicas.
+- Prefira consultas parametrizadas e recursos do ORM.
+- Trate erros de forma consistente.
+- Não exponha stack traces, segredos ou detalhes internos em respostas públicas.
+- Verifique autorização no servidor em todas as operações protegidas.
+- Preserve o isolamento por empresa e filial.
+
+### Frontend
+
+- Prefira componentes pequenos e reutilizáveis.
+- Separe estado de interface de regras de domínio.
+- Mantenha tipos explícitos e evite `any` sem justificativa.
+- Trate carregamento, erro, sucesso e ausência de resultados.
+- Associe rótulos a campos e mensagens de validação.
+- Garanta navegação por teclado e foco visível.
+- Evite duplicar chamadas e regras de validação sem necessidade.
+- Não coloque segredos ou credenciais no bundle do navegador.
+
+### Banco de dados
+
+- Crie migrações versionadas para alterações estruturais.
+- Revise índices, chaves estrangeiras e restrições.
+- Considere volume de dados e consultas frequentes.
+- Evite migrações destrutivas sem plano de transição.
+- Documente mudanças incompatíveis.
+- Teste atualização e, quando necessário, reversão em banco descartável.
+
+### Documentação
+
+- Escreva em português claro.
+- Atualize os documentos afetados pela mudança.
+- Inclua exemplos executáveis e indique pré-requisitos.
+- Identifique claramente o que é implementado, planejado ou experimental.
+- Não registre dados secretos ou informações pessoais.
+
+## 7. Segurança e isolamento empresarial
+
+Toda contribuição que envolva dados protegidos deve avaliar:
+- autenticação da identidade;
+- autorização para a ação específica;
+- escopo de empresa e filial;
+- validação de identificadores fornecidos pelo cliente;
+- exposição indireta por listagens, filtros e exportações;
+- registros de auditoria;
+- dados incluídos em logs e mensagens de erro.
+
+Não confie em identificadores enviados pelo navegador como prova de autorização. O backend deve determinar o escopo permitido com base na identidade autenticada e nas regras do sistema.
+
+Para vulnerabilidades, não abra issue pública com detalhes exploráveis. Siga [SECURITY.md](SECURITY.md).
+
+## 8. Testes obrigatórios conforme o escopo
+
+Escolha os testes adequados à mudança.
+
+### Backend
+
+```bash
+pytest
+ruff check backend
+```
+
+### Frontend
+
+```bash
+cd frontend
+npm test
+npm run build
+```
+
+Os comandos disponíveis podem variar conforme os arquivos de configuração. Verifique scripts e dependências antes de executar. Se um comando não estiver configurado, informe isso na pull request em vez de declarar que passou.
+
+### Cenários que merecem atenção
+
+- entrada válida e inválida;
+- usuário autenticado e não autenticado;
+- usuário autorizado e não autorizado;
+- acesso entre empresas distintas;
+- registro inexistente;
+- duplicidade e conflito;
+- concorrência e atualização simultânea;
+- falha de banco ou serviço externo;
+- campos opcionais e limites;
+- estados vazios e mensagens de erro;
+- navegação por teclado e leitor de tela, quando aplicável.
+
+## 9. Padrão de commits
+
+Prefira mensagens curtas, em português, com tipo e escopo:
+
+```text
+feat(estoque): adicionar consulta de movimentações
+fix(financeiro): validar vencimento de lançamento
+test(clientes): cobrir isolamento empresarial
+docs(api): explicar respostas de erro
+refactor(usuarios): separar regra de autenticação
+```
+
+Cada commit deve representar uma alteração coerente. Evite mensagens vagas como “ajustes”, “mais coisas” ou “final”.
+
+## 10. Abrir uma pull request
+
+Antes de abrir a PR:
+1. Atualize sua branch com a versão atual de `main`.
+2. Revise o diff completo.
+3. Remova arquivos temporários, logs e segredos.
+4. Execute testes relevantes.
+5. Confirme que a documentação está atualizada.
+6. Verifique se não há alterações sem relação com a proposta.
+
+### Modelo de descrição
+
+```markdown
+## Objetivo
+Explique o problema e o resultado esperado.
+
+## Alterações
+- Liste as mudanças principais.
+
+## Como validar
+- Informe comandos e passos reproduzíveis.
+
+## Testes executados
+- Liste os testes e resultados reais.
+
+## Segurança e dados
+- Explique impactos em autenticação, autorização e isolamento.
+
+## Acessibilidade
+- Informe verificações relevantes para interface.
+
+## Limitações conhecidas
+- Registre o que ainda não foi coberto.
+
+## Issue relacionada
+- Referencie a issue, quando existir.
+```
+
+Uma pull request não deve afirmar que testes passaram se eles não foram executados. Inclua logs resumidos ou evidências quando isso facilitar a revisão, sem expor informações sensíveis.
+
+## 11. Processo de revisão
+
+Revisores podem avaliar:
+- aderência aos requisitos;
+- clareza e simplicidade da solução;
+- compatibilidade com arquitetura;
+- cobertura e qualidade dos testes;
+- segurança e isolamento empresarial;
+- acessibilidade e usabilidade;
+- impacto no banco e em integrações;
+- documentação e operação.
+
+Solicitações de alteração devem ser respondidas ponto a ponto. Se discordar, apresente justificativa técnica e alternativa. Não force a integração de mudanças que ainda tenham bloqueadores relevantes.
+
+## 12. Critérios de aceite
+
+Uma contribuição pode ser considerada pronta para integração quando:
+- atende ao objetivo e aos critérios de aceite;
+- não contém segredos ou dados reais;
+- respeita padrões e limites arquiteturais;
+- inclui testes pertinentes;
+- possui documentação atualizada;
+- não introduz regressões conhecidas;
+- teve os pontos de revisão resolvidos;
+- possui verificações automatizadas compatíveis com o escopo.
+
+A aprovação de uma PR não significa que todo o produto esteja pronto para produção.
+
+## 13. Alterações que exigem atenção especial
+
+Discuta previamente mudanças que:
+- alterem autenticação, autorização ou sessões;
+- modifiquem isolamento entre empresas;
+- removam ou renomeiem campos persistidos;
+- alterem contratos públicos da API;
+- adicionem dependências importantes;
+- modifiquem pipelines de publicação;
+- envolvam dados pessoais ou financeiros;
+- alterem estratégia de backup ou recuperação.
+
+Mudanças incompatíveis devem descrever migração, impacto e plano de retorno.
+
+## 14. Conduta e comunicação
+
+Todas as pessoas devem seguir o [Código de Conduta](CODE_OF_CONDUCT.md). Mantenha discussões respeitosas, técnicas e objetivas. Não publique informações confidenciais em issues ou pull requests.
+
+## 15. Reconhecimento e autoria
+
+Preserve avisos de direitos autorais e licenças de dependências. Não copie código ou documentação de terceiros sem verificar a licença e atribuir a origem quando necessário. Não inclua conteúdo cujo direito de uso não esteja claro.
+
+## 16. Dúvidas e suporte
+
+Consulte o README e os documentos do diretório `documentacao/`. Para dúvidas gerais, utilize os canais de suporte indicados em [SUPPORT.md](SUPPORT.md). Para propor uma melhoria, abra uma issue com contexto suficiente.
+
+Obrigado por ajudar a tornar o CS-ERP mais confiável, acessível e fácil de manter.
