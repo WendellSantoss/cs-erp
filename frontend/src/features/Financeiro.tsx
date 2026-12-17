@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { ArrowDownCircle, ArrowUpCircle, CheckCircle2, RefreshCw, Wallet } from "lucide-react";
+import { ArrowDownCircle, ArrowUpCircle, CheckCircle2, Filter, RefreshCw, Search, Wallet } from "lucide-react";
 import { api } from "../services/api";
 
 type Resumo = { a_pagar: string; a_receber: string; pago: string; recebido: string; em_aberto: number };
@@ -19,7 +19,7 @@ export default function Financeiro() {
   const [resumo, setResumo] = useState<Resumo | null>(null);
   const [contas, setContas] = useState<Conta[]>([]);
   const [lancamentos, setLancamentos] = useState<Lancamento[]>([]);
-  const [filtro, setFiltro] = useState<"todos" | "pagar" | "receber">("todos");
+  const [filtro, setFiltro] = useState<"todos" | "pagar" | "receber">("todos");\n  const [situacao,setSituacao]=useState("todas");\n  const [busca,setBusca]=useState("");
   const [formulario, setFormulario] = useState(false);
   const [carregando, setCarregando] = useState(true);
   const [salvando, setSalvando] = useState(false);
@@ -92,7 +92,7 @@ export default function Financeiro() {
     }
   }
 
-  const visiveis = lancamentos.filter(item => filtro === "todos" || item.entry_type === filtro);
+  const visiveis = lancamentos.filter(item => (filtro === "todos" || item.entry_type === filtro) && (situacao === "todas" || item.status === situacao) && `${item.description} ${item.category} ${item.partner_name||""} ${item.document_number||""}`.toLocaleLowerCase("pt-BR").includes(busca.toLocaleLowerCase("pt-BR")));
 
   return <section className="finance-workspace">
     <div className="workspace-heading">
@@ -129,7 +129,7 @@ export default function Financeiro() {
 
     <div className="finance-list-head">
       <div><h3>Movimentações financeiras</h3><p>Últimos lançamentos registrados na empresa.</p></div>
-      <div className="workspace-tabs" aria-label="Filtrar lançamentos">
+      <div className="finance-filter-tools"><label className="finance-status-filter"><Filter size={14}/><select aria-label="Filtrar por situação" value={situacao} onChange={e=>setSituacao(e.target.value)}><option value="todas">Todas as situações</option><option value="aberto">Em aberto</option><option value="pago">Pagos</option><option value="recebido">Recebidos</option><option value="cancelado">Cancelados</option></select></label><div className="search-box"><Search size={15}/><input aria-label="Pesquisar lançamentos" placeholder="Buscar por descrição, parceiro ou documento..." value={busca} onChange={e=>setBusca(e.target.value)}/></div><div className="workspace-tabs" aria-label="Filtrar lançamentos">
         <button className={filtro === "todos" ? "active" : ""} onClick={() => setFiltro("todos")}>Todos</button>
         <button className={filtro === "pagar" ? "active" : ""} onClick={() => setFiltro("pagar")}>A pagar</button>
         <button className={filtro === "receber" ? "active" : ""} onClick={() => setFiltro("receber")}>A receber</button>
