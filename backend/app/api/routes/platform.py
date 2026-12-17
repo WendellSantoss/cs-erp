@@ -8,7 +8,7 @@ from app.modules.platform.models import Branch, Company, User
 from app.modules.platform.schemas import BranchCreate, BranchRead, CompanyRead, UserCreate, UserRead
 from app.modules.platform.service import assign_role, record_audit
 
-router = APIRouter(tags=["Plataforma"])
+router = APIRouter(tags=["Platform"])
 
 @router.get("/companies/current", response_model=CompanyRead)
 def current_company(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
@@ -26,15 +26,15 @@ def create_branch(payload: BranchCreate, request: Request,
     db.add(branch)
     try:
         db.flush()
-        record_audit(db, company_id=user.company_id, user_id=user.id, action="criar",
-                     resource="filial", resource_id=str(branch.id), details=payload.model_dump(),
+        record_audit(db, company_id=user.company_id, user_id=user.id, action="create",
+                     resource="branch", resource_id=str(branch.id), details=payload.model_dump(),
                      ip_address=request.client.host if request.client else None)
         db.commit()
         db.refresh(branch)
         return branch
     except IntegrityError:
         db.rollback()
-        raise HTTPException(status_code=409, detail="Já existe uma filial com esse código")
+        raise HTTPException(status_code=409, detail="A branch with this code already exists.")
 
 @router.get("/users", response_model=list[UserRead])
 def list_users(user: User = Depends(require_roles("administrador")),
@@ -52,7 +52,7 @@ def create_user(payload: UserCreate, request: Request,
         branch = db.query(Branch).filter(Branch.id == payload.branch_id,
                                          Branch.company_id == admin.company_id).first()
         if branch is None:
-            raise HTTPException(status_code=404, detail="Filial não encontrada nesta empresa")
+            raise HTTPException(status_code=404, detail="Branch not found in this company.")
     data = payload.model_dump()
     role_name = data.pop("role")
     password = data.pop("password")
@@ -63,14 +63,14 @@ def create_user(payload: UserCreate, request: Request,
         db.flush()
         assign_role(db, new_user, role_name)
         record_audit(db, company_id=admin.company_id, user_id=admin.id, action="criar",
-                     resource="usuario", resource_id=str(new_user.id),
-                     details={"email": new_user.email, "papel": role_name},
+                     resource="user", resource_id=str(new_user.id),
+                     details={"email": new_user.email, "role": role_name},
                      ip_address=request.client.host if request.client else None)
         db.commit()
         db.refresh(new_user)
     except IntegrityError:
         db.rollback()
-        raise HTTPException(status_code=409, detail="Já existe um usuário com esse e-mail")
+        raise HTTPException(status_code=409, detail="A user with this email already exists.")
     return UserRead(id=new_user.id, company_id=new_user.company_id, branch_id=new_user.branch_id,
                     name=new_user.name, email=new_user.email, active=new_user.active,
                     created_at=new_user.created_at, roles=[role.name for role in new_user.roles])
