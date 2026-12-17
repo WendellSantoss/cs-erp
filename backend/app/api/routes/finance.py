@@ -60,6 +60,14 @@ def list_entries(entry_type: str | None = Query(default=None, pattern=r"^(pagar|
     return query.order_by(FinancialEntry.due_date, FinancialEntry.id).offset(offset).limit(limit).all()
 
 
+@router.get("/entries/{entry_id}", response_model=FinancialEntryRead)
+def get_entry(entry_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    entry = db.query(FinancialEntry).filter_by(id=entry_id, company_id=user.company_id).first()
+    if entry is None:
+        raise HTTPException(status_code=404, detail="Lançamento não encontrado")
+    return entry
+
+
 @router.post("/entries", response_model=FinancialEntryRead, status_code=201)
 def create_entry(payload: FinancialEntryCreate, request: Request,
                  user: User = Depends(require_roles(*FINANCE_ROLES)), db: Session = Depends(get_db)):
