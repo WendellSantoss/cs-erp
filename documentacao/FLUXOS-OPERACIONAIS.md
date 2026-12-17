@@ -104,3 +104,25 @@ O endpoint GET /api/v1/workflows/indicadores-resumo retorna totais por módulo, 
 ## Limites atuais
 
 O núcleo padroniza persistência, consulta, autorização, auditoria e transições. Algumas áreas ainda precisam de entidades e regras especializadas antes de serem consideradas completas, incluindo cálculo de impostos e emissão fiscal, composição de cotações e pedidos, roteirização geográfica, telemetria de frota, planejamento agrícola, ficha técnica e apontamento de produção, folha de pagamento e administração de papéis com aprovação formal. Os atributos complementares em JSON não substituem esses modelos de domínio.
+
+
+## Painéis especializados dos domínios
+
+A central de operações apresenta painéis específicos para compras, vendas, logística, agricultura, indústria, pessoas, ativos e administração. Os indicadores são calculados a partir dos registros e documentos persistidos no escopo da empresa autenticada, e não de dados demonstrativos.
+
+| Domínio | Indicadores e acompanhamento |
+|---|---|
+| Compras | Requisições, cotações, pedidos, recebimentos, devoluções, valor dos pedidos e documentos vencidos |
+| Vendas | Orçamentos, pedidos, faturamentos, devoluções e receita documentada |
+| Logística | Rotas, entregas, ordens de entrega, ocorrências e comprovantes |
+| Agricultura | Propriedades, safras, talhões, culturas, atividades de campo, aplicações e colheitas |
+| Indústria | Ordens de produção, apontamentos, consumo de materiais e controles de qualidade |
+| Pessoas | Funcionários, equipes, departamentos, admissões, avaliações e treinamentos |
+| Ativos | Ativos, equipamentos, planos, ordens de manutenção, inspeções e movimentações |
+| Administração | Perfis, permissões cadastradas, políticas, integrações, solicitações e eventos de conformidade |
+
+As barras de distribuição mostram a quantidade persistida em cada categoria. As métricas monetárias são somatórios dos documentos cadastrados, não representam necessariamente valores faturados, pagos ou conciliados. O painel administrativo consulta a trilha de auditoria existente e respeita a autorização de administrador.
+
+## Limites de interpretação dos indicadores
+
+Os painéis refletem o nível de estrutura atualmente disponível no núcleo operacional. Eles não calculam, por si só, conversão real entre orçamento e pedido, prazo efetivo de entrega, produtividade por hectare, eficiência de linha, absenteísmo, depreciação ou disponibilidade de ativos. Esses indicadores exigem atributos de domínio, eventos e regras de negócio adicionais. O cadastro genérico de permissões também não substitui a implementação de uma matriz de autorização com concessão, revogação e aprovação.
