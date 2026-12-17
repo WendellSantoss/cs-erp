@@ -1,39 +1,39 @@
-# Catálogo de fluxos operacionais
+# Operational Workflow Catalog
 
-Este documento descreve o núcleo de workflows exposto pela API. Os dados são persistidos nas tabelas operacionais existentes (erp_records e erp_documents), sempre vinculados à empresa autenticada. Operações de estoque também geram lançamentos no livro de movimentos.
+This document describes the workflow core exposed by the API. Data is persisted in the existing operational tables (`erp_records` and `erp_documents`), always linked to the authenticated company. Inventory operations also create entries in the movement ledger.
 
 ## Endpoints
 
-Prefixo: /api/v1/workflows
+Prefix: `/api/v1/workflows`
 
-| Método | Rota | Finalidade |
+| Method | Route | Purpose |
 |---|---|---|
-| POST | /{modulo}/{operacao} | Criar registro ou documento operacional |
-| GET | /{modulo}/{operacao} | Consultar fluxo com paginação |
-| PATCH | /{modulo}/{operacao}/{id}/situacao | Alterar situação de registros com transição validada |
-| PATCH | /estoque/reservas/{id}/cancelar | Cancelar reserva ativa |
-| GET | /indicadores-resumo | Consolidar registros, documentos e vencimentos |
-| GET | /auditoria | Consultar eventos de auditoria da empresa (administrador) |
-| GET | /relatorio-csv/{modulo} | Exportar registros e documentos em CSV com proteção contra fórmulas |
+| POST | `/{modulo}/{operacao}` | Create an operational record or document |
+| GET | `/{modulo}/{operacao}` | Query a workflow with pagination |
+| PATCH | `/{modulo}/{operacao}/{id}/situacao` | Change record status using a validated transition |
+| PATCH | `/estoque/reservas/{id}/cancelar` | Cancel an active reservation |
+| GET | `/indicadores-resumo` | Consolidate records, documents, and due dates |
+| GET | `/auditoria` | Query company audit events (administrator) |
+| GET | `/relatorio-csv/{modulo}` | Export records and documents to CSV with formula-injection protection |
 
-Todas as rotas exigem autenticação Bearer. A autorização verifica os papéis vinculados ao usuário e o escopo da empresa.
+All routes require Bearer authentication. Authorization checks the roles assigned to the user and the company scope.
 
-## Matriz de operações
+## Operations matrix
 
-| Domínio | Operações |
+| Domain | Operations |
 |---|---|
-| Compras | Requisições, cotações, pedidos e recebimentos |
-| Vendas | Orçamentos, pedidos, faturamentos e devoluções |
-| Estoque | Inventários, transferências, reservas e rastreabilidade |
-| Logística | Rotas, entregas, veículos e acompanhamentos |
-| Agricultura | Propriedades, safras, talhões e atividades de campo |
-| Indústria | Ordens de produção, materiais e inspeções de qualidade |
-| Pessoas | Funcionários, equipes e departamentos |
-| Administração | Permissões e configurações |
+| Purchasing | Requisitions, quotations, orders, and receipts |
+| Sales | Quotations, orders, invoices, and returns |
+| Inventory | Stocktakes, transfers, reservations, and traceability |
+| Logistics | Routes, deliveries, vehicles, and tracking |
+| Agriculture | Farms, crop cycles, plots, and field activities |
+| Manufacturing | Production orders, materials, and quality inspections |
+| People | Employees, teams, and departments |
+| Administration | Permissions and settings |
 
-## Contrato de criação
+## Creation contract
 
-Exemplo de requisição para criar uma cotação:
+Example request to create a quotation:
 
 ```http
 POST /api/v1/workflows/compras/cotacoes
@@ -57,20 +57,20 @@ Content-Type: application/json
 }
 ```
 
-O campo dados permite atributos complementares do domínio. Identificadores, valores e datas essenciais são validados pela API.
+The `dados` field allows domain-specific attributes. Essential identifiers, values, and dates are validated by the API. The request keys and route segments above reflect the current API contract and therefore remain unchanged.
 
-## Regras de estoque implementadas
+## Implemented inventory rules
 
-- Transferência exige produto e depósitos ativos da mesma empresa.
-- Origem e destino precisam ser diferentes.
-- Quantidade deve ser positiva.
-- A transferência cria dois movimentos no mesmo commit: saída da origem e entrada no destino.
-- Reserva ativa reduz o saldo disponível, sem alterar o saldo físico.
-- Saídas manuais e transferências verificam o saldo disponível após reservas.
-- Cancelamento de reserva libera a quantidade reservada.
-- O endpoint de saldo apresenta saldo físico, reservado e disponível.
+- Transfers require active products and warehouses belonging to the same company.
+- Source and destination warehouses must be different.
+- Quantity must be positive.
+- A transfer creates two movements in the same commit: an issue from the source and a receipt at the destination.
+- An active reservation reduces available balance without changing physical balance.
+- Manual issues and transfers check available balance after reservations.
+- Cancelling a reservation releases the reserved quantity.
+- The balance endpoint returns physical, reserved, and available balances.
 
-Para transferir estoque, envie em dados:
+To transfer inventory, send the following in `dados`:
 
 ```json
 {
@@ -81,7 +81,7 @@ Para transferir estoque, envie em dados:
 }
 ```
 
-Para reservar estoque:
+To reserve inventory:
 
 ```json
 {
@@ -91,38 +91,37 @@ Para reservar estoque:
 }
 ```
 
-## Situações e auditoria
+## Status and auditing
 
-Registros operacionais podem seguir as transições permitidas: ativo para em_andamento e concluido, com caminhos de pausa, reativação ou cancelamento previstos pela API. Transições inválidas retornam HTTP 409.
+Operational records may follow the transitions allowed by the API: active to in-progress and completed, with pause, reactivation, or cancellation paths as defined. Invalid transitions return HTTP 409.
 
-Criação, alteração de situação, cancelamento de reserva e movimentações relevantes são registrados na trilha de auditoria com usuário, empresa, recurso e detalhes da operação.
+Creation, status changes, reservation cancellation, and relevant movements are recorded in the audit trail with user, company, resource, and operation details.
 
-## Indicadores e exportação
+## Analytics and export
 
-O endpoint GET /api/v1/workflows/indicadores-resumo retorna totais por módulo, situação de documentos, valores agregados e documentos vencidos. A API disponibiliza exportação CSV consolidada de registros e documentos por módulo em GET /api/v1/workflows/relatorio-csv/{modulo}. O workspace também mantém a exportação de documentos em GET /api/v1/workspace/reports/documents.csv?module=<modulo>.
+The `GET /api/v1/workflows/indicadores-resumo` endpoint returns totals by module, document status, aggregated values, and overdue documents. The API provides consolidated CSV export of records and documents by module through `GET /api/v1/workflows/relatorio-csv/{modulo}`. The workspace also provides document export through `GET /api/v1/workspace/reports/documents.csv?module=<modulo>`.
 
-## Limites atuais
+## Current limitations
 
-O núcleo padroniza persistência, consulta, autorização, auditoria e transições. Algumas áreas ainda precisam de entidades e regras especializadas antes de serem consideradas completas, incluindo cálculo de impostos e emissão fiscal, composição de cotações e pedidos, roteirização geográfica, telemetria de frota, planejamento agrícola, ficha técnica e apontamento de produção, folha de pagamento e administração de papéis com aprovação formal. Os atributos complementares em JSON não substituem esses modelos de domínio.
+The core standardizes persistence, querying, authorization, auditing, and state transitions. Some areas still need specialized entities and rules before they can be considered complete, including tax calculation and fiscal document issuance, quotation and order composition, geographic routing, fleet telemetry, agricultural planning, bills of materials and production reporting, payroll, and role administration with formal approval. JSON additional attributes do not replace these domain models.
 
+## Specialized domain dashboards
 
-## Painéis especializados dos domínios
+The Operations Center presents dedicated dashboards for purchasing, sales, logistics, agriculture, manufacturing, people, assets, and administration. Indicators are calculated from persisted records and documents within the authenticated company's scope, not from demonstration data.
 
-A central de operações apresenta painéis específicos para compras, vendas, logística, agricultura, indústria, pessoas, ativos e administração. Os indicadores são calculados a partir dos registros e documentos persistidos no escopo da empresa autenticada, e não de dados demonstrativos.
-
-| Domínio | Indicadores e acompanhamento |
+| Domain | Indicators and tracking |
 |---|---|
-| Compras | Requisições, cotações, pedidos, recebimentos, devoluções, valor dos pedidos e documentos vencidos |
-| Vendas | Orçamentos, pedidos, faturamentos, devoluções e receita documentada |
-| Logística | Rotas, entregas, ordens de entrega, ocorrências e comprovantes |
-| Agricultura | Propriedades, safras, talhões, culturas, atividades de campo, aplicações e colheitas |
-| Indústria | Ordens de produção, apontamentos, consumo de materiais e controles de qualidade |
-| Pessoas | Funcionários, equipes, departamentos, admissões, avaliações e treinamentos |
-| Ativos | Ativos, equipamentos, planos, ordens de manutenção, inspeções e movimentações |
-| Administração | Perfis, permissões cadastradas, políticas, integrações, solicitações e eventos de conformidade |
+| Purchasing | Requisitions, quotations, orders, receipts, returns, order value, and overdue documents |
+| Sales | Quotations, orders, invoices, returns, and recorded revenue |
+| Logistics | Routes, deliveries, delivery orders, incidents, and proof of delivery |
+| Agriculture | Farms, crop cycles, plots, crops, field activities, applications, and harvests |
+| Manufacturing | Production orders, production records, material consumption, and quality controls |
+| People | Employees, teams, departments, onboarding, reviews, and training |
+| Assets | Assets, equipment, maintenance plans, work orders, inspections, and movements |
+| Administration | Roles, registered permissions, policies, integrations, requests, and compliance events |
 
-As barras de distribuição mostram a quantidade persistida em cada categoria. As métricas monetárias são somatórios dos documentos cadastrados, não representam necessariamente valores faturados, pagos ou conciliados. O painel administrativo consulta a trilha de auditoria existente e respeita a autorização de administrador.
+Distribution bars show the persisted quantity in each category. Monetary metrics are sums of registered documents and do not necessarily represent invoiced, paid, or reconciled values. The administration dashboard queries the existing audit trail and respects administrator authorization.
 
-## Limites de interpretação dos indicadores
+## Limits when interpreting indicators
 
-Os painéis refletem o nível de estrutura atualmente disponível no núcleo operacional. Eles não calculam, por si só, conversão real entre orçamento e pedido, prazo efetivo de entrega, produtividade por hectare, eficiência de linha, absenteísmo, depreciação ou disponibilidade de ativos. Esses indicadores exigem atributos de domínio, eventos e regras de negócio adicionais. O cadastro genérico de permissões também não substitui a implementação de uma matriz de autorização com concessão, revogação e aprovação.
+Dashboards reflect the level of structure currently available in the operational core. They do not, by themselves, calculate actual quotation-to-order conversion, actual delivery lead time, productivity per hectare, production-line efficiency, absenteeism, depreciation, or asset availability. These indicators require additional domain attributes, events, and business rules. Generic permission records also do not replace an authorization matrix with grant, revocation, and approval workflows.
