@@ -1,0 +1,63 @@
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
+from app.core.security import create_access_token, hash_password
+from app.db.base import Base
+from app.db.session import get_db
+from app.main import app
+from app.modules.platform.models import Company, Role, User
+
+engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
+TestingSession = sessionmaker(bind=engine, autoflush=False, autocommit=False)
+
+def preparar():
+    Base.metadata.create_all(engine)
+    db = TestingSession()
+    empresa_a = Company(name="Empresa A", slug="empresa-a")
+    empresa_b = Company(name="Empresa B", slug="empresa-b")
+    db.add_all([empresa_a, empresa_b])
+    db.flush()
+    admin = User(company_id=empresa_a.id, name="Admin A", email="admin@a.test",
+                 password_hash=hash_password("Senha-segura-123!"))
+    member = User(company_id=empresa_b.id, name="Pessoa B", email="pessoa@b.test",
+                  password_hash=hash_password("Senha-segura-123!"))
+    role = Role(company_id=empresa_a.id, name="administrador")
+    db.add_all([admin, member, role])
+    db.flush()
+    admin.roles.append(role)
+    db.commit()
+    ids = (admin.id, empresa_a.id, member.id, empresa_b.id)
+    db.close()
+    return ids
+
+def test_company_scope_and_role_protection():
+    Base.metadata.drop_all(engine)
+    admin_id, company_a, member_id, company_b = preparar()
+    def override_db():
+        db = TestingSession()
+        try:
+            yield db
+        finally:
+            db.close()
+    app.dependency_overrides[get_db] = override_db
+    client = TestClient(app)
+    try:
+        token_a = create_access_token(user_id=admin_id, company_id=company_a)
+        token_b = create_access_token(user_id=member_id, company_id=company_b)
+        response = client.get("/api/v1/companies/current", headers={"Authorization": f"Bearer {token_a}"})
+        assert response.status_code == 200
+        assert response.json()["id"] == company_a
+        users = client.get("/api/v1/users", headers={"Authorization": f"Bearer {token_a}"})
+        assert users.status_code == 200
+        assert all(item["company_id"] == company_a for item in users.json())
+        denied = client.get("/api/v1/users", headers={"Authorization": f"Bearer {token_b}"})
+        assert denied.status_code == 403
+        cross_company_branch = client.post("/api/v1/branches",
+            headers={"Authorization": f"Bearer {token_a}"},
+            json={"name":"Unidade externa","code":"EXT","city":None,"state":None,"company_id":company_b})
+        assert cross_company_branch.status_code == 201
+        assert cross_company_branch.json()["company_id"] == company_a
+    finally:
+        app.dependency_overrides.clear()
+        Base.metadata.drop_all(engine)
