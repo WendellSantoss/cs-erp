@@ -4,7 +4,7 @@ from app.modules.enterprise.models import ENTERPRISE_TABLES
 
 def test_enterprise_domain_tables_are_registered():
     names = {table.name for table in ENTERPRISE_TABLES}
-    assert len(names) == 36
+    assert len(names) == 52
     assert names <= set(Base.metadata.tables)
 
 
