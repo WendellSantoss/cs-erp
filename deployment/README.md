@@ -1,3 +1,3 @@
-# Implantação
+# Deployment
 
-Esta pasta reservará configurações de implantação por ambiente. Ainda não há pipeline de publicação nem configuração de produção. Antes de implantar, configurar segredos, TLS, backups, monitoramento, políticas de acesso, migrações controladas e plano de recuperação.
+This directory is reserved for environment-specific deployment configuration. There is not yet a production release pipeline or production configuration. Before deployment, configure secrets, TLS, backups, monitoring, access policies, controlled migrations, and a recovery plan.
