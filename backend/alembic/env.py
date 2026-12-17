@@ -8,6 +8,7 @@ from app.db.base import Base
 from app.modules.platform import models as platform_models  # noqa: F401
 from app.modules.business import models as business_models  # noqa: F401
 from app.modules.operations import models as operations_models  # noqa: F401
+from app.modules.finance import models as finance_models  # noqa: F401
 
 config = context.config
 if config.config_file_name is not None:
