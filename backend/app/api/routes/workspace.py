@@ -70,7 +70,7 @@ def set_status(doc_id:int,p:StatusIn,req:Request,user:User=Depends(require_roles
 def dashboard(user:User=Depends(get_current_user),db:Session=Depends(get_db)):
  r=db.query(ERPRecord.module,func.count(ERPRecord.id)).filter_by(company_id=user.company_id).group_by(ERPRecord.module).all()
  d=db.query(ERPDocument.module,ERPDocument.status,func.count(ERPDocument.id),func.coalesce(func.sum(ERPDocument.total),0)).filter_by(company_id=user.company_id).group_by(ERPDocument.module,ERPDocument.status).all()
- n=db.query(func.count(ERPNotification.id)).filter_by(company_id=user.company_id,read=False).scalar() or 0
+ n=db.query(func.count(ERPNotification.id)).filter(ERPNotification.company_id==user.company_id,ERPNotification.read.is_(False),(ERPNotification.user_id.is_(None))|(ERPNotification.user_id==user.id)).scalar() or 0
  return {"cadastros_por_modulo":{m:c for m,c in r},"documentos":[{"modulo":m,"status":s,"quantidade":c,"valor_total":str(v)} for m,s,c,v in d],"notificacoes_nao_lidas":n}
 @router.get("/reports/documents.csv")
 def report(module:str=Query(...),user:User=Depends(get_current_user),db:Session=Depends(get_db)):
