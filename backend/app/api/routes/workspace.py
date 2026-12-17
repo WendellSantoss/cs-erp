@@ -2,7 +2,7 @@ from datetime import date,datetime
 from decimal import Decimal
 from fastapi import APIRouter,Depends,HTTPException,Query,Request,Response
 from pydantic import BaseModel,ConfigDict,Field
-from sqlalchemy import func,or_
+from sqlalchemy import case,func,or_
 from sqlalchemy.orm import Session
 from app.core.dependencies import get_current_user,require_roles
 from app.db.session import get_db
@@ -133,3 +133,30 @@ def mark_all_notifications_read(user:User=Depends(get_current_user),db:Session=D
   {ERPNotification.read:True},synchronize_session=False)
  db.commit()
  return {"atualizadas":count,"nao_lidas":0}
+
+@router.get("/documents/aging", summary="Consolidar documentos por faixa de vencimento")
+def documents_aging(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    today = date.today()
+    bucket = case(
+        (ERPDocument.due_date < today, "vencido"),
+        (ERPDocument.due_date == today, "vence_hoje"),
+        (ERPDocument.due_date <= date.fromordinal(today.toordinal() + 7), "proximos_7_dias"),
+        (ERPDocument.due_date <= date.fromordinal(today.toordinal() + 30), "proximos_30_dias"),
+        else_="futuro",
+    ).label("faixa")
+    rows = (
+        db.query(ERPDocument.module, bucket, func.count(ERPDocument.id),
+                 func.coalesce(func.sum(ERPDocument.total), 0))
+        .filter(ERPDocument.company_id == user.company_id, ERPDocument.due_date.is_not(None),
+                ERPDocument.status.notin_(("concluido", "cancelado", "pago", "recebido", "entregue")))
+        .group_by(ERPDocument.module, bucket).all()
+    )
+    return {
+        "data_referencia": today.isoformat(),
+        "documentos": [
+            {"modulo": module, "faixa": faixa, "quantidade": count, "valor_total": str(total)}
+            for module, faixa, count, total in rows
+        ],
+        "total_documentos": sum(count for _, _, count, _ in rows),
+        "valor_total": str(sum((total for _, _, _, total in rows), Decimal("0"))),
+    }
